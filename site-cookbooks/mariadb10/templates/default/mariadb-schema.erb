@@ -1,0 +1,12 @@
+<%
+   names = node[:mariadb][:names]
+   user = node[:mariadb][:user]
+   password = node[:mariadb][:password]
+%>
+DELETE FROM mysql.user WHERE user = '';
+<% names.each do |name| %>
+CREATE DATABASE IF NOT EXISTS `<%= name %>` DEFAULT CHARACTER SET utf8;
+GRANT ALL PRIVILEGES ON `<%= name %>`.* TO <%= user %>@localhost IDENTIFIED BY '<%= password %>';
+GRANT ALL PRIVILEGES ON `<%= name %>`.* TO <%= user %>@"%" IDENTIFIED BY '<%= password %>';
+<% end %>
+FLUSH PRIVILEGES;
