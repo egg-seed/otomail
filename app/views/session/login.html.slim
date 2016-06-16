@@ -1,0 +1,14 @@
+/form.login
+= simple_form_for(@form_login, url: root_path ) do |f|
+  fieldset
+    legend.legend ログイン
+    .input
+      = f.input_field :name, placeholder: 'ID', type: 'text', required: true
+      span
+        i.fa.fa-envelope-o
+    .input
+      = f.input_field :password, placeholder: 'Password', type: 'password', required: true
+      span
+        i.fa.fa-lock
+    button.submit[type="submit"]
+      i.fa.fa-long-arrow-right

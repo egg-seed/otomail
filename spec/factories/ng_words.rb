@@ -11,6 +11,7 @@
 
 FactoryGirl.define do
   factory :ng_word do
-    
+    str { Faker::Lorem.word }
+    other_str { Faker::Lorem.word }
   end
 end

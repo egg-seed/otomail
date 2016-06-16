@@ -4,7 +4,7 @@
 #
 #  id            :integer          not null, primary key
 #  name          :string(255)      not null
-#  email         :string(255)      not null
+#  email         :string(320)      not null
 #  email_enable  :boolean          default(TRUE)
 #  spoofed_email :string(255)
 #  forward_email :string(255)
@@ -17,8 +17,21 @@ class Author < ActiveRecord::Base
   validates :name, presence: true
   validates :email, uniqueness: true, on: :create
   validates :email, presence: true
-  validates :email, :spoofed_email, :forward_email,
-            allow_blank: true, format: { with:  /\A((?:[^@\s]+)@(?:[^@\s]+))\z/}
+  validates :email, :forward_email, allow_blank: true, length: { in: 10..50 }
+  validates :email, :forward_email, email: true,
+            if: Proc.new { |author| !author.email.nil? && author.email.length >= 10 && author.email.length <= 50 }
+  validates :spoofed_email, allow_blank: true, length: { in: 10..320 } # ダミーが使用される可能性があるので長めに
+  validates :spoofed_email, email: true,
+            if: Proc.new { |author| !author.email.nil? && author.email.length >= 10 && author.email.length <= 320 }
   validates :private_id, presence: true
   validates :private_id, allow_blank: true, format: { with:  /\A(?:[a-zA-Z0-9]+)\z/}
+  has_one :media, class_name: 'Medium', foreign_key: 'author_id', dependent: :delete
+  after_initialize :set_default_value, if: :new_record?
+  # before_validation :set_default_value
+
+  private
+
+  def set_default_value
+    self.private_id  ||= Author.count + 1
+  end
 end

@@ -1,18 +1,18 @@
 # == Schema Information
 #
-# Table name: managers
+# Table name: users
 #
 #  id              :integer          not null, primary key
 #  name            :string(255)      not null
-#  email           :string(255)      not null
+#  email           :string(320)      not null
+#  role            :string(255)
 #  password_digest :string(255)      not null
-#  type            :string(20)
 #  created_at      :datetime
 #  updated_at      :datetime
 #
 
 FactoryGirl.define do
-  factory :manager do
+  factory :user do
     
   end
 end

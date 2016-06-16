@@ -1,0 +1,29 @@
+- content_for :title do
+  | 【Otomail】禁止ワードの管理
+
+.ibox-title
+  | 禁止ワードの管理
+
+.ibox-content
+  div[style="margin-bottom: 20px;"]
+    form.form-inline[action="http://tomohima.xyz/admin/index.php/ngword/update" method="post" accept-charset="utf-8"]
+      input.form-control[type="text" name="word" placeholder="禁止語句を入力" style="width: 20%;"]
+      input.form-control[type="text" name="word" placeholder="置き換える語句を入力" style="width: 20%;"]
+      button.btn.btn-primary[type="submit"]
+        | 追加
+  table.table
+    tbody
+
+  form.form-inline[action="http://tomohima.xyz/admin/index.php/ngword/update" method="post" accept-charset="utf-8"]
+    tr
+      td[style="padding-top:15px;"]
+        input[type="hidden" name="id" value="2"]
+      td[width="40%"]
+        input.form-control[type="text" name="word" value="えんこう"]
+      td[width="40%"]
+        input.form-control[type="text" name="word" value="○○○○"]
+      td.text-center
+        button.btn.btn-xs.btn-primary[type="submit"]
+          i.fa.fa-pencil-square-o
+        a#ngword_delete_2.btn.btn-xs.btn-danger[href="http://tomohima.xyz/admin/index.php/ngword/delete/2"]
+          i.fa.fa-trash-o

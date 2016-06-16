@@ -5,12 +5,13 @@
 #   - 閲覧 + 登録 + 削除
 #   - 閲覧 + 登録
 #   - 閲覧（のみ）
-create_table 'managers', comment: '管理者', force: :cascade, options:   'ENGINE=InnoDB DEFAULT CHARSET=utf8' do |t|
-  t.string   'name',          null: false, limit: 255
-  t.string   'email',         null: false, limit: 255
+create_table 'users', comment: '管理者:ログイン可能なユーザを定義', force: :cascade, options:   'ENGINE=InnoDB DEFAULT CHARSET=utf8' do |t|
+  t.string   'name',          null: false, limit: 255, comment:'ログインのIDとして使用。 半角英数 + 記号のみ入力可能'
+  t.string   'email',         null: false, limit: 320
+  t.string   'role',          null: true, limit: 255, comment: '役割： admin: 閲覧 + 登録 + 削除, write: 閲覧 + 登録, read:閲覧（のみ）'
   # t.string   'password',      null: true, limit: 255
   t.string   'password_digest', null: false, comment:'仮登録の状態が存在するのでnullを許可する'
-  t.string   'type' ,         limit: 20, comment: '役割： Admin: 閲覧 + 登録 + 削除, Operator: 閲覧 + 登録, Member:閲覧（のみ）'
+  # t.string   'type' ,         limit: 20, comment: '役割： Admin: 閲覧 + 登録 + 削除, Operator: 閲覧 + 登録, Member:閲覧（のみ）'
   t.datetime 'created_at'
   t.datetime 'updated_at'
 end
@@ -25,7 +26,8 @@ end
 # - 内部ID ※ 入力は英数のみ
 create_table 'authors', comment: '投稿者：メールで投稿', id: 'bigint primary key auto_increment', force: :cascade, options:   'ENGINE=InnoDB DEFAULT CHARSET=utf8' do |t|
   t.string   'name',          null: false, limit: 255
-  t.string   'email',         null: false, limit: 255
+  # メールアドレスの 最大長は 64 + 1 + 255 = 320 文字
+  t.string   'email',         null: false, limit: 320
   t.boolean  'email_enable',     default: true,  comment: 'フラグ： メールアドレスをそのまま使用するかどうかを設定。デフォルトはtrue（使用する）。falseの場合は spoofed_email を使用する。'
   t.string   'spoofed_email', null: true, limit: 255, comment: 'なりすまし用メールアドレス（Return-Path相当）'
   t.string   'forward_email', null: true, limit: 255, comment: 'ショップアドレス：ユーザが投稿システムにメールを送信したらこのメールアドレスにも転送する'
@@ -35,20 +37,16 @@ create_table 'authors', comment: '投稿者：メールで投稿', id: 'bigint p
 end
 
 # 投稿先（媒体） ユーザ 1 - 投稿先 n
-# - 名称
-# - アイコン名
-# - メール送信間隔（time span）
-# - 文字数制限
-# - 投稿先のメールアドレス
+# - 投稿先のメールアドレス ※ media_scaffolds の メールアドレスを上書き して変更可能
+# - 有効・無効 ※ media_scaffolds の enableフラグを上書き して変更可能
 create_table 'media', id: 'bigint primary key auto_increment', force: :cascade, options:   'ENGINE=InnoDB DEFAULT CHARSET=utf8' do |t|
-  t.string   'name',          null: false, limit: 255
-  t.string   'icon',          null: false, limit: 255
-  t.integer  'time_span',     default: 0, limit: 3, comment:'メールの送信間隔 - 連続投稿の場合はtime_spanの間隔を見て投稿する。'
-  t.integer  'max_characters',     default: 0, limit: 6
-  t.string   'email',         null: false, limit: 255
+  t.string   'email', null: false, limit: 255, comment: '投稿先のメールアドレス, デフォルト値は media_scaffoldsの emailの値と一致する'
+  # 関連キー
   t.integer  'author_id',     limit: 8, comment: '日記（メール）の投稿ユーザ'
+  #
+  t.integer  'media_scaffold_id'
   # 有効
-  t.boolean   'enable', default: true
+  t.boolean   'enable', default: true, comment: '有効・無効フラグ, デフォルト値は media_scaffoldsの enableの 値と一致する'
   t.datetime 'created_at'
   t.datetime 'updated_at'
 end
@@ -96,6 +94,8 @@ create_table 'media_scaffolds', force: :cascade, options:   'ENGINE=InnoDB DEFAU
   t.integer  'time_span',     default: 0, limit: 3, comment:'メールの送信間隔 - 連続投稿の場合はtime_spanの間隔を見て投稿する。'
   t.integer  'max_characters',     default: 0, limit: 6
   t.string   'email',         null: false, limit: 255
+  # 有効
+  t.boolean   'enable', default: true, comment: 'このフラグを無効にした時は関連するmediaのデータも無効となる。削除も同様の処理となる。'
   t.datetime 'created_at'
   t.datetime 'updated_at'
 end

@@ -1,0 +1,11 @@
+ja:
+  activerecord:
+    models:
+      user: 管理ユーザー
+    attributes:
+      user:
+        email: メールアドレス
+        name: ログインID
+        role: 権限
+        password: パスワード
+        password_confirmation: パスワード確認

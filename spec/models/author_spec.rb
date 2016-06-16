@@ -4,7 +4,7 @@
 #
 #  id            :integer          not null, primary key
 #  name          :string(255)      not null
-#  email         :string(255)      not null
+#  email         :string(320)      not null
 #  email_enable  :boolean          default(TRUE)
 #  spoofed_email :string(255)
 #  forward_email :string(255)

@@ -2,30 +2,19 @@
 #
 # Table name: media
 #
-#  id             :integer          not null, primary key
-#  name           :string(255)      not null
-#  icon           :string(255)      not null
-#  time_span      :integer          default(0)
-#  max_characters :integer          default(0)
-#  email          :string(255)      not null
-#  author_id      :integer
-#  enable         :boolean          default(TRUE)
-#  created_at     :datetime
-#  updated_at     :datetime
+#  id                :integer          not null, primary key
+#  email             :string(255)      not null
+#  author_id         :integer
+#  media_scaffold_id :integer
+#  enable            :boolean          default(TRUE)
+#  created_at        :datetime
+#  updated_at        :datetime
 #
 
 class Medium < ActiveRecord::Base
-  validates :name,
-            presence: true, length: { in: 1..255 }
-  validates :icon,
-            presence: true, length: { in: 1..255 }
-  validates :email,
-            presence: true, length: { in: 1..255 }
-  validates :email,
-            allow_blank: true, format: { with:  /\A((?:[^@\s]+)@(?:[^@\s]+))\z/}
-  validates :time_span,
-            presence: true, numericality: { only_integer: true, allow_blank: true, greater_than_or_equal_to: 0 }
-  validates :max_characters,
-            presence: true, numericality: { only_integer: true, allow_blank: true, greater_than_or_equal_to: 1 }
-
+  validates :email, allow_blank: true, length: { in: 10..30 }
+  validates :email, email: true,
+            if: Proc.new { |media_scaffold| !media_scaffold.email.nil? && media_scaffold.email.length >= 10 && media_scaffold.email.length <= 30 }
+  belongs_to :author, class_name: 'Author', foreign_key: 'author_id'
+  belongs_to :media_scaffold, class_name: 'MediaScaffold', foreign_key: 'media_scaffold_id'
 end

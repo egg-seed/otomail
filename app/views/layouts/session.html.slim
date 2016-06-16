@@ -1,0 +1,11 @@
+DOCTYPE
+html
+  head
+    title Otomail ログイン
+    = stylesheet_link_tag    'session', media: 'all', 'data-turbolinks-track' => false
+    = stylesheet_link_tag    'font-awesome', media: 'all', 'data-turbolinks-track' => false
+    = javascript_include_tag 'jquery', 'data-turbolinks-track' => false
+    = javascript_include_tag 'session', 'data-turbolinks-track' => false
+    = csrf_meta_tags
+  body
+    = yield

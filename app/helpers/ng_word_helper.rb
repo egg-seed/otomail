@@ -1,0 +1,2 @@
+module NgWordHelper
+end

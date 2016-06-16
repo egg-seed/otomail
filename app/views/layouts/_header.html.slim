@@ -1,0 +1,56 @@
+.navbar.navbar-inverse.navbar-fixed-top
+  .adjust-nav
+    .navbar-header
+      button.navbar-toggle[type="button" data-toggle="collapse" data-target=".sidebar-collapse"]
+        span.icon-bar
+        span.icon-bar
+        span.icon-bar
+      a.navbar-brand[href="#{url_for(:root)}"] otomail
+
+    span.logout-spn
+      p#user_name
+        i.fa.fa-user.fa-fw
+        | aaa(管理者)
+      a[href="#{url_for(:logout)}" style="color:#fff;"]
+        i.fa.fa-sign-out.fa-3[aria-hidden="true"] ログアウト
+nav.navbar-default.navbar-side[role="navigation"]
+  .sidebar-collapse
+    ul#main-menu.nav
+      li.active-link
+        a[href="#{url_for(:root)}"]
+          i.fa.fa-envelope
+          | メール配信ユーザの管理
+          span.badge
+            | Included
+      li
+        a[href="#{url_for(:medium_index)}"]
+          i.fa.fa-table
+          | 投稿先の管理
+          span.badge
+            | Included
+      li
+        a[href="#{url_for(:ng_word_index)}"]
+          i.fa.fa-edit
+          | NGワードの管理
+          span.badge
+            | Included
+      li
+        a[href="#"]
+          i.fa.fa-qrcode
+          | ログインユーザの管理
+      li
+        a[href="#"]
+          i.fa.fa-bar-chart-o
+          | My Link Two
+      li
+        a[href="#"]
+          i.fa.fa-edit
+          | My Link Three 
+      li
+        a[href="#"]
+          i.fa.fa-table
+          | My Link Four
+      li
+        a[href="#"]
+          i.fa.fa-edit
+          | My Link Five 

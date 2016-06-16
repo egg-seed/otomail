@@ -1,4 +1,15 @@
 Rails.application.routes.draw do
+  # ログイン・ログアウト
+  root 'session#login', via: [:get, :post]
+  get 'logout' => 'session#logout'
+
+  # 管理ページ ログインが必要
+  scope '/admin' do
+    get 'medium/index'
+    get 'ng_word/index'
+    get 'mail/forward'
+  end
+
   # The priority is based upon order of creation: first created -> highest priority.
   # See how all your routes lay out with "rake routes".
 
