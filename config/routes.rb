@@ -5,8 +5,15 @@ Rails.application.routes.draw do
 
   # 管理ページ ログインが必要
   scope '/admin' do
-    get 'medium/index'
+    # 禁止語句 ルーティング
     get 'ng_word/index'
+    post 'ng_word/index'
+    patch 'ng_word/index'
+    # 投稿先
+    get 'media_scaffold/index'
+    post 'media_scaffold/index'
+    patch 'media_scaffold/index'
+
     get 'mail/forward'
   end
 

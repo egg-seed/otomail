@@ -1,0 +1,23 @@
+// Place all the styles related to the MediaScaffold controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+section {
+  .simple_form input {
+    margin: 0px 15px 0px 0px;
+    width: 60%;
+    display: inline;
+  }
+  .table {
+    width: 80%;
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+
+}
+
+hr {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  border-top: 2px solid #ddd;
+}
+

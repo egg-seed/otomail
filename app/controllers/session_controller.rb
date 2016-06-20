@@ -1,8 +1,6 @@
 class SessionController < ApplicationController
   skip_before_action :authentication!
   def login
-    p session
-
     valid = false
     if params.include?(:form_login)
       @form_login = Form::Login.new(resource_params)

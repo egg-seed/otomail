@@ -4,7 +4,9 @@ html
     title
       = yield :title
     = stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track' => false
+    = stylesheet_link_tag controller.controller_name, media: 'all', 'data-turbolinks-track' => false
     = javascript_include_tag 'application', 'data-turbolinks-track' => false
+    = javascript_include_tag controller.controller_name , 'data-turbolinks-track' => false
     = csrf_meta_tags
   body
     #wrapper

@@ -10,7 +10,7 @@
     span.logout-spn
       p#user_name
         i.fa.fa-user.fa-fw
-        | aaa(管理者)
+          = session[:current_user]['name']
       a[href="#{url_for(:logout)}" style="color:#fff;"]
         i.fa.fa-sign-out.fa-3[aria-hidden="true"] ログアウト
 nav.navbar-default.navbar-side[role="navigation"]
@@ -23,17 +23,13 @@ nav.navbar-default.navbar-side[role="navigation"]
           span.badge
             | Included
       li
-        a[href="#{url_for(:medium_index)}"]
+        a[href="#{url_for(:media_scaffold_index)}"]
           i.fa.fa-table
           | 投稿先の管理
-          span.badge
-            | Included
       li
         a[href="#{url_for(:ng_word_index)}"]
           i.fa.fa-edit
           | NGワードの管理
-          span.badge
-            | Included
       li
         a[href="#"]
           i.fa.fa-qrcode
@@ -46,10 +42,6 @@ nav.navbar-default.navbar-side[role="navigation"]
         a[href="#"]
           i.fa.fa-edit
           | My Link Three 
-      li
-        a[href="#"]
-          i.fa.fa-table
-          | My Link Four
       li
         a[href="#"]
           i.fa.fa-edit

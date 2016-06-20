@@ -5,25 +5,36 @@
   | 禁止ワードの管理
 
 .ibox-content
-  div[style="margin-bottom: 20px;"]
-    form.form-inline[action="http://tomohima.xyz/admin/index.php/ngword/update" method="post" accept-charset="utf-8"]
-      input.form-control[type="text" name="word" placeholder="禁止語句を入力" style="width: 20%;"]
-      input.form-control[type="text" name="word" placeholder="置き換える語句を入力" style="width: 20%;"]
-      button.btn.btn-primary[type="submit"]
-        | 追加
-  table.table
-    tbody
 
-  form.form-inline[action="http://tomohima.xyz/admin/index.php/ngword/update" method="post" accept-charset="utf-8"]
-    tr
-      td[style="padding-top:15px;"]
-        input[type="hidden" name="id" value="2"]
-      td[width="40%"]
-        input.form-control[type="text" name="word" value="えんこう"]
-      td[width="40%"]
-        input.form-control[type="text" name="word" value="○○○○"]
-      td.text-center
-        button.btn.btn-xs.btn-primary[type="submit"]
-          i.fa.fa-pencil-square-o
-        a#ngword_delete_2.btn.btn-xs.btn-danger[href="http://tomohima.xyz/admin/index.php/ngword/delete/2"]
-          i.fa.fa-trash-o
+  - if can? :create, @ng_word
+    - for error in @ng_word.errors.full_messages
+      li
+        = error
+    section#new
+      = simple_form_for(@ng_word, url:url_for()) do |f|
+        = f.input_field :str, class: 'form-control', placeholder: '禁止語句を入力'
+        = f.input_field :other_str, class: 'form-control', placeholder: '置き換える語句を入力'
+        = f.button :button, '追加', class: 'btn-primary'
+        /button.btn.btn-primary[type="submit"]
+        /  | 追加
+
+  section#update
+    table.table
+      tbody
+        - @ng_words.each do |ngword|
+          = simple_form_for(ngword, url:url_for()) do |f|
+            tr
+              td.text
+                = ngword.id
+                = f.input_field :id, as: :hidden
+              td[width="40%"]
+                = f.input_field :str, class: 'form-control', placeholder: '禁止語句を入力'
+              td[width="40%"]
+                = f.input_field :other_str, class: 'form-control', placeholder: '置き換える語句を入力'
+              - if can? :update, @ng_words
+                td
+                  button.btn.btn-primary.button-left[type="submit"]
+                    i.fa.fa-pencil-square-o
+                  - if can? :destroy, @ng_words
+                    a.btn.btn-danger[id="ngword_delete_#{ngword.id}" href="delete/#{ngword.id}"]
+                      i.fa.fa-trash-o
