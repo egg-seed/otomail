@@ -64,13 +64,15 @@ gem 'capistrano3-unicorn'
 
 # Import for Master Data
 gem 'seed-fu', '~> 2.3'
+gem 'factory_girl_rails'
+gem 'faker'
 
 # Use Capistrano for deployment
 # gem 'capistrano-rails', group: :development
 
 group :development, :test do
-  gem 'factory_girl_rails'
-  gem 'faker'
+  # gem 'factory_girl_rails'
+  # gem 'faker'
   gem 'tapp'
   gem 'awesome_print'
   gem 'rspec-rails'
