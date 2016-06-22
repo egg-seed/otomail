@@ -1,0 +1,68 @@
+- hosts: db
+  gather_facts: False
+  become: yes
+  become_method: su
+  vars:
+    # mariadb
+#    ansible_hostname: "ik1-301-10974.vs.sakura.ne.jp"
+    server_root_password: "OzBQsn3cmjsjKT8n"
+    names: ["otomail"]
+    user: "otomail"
+    password: "ikHRXCT5DflDe241uo0G5gmli4MNFhb7"
+  handlers:
+    - name: restart mariadb
+      service: name=mariadb state=restarted
+  tasks:
+    - name: MariaDBのレポジトリを追加
+      copy: src=files/MariaDB.repo dest=/etc/yum.repos.d/MariaDB.repo
+    - name: MySQLdbをインストール
+      yum: name=MySQL-python27 update_cache=yes
+    - name: MariaDBをインストール
+      yum: name={{item}} update_cache=yes
+      with_items:
+        - mysql56
+        - mysql56-bench
+        - mysql56-common
+        - mysql56-devel
+        - mysql56-embedded
+        - mysql56-embedded-devel
+        - mysql56-errmsg
+        - mysql56-libs
+        - mysql56-server
+        - mysql56-test
+    - name: MySQLを起動
+      service: name=mysqld state=restarted enabled=yes
+    - name: delete anonymous mysql user
+      mysql_user: name="" state=absent
+      ignore_errors: true
+    - name: remove mysql test database
+      mysql_db: name=test state=absent
+      ignore_errors: true
+    - name: update mysql root passwd
+      mysql_user: name=root host={{ item }} password={{ server_root_password }}
+      with_items:
+#        - "{{ ansible_hostname }}"
+        - 127.0.0.1
+        - ::1
+        - localhost
+      ignore_errors: true
+    - name: MariaDBの設定ファイルを更新
+      template: src=templates/{{item}}.j2 dest=/etc/{{item}} owner=root group=root mode=0600
+      with_items:
+        - my.cnf
+      notify: restart mariadb
+    - name: MariaDBの root のパスワードを環境ファイルに設定
+      template: src=templates/.my.cnf.j2 dest={{item[0]}}/.my.cnf owner={{item[1]}} group={{item.1}} mode=0644
+      with_nested:
+        - ['/home/ec2-user', '/root']
+        - ['ec2-user', 'root']
+    - name: SQLファイルをコピー
+      template: src=files/add_table_and_user.sql dest=/tmp/add_table_and_user.sql
+    - name: データベースを作成
+      mysql_db: state=present name={{item}} login_user=root login_password={{server_root_password}}
+      with_items:
+        - "{{ names }}"
+    - name: データベースのユーザを作成
+      mysql_user: state=present name={{user}} password={{password}} append_privs=yes priv={{item}}.*:ALL,GRANT login_user=root login_password={{server_root_password}}
+      with_items:
+        - "{{ names }}"

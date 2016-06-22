@@ -1,0 +1,85 @@
+- hosts: web
+  gather_facts: False
+  become: yes
+  become_method: su
+  vars:
+    rbenv_root: "/usr/local/.rbenv"
+  tasks:
+    - name: install packages git
+      yum: name=git update_cache=yes
+
+    - name: install packages git-core
+      yum: name=git-core update_cache=yes
+
+    - name: install packages openssl-devel
+      yum: name=openssl-devel update_cache=yes
+
+    - name: install packages automake
+      yum: name=automake update_cache=yes
+
+    - name: install packages libtool
+      yum: name=libtool update_cache=yes
+
+    - name: install packages libyaml-dev
+      yum: name=libyaml-devel update_cache=yes
+
+    - name: install packages zlib
+      yum: name=zlib update_cache=yes
+
+    - name: install packages zlib-devel
+      yum: name=zlib-devel update_cache=yes
+
+    - name: install packages openssl
+      yum: name=openssl update_cache=yes
+
+    - name: install packages readline-devel
+      yum: name=readline-devel update_cache=yes
+
+    - name: install packages libxml2-dev
+      yum: name=libxml2-devel update_cache=yes
+
+    - name: install packages libxslt1-dev
+      yum: name=libxslt-devel update_cache=yes
+
+    - name: install packages chrpath
+      yum: name=chrpath update_cache=yes
+
+    - name: Install ruby
+      yum: name=ruby state=latest
+
+    - name: install rbenv
+      git: repo=https://github.com/sstephenson/rbenv.git
+           dest={{ rbenv_root }} force=yes
+           version=master
+
+    - name: add rbenv path to bash_profile
+      copy: src=files/rbenv.sh dest=/etc/profile.d/rbenv.sh
+      # copy: content="export PATH=\"/home/vagrant/.rbenv/bin:$PATH\"\neval \"$(rbenv init -)\"" dest=/etc/profile.d/rbenv.sh
+
+    - name: clone ruby_build
+      git: repo=https://github.com/sstephenson/ruby-build.git
+           dest=/tmp/ruby-build
+           version=master
+
+    - name: install ruby_build
+      shell: "cd /tmp/ruby-build; PREFIX={{ rbenv_root }} ./install.sh;"
+
+    - name: install ruby 2.3.1
+      shell: "export RBENV_ROOT={{ rbenv_root }}; export PATH=$RBENV_ROOT/bin:$PATH; echo N | rbenv install 2.3.1; rbenv global 2.3.1"
+      args:
+        creates: "{{ rbenv_root }}/versions/2.3.1"
+
+    - name: install bundler
+      shell: "{{ rbenv_root }}/shims/gem install bundler"
+      args:
+        creates: "{{ rbenv_root }}/shims/bundle"
+
+    - name: change ~/.rbenv owner to vagrant
+      file: path={{ rbenv_root }} state=directory mode=0775 recurse=yes
+
+    - name: install nginx
+      yum: name=nginx update_cache=yes state=present
+    - name: Nginxを起動
+      service: name=nginx state=restarted enabled=yes
+    - name: install httpd-tools (認証キー作成用)
+      yum: name=httpd-tools update_cache=yes
