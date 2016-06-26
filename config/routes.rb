@@ -17,6 +17,10 @@ Rails.application.routes.draw do
     get 'mail/forward'
   end
 
+  namespace :api, defaults: { format: :json } do
+    resources :ng_words, :media_scaffolds, except: [:show, :new, :edit]
+  end
+
   # The priority is based upon order of creation: first created -> highest priority.
   # See how all your routes lay out with "rake routes".
 

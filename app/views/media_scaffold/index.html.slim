@@ -5,7 +5,7 @@
 .ibox-title
   | 投稿先の管理
 
-.ibox-content
+.ibox-content[ng-controller="MediaScaffoldController" ng-init="init()"]
   - if can? :create, @media_scaffold
     - for error in @media_scaffold.errors.full_messages
       li
@@ -69,24 +69,20 @@
             th.text-center
               | 操作
       tbody
-        - @media_scaffolds.each do |media_scaffold|
-          = simple_form_for(media_scaffold, url:url_for()) do |f|
-            tr
-              td.text[width="10%"]
-                = media_scaffold.id
-                = f.input_field :id, as: :hidden
-              td[width="30%"]
-                = media_scaffold.name
-                /= f.input_field :name, class: 'form-control', placeholder: '禁止語句を入力'
-              td[width="30%"]
-                = media_scaffold.icon
-                /= f.input_field :icon, class: 'form-control', placeholder: '置き換える語句を入力'
-              - if can? :update, @media_scaffolds
-                td.text-center
-                  button.btn.btn-primary.button-left[type="submit"]
-                    i.fa.fa-pencil-square-o
-                  - if can? :destroy, @media_scaffolds
-                    a.btn.btn-danger[id="ngword_delete_#{media_scaffold.id}" href="delete/#{media_scaffold.id}"]
-                      i.fa.fa-trash-o
+        tr[ng-repeat="media_scaffold in list"]
+          form.simple_form.edit_media_scaffold[name="edit_media_scaffold" id="edit_media_scaffold_{{media_scaffold.id}}"]
+            td.text[width="10%"]
+              | {{media_scaffold.id}}
+            td[width="30%"]
+              | {{media_scaffold.name}}
+            td[width="30%"]
+              | {{media_scaffold.icon}}
+            - if can? :update, @media_scaffold
+              td.text-center
+                button.btn.btn-primary.button-left[type="submit"]
+                  i.fa.fa-pencil-square-o
+                - if can? :destroy, @media_scaffold
+                  a.btn.btn-danger[id="ngword_delete_{{media_scaffold.id}}" ng-click="deleteMediaScaffold(media_scaffold)"]
+                    i.fa.fa-trash-o
 
 

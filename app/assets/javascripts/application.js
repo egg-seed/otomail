@@ -10,8 +10,19 @@
 // Read Sprockets README (https://github.com/rails/sprockets#sprockets-directives) for details
 // about supported directives.
 //= require jquery
+//=* require jquery.turbolinks
 //= require jquery_ujs
-//= require turbolinks
+//= require sweet-alert.min
+// require turbolinks
+//= require angular.min
+//= require angular-route.min
+//= require angular-resource.min
+//= require SweetAlert
+//= require ui-bootstrap-tpls-1.3.3.min
+// require services/NgWordService
+//= require app
+
+
 //= require_self
 
 

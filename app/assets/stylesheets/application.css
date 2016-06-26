@@ -16,3 +16,4 @@
  *= require 'custom'
  *= require_self
  */
+.nav, .pagination, .carousel, .panel-title a { cursor: pointer; }

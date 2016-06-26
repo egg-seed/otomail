@@ -14,44 +14,44 @@ module CRUDable
     def new
     end
 
-    def create
-      if resource.save
-      else
-      end
-    end
+    # def create
+    #   if resource.save
+    #   else
+    #   end
+    # end
 
     def edit
 
     end
 
-    def update
-      # if resource.update_attributes(resource_params)
-      #   respond_to do |format|
-      #     format.html do
-      #       flash[:success] = "#{message_title}の更新が完了しました。"
-      #       redirect_to "/#{params['group']}/#{controller_name}"
-      #     end
-      #     format.json do
-      #       render json: resource, status: :ok, location: "/#{params['group']}/#{controller_name}"
-      #     end
-      #   end
-      # else
-      #   respond_to do |format|
-      #     format.html do
-      #       render_file true, 'edit'
-      #     end
-      #     format.json { render json: resource.errors, status: :unprocessable_entity }
-      #   end
-      # end
-    end
+    # def update
+    #   # if resource.update_attributes(resource_params)
+    #   #   respond_to do |format|
+    #   #     format.html do
+    #   #       flash[:success] = "#{message_title}の更新が完了しました。"
+    #   #       redirect_to "/#{params['group']}/#{controller_name}"
+    #   #     end
+    #   #     format.json do
+    #   #       render json: resource, status: :ok, location: "/#{params['group']}/#{controller_name}"
+    #   #     end
+    #   #   end
+    #   # else
+    #   #   respond_to do |format|
+    #   #     format.html do
+    #   #       render_file true, 'edit'
+    #   #     end
+    #   #     format.json { render json: resource.errors, status: :unprocessable_entity }
+    #   #   end
+    #   # end
+    # end
 
-    def destroy
-      authorize! :destroy, resource
-      resource.destroy
-      respond_to do |format|
-        format.json { head :no_content }
-      end
-    end
+    # def destroy
+    #   authorize! :destroy, resource
+    #   resource.destroy
+    #   respond_to do |format|
+    #     format.json { head :no_content }
+    #   end
+    # end
 
     private
 

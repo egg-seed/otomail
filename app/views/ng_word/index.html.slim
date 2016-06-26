@@ -4,37 +4,41 @@
 .ibox-title
   | 禁止ワードの管理
 
-.ibox-content
+.ibox-content[ng-controller="NgWordController" ng-init="init()"]
 
   - if can? :create, @ng_word
     - for error in @ng_word.errors.full_messages
       li
         = error
     section#new
-      = simple_form_for(@ng_word, url:url_for()) do |f|
-        = f.input_field :str, class: 'form-control', placeholder: '禁止語句を入力'
-        = f.input_field :other_str, class: 'form-control', placeholder: '置き換える語句を入力'
-        = f.button :button, '追加', class: 'btn-primary'
-        /button.btn.btn-primary[type="submit"]
-        /  | 追加
+      form.simple_form.new_ng_word#new_ng_word[name="new_ng_word" ng-submit="addNgWord(str, other_str)"]
+        input.form-control type="text" name="str" ng-model="str" placeholder="禁止語句を入力" ng-required="true"
+        input.form-control type="text" name="other_str" ng-model="other_str" placeholder="置き換える語句を入力" ng-required="true"
+        button.btn.btn-primary[type="submit" uib-tooltip="After today restriction"]
+          | 追加
+        p.text-danger[ng-show="new_ng_word.str.$error.required"]
+          | 禁止語句は入力必須です
+        p.text-danger[ng-show="new_ng_word.other_str.$error.required"] 置き換える語句は入力必須です
 
   section#update
     table.table
       tbody
-        - @ng_words.each do |ngword|
-          = simple_form_for(ngword, url:url_for()) do |f|
-            tr
-              td.text
-                = ngword.id
-                = f.input_field :id, as: :hidden
-              td[width="40%"]
-                = f.input_field :str, class: 'form-control', placeholder: '禁止語句を入力'
-              td[width="40%"]
-                = f.input_field :other_str, class: 'form-control', placeholder: '置き換える語句を入力'
-              - if can? :update, @ng_words
-                td
-                  button.btn.btn-primary.button-left[type="submit"]
-                    i.fa.fa-pencil-square-o
-                  - if can? :destroy, @ng_words
-                    a.btn.btn-danger[id="ngword_delete_#{ngword.id}" href="delete/#{ngword.id}"]
-                      i.fa.fa-trash-o
+        tr[ng-repeat="ng_word in list"]
+          form.simple_form.edit_ng_word[name="edit_ng_word" id="edit_ng_word_{{ng_word.id}}"]
+            td.text
+              | {{ng_word.id}}
+            td[width="40%"]
+              input.form-control type="text" name="str" ng-init="ng_word.str" ng-model="ng_word.str"  placeholder="禁止語句を入力" ng-required="true"
+              p.text-danger[ng-show="edit_ng_word.ng_word.str.$error.required"]
+                | 禁止語句は入力必須です
+            td[width="40%"]
+              input.form-control type="text" name="other_str" value="ng_word.other_str" ng-model="ng_word.other_str" placeholder="置き換える語句を入力" ng-required="true"
+                p.text-danger[ng-show="edit_ng_word.ng_word.other_str.$error.required"]
+                  | 禁止語句は入力必須です
+            - if can? :update, @ng_word
+              td
+                button.btn.btn-primary.button-left[ng-click="updateNgWord(ng_word)" id="ngword_update_{{ng_word.id}}"]
+                  i.fa.fa-pencil-square-o
+                - if can? :destroy, @ng_word
+                  a.btn.btn-danger[id="ngword_delete_{{ng_word.id}}" ng-click="deleteNgWord(ng_word)"]
+                    i.fa.fa-trash-o
