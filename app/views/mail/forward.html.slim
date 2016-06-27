@@ -55,27 +55,57 @@
   hr[height='10px']
 
   section#update
-    table.table
+    .alert.alert-info
+      p
+        | Sort Type: {{ sortType }}
+      p
+        | Sort Reverse: {{ sortReverse }}
+      p
+        | Search Query: {{ searchName }}
+    form
+      .form-group
+        .input-group
+          span.input-group-addon
+            i.fa.fa-search
+          input.form-control[type="text" placeholder="名前で検索" ng-model="searchName"]
+
+    table.table.table-bordered.table-striped
       thead
         tr
           th
-            | ID
+            a[href="#" ng-click="sortType = 'id'; sortReverse = !sortReverse"]
+              | ID
+              span.fa.fa-caret-down[ng-show="sortType == 'id' && !sortReverse"]
+              span.fa.fa-caret-up[ng-show="sortType == 'id' && sortReverse"]
           th
-            | 名称
+            a[href="#" ng-click="sortType = 'name'; sortReverse = !sortReverse"]
+              | 名前
+              span.fa.fa-caret-down[ng-show="sortType == 'name' && !sortReverse"]
+              span.fa.fa-caret-up[ng-show="sortType == 'name' && sortReverse"]
+          th
+            a[href="#" ng-click="sortType = 'email'; sortReverse = !sortReverse"]
+              | メールアドレス
+              span.fa.fa-caret-down[ng-show="sortType == 'email' && !sortReverse"]
+              span.fa.fa-caret-up[ng-show="sortType == 'email' && sortReverse"]
           th
             | アイコン名
           th
-            | 送信日時
+            a[href="#" ng-click="sortType = 'send_at'; sortReverse = !sortReverse"]
+              | 送信日時
+              span.fa.fa-caret-down[ng-show="sortType == 'send_at' && !sortReverse"]
+              span.fa.fa-caret-up[ng-show="sortType == 'send_at' && sortReverse"]
           - if can? :update, @author
             th.text-center
               | 操作
       tbody
-        tr[ng-repeat="author in list"]
+        tr[ng-repeat="author in list | orderBy:sortType:sortReverse | filter:searchName"]
           form.simple_form.edit_author[name="edit_author" id="edit_author_{{author.id}}"]
             td.text[width="10%"]
               | {{author.id}}
             td[width="20%"]
               | {{author.name}}
+            td[width="20%"]
+              | {{author.email}}
             td[width="30%"]
               span[ng-repeat="medium in author.media"]
                 | {{medium.icon}} /

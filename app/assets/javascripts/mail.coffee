@@ -29,7 +29,12 @@ ng_app.controller "AuthorController", ($scope, Author) ->
 # 初期データを用意するメソッド
   $scope.init = ->
     @authorService = new Author(serverErrorHandler)
+    $scope.sortType     = 'id'
+    $scope.sortReverse  = false
+    $scope.searchName   = ''
+
     $scope.list = @authorService.all()
+
   # authorを追加する
   $scope.addAuthor = (str, other_str) ->
     str = $.trim(str)
