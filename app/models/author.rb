@@ -4,6 +4,7 @@
 #
 #  id            :integer          not null, primary key
 #  name          :string(255)      not null
+#  kana          :string(255)
 #  email         :string(320)      not null
 #  email_enable  :boolean          default(TRUE)
 #  spoofed_email :string(255)
@@ -14,7 +15,10 @@
 #
 
 class Author < ActiveRecord::Base
-  validates :name, presence: true
+  validates :name, :kana, presence: true
+  validates :name, allow_blank: true, length: { in: 1..64 }
+  # ふりがな
+  validates :kana, allow_blank: true, length: { in: 1..128 }, format: {with: /\A[\p{hiragana}]+\z/, message: 'はひらがなで入力して下さい。'}
   validates :email, uniqueness: true, on: :create
   validates :email, presence: true
   validates :email, :forward_email, allow_blank: true, length: { in: 10..50 }

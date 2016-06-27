@@ -17,11 +17,9 @@ nav.navbar-default.navbar-side[role="navigation"]
   .sidebar-collapse
     ul#main-menu.nav
       li.active-link
-        a[href="#{url_for(:root)}"]
+        a[href="#{url_for(:mail_forward)}"]
           i.fa.fa-envelope
           | メール配信ユーザの管理
-          span.badge
-            | Included
       li
         a[href="#{url_for(:media_scaffold_index)}"]
           i.fa.fa-table
@@ -34,15 +32,3 @@ nav.navbar-default.navbar-side[role="navigation"]
         a[href="#"]
           i.fa.fa-qrcode
           | ログインユーザの管理
-      li
-        a[href="#"]
-          i.fa.fa-bar-chart-o
-          | My Link Two
-      li
-        a[href="#"]
-          i.fa.fa-edit
-          | My Link Three 
-      li
-        a[href="#"]
-          i.fa.fa-edit
-          | My Link Five 

@@ -26,6 +26,7 @@ end
 # - 内部ID ※ 入力は英数のみ
 create_table 'authors', comment: '投稿者：メールで投稿', id: 'bigint primary key auto_increment', force: :cascade, options:   'ENGINE=InnoDB DEFAULT CHARSET=utf8' do |t|
   t.string   'name',          null: false, limit: 255
+  t.string   'kana',          null: true, limit: 255, comment:'振り仮名：名前のソートに使用する'
   # メールアドレスの 最大長は 64 + 1 + 255 = 320 文字
   t.string   'email',         null: false, limit: 320
   t.boolean  'email_enable',     default: true,  comment: 'フラグ： メールアドレスをそのまま使用するかどうかを設定。デフォルトはtrue（使用する）。falseの場合は spoofed_email を使用する。'

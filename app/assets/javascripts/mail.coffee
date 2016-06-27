@@ -35,6 +35,15 @@ ng_app.controller "AuthorController", ($scope, Author) ->
 
     $scope.list = @authorService.all()
 
+  $scope.isEnable = (medium, index) ->
+    block = 'block'
+#    if index == 3
+#      block = 'block'
+    if medium.enable
+      return block + ' label-success'
+    else
+      return block + ' label-default'
+
   # authorを追加する
   $scope.addAuthor = (str, other_str) ->
     str = $.trim(str)
