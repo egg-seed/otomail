@@ -28,13 +28,13 @@ ng_app.controller "MediaScaffoldController", ($scope, MediaScaffold) ->
 
 # 初期データを用意するメソッド
   $scope.init = ->
-    @mediaScaffoldService = new MediaScaffold(serverErrorHandler)
-    $scope.list = @mediaScaffoldService.all()
+    @authorService = new MediaScaffold(serverErrorHandler)
+    $scope.list = @authorService.all()
   # media_scaffoldを追加する
   $scope.addMediaScaffold = (str, other_str) ->
     str = $.trim(str)
     other_str = $.trim(other_str)
-    media_scaffold = @mediaScaffoldService.create('str' : str, 'other_str':  other_str)
+    media_scaffold = @authorService.create('str' : str, 'other_str':  other_str)
     # initメソッドで用意したlistの一番最初にmedia_scaffoldを追加する
     if str && other_str
       $scope.list.unshift(media_scaffold)
@@ -44,11 +44,11 @@ ng_app.controller "MediaScaffoldController", ($scope, MediaScaffold) ->
 
   $scope.updateMediaScaffold = (media_scaffold) ->
 #    console.log(media_scaffold)
-    @mediaScaffoldService.update(media_scaffold, 'str': media_scaffold.str, 'other_str':  media_scaffold.other_str)
+    @authorService.update(media_scaffold, 'str': media_scaffold.str, 'other_str':  media_scaffold.other_str)
   $scope.deleteMediaScaffold = (media_scaffold) ->
     console.log(media_scaffold)
     if confirm media_scaffold.name +  "を削除しますか?"
-      @mediaScaffoldService.delete(media_scaffold)
+      @authorService.delete(media_scaffold)
       $scope.list.splice($scope.list.indexOf(media_scaffold), 1)
 
   serverErrorHandler = ->

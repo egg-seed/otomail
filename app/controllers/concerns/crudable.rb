@@ -8,8 +8,8 @@ module CRUDable
     before_action :set_create_resource, only:[:create]
     before_action :set_model_var_name
 
-    def index
-    end
+    # def index
+    # end
 
     def new
     end

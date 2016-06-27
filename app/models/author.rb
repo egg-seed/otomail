@@ -25,7 +25,7 @@ class Author < ActiveRecord::Base
             if: Proc.new { |author| !author.email.nil? && author.email.length >= 10 && author.email.length <= 320 }
   validates :private_id, presence: true
   validates :private_id, allow_blank: true, format: { with:  /\A(?:[a-zA-Z0-9]+)\z/}
-  has_one :media, class_name: 'Medium', foreign_key: 'author_id', dependent: :delete
+  has_many :media, class_name: 'Medium', foreign_key: 'author_id', dependent: :delete_all
   after_initialize :set_default_value, if: :new_record?
   # before_validation :set_default_value
 

@@ -1,5 +1,90 @@
 - content_for :title do
-  | 【Otomail】メール転送
+  | 【Otomail】メール配信ユーザの管理
 
-h1 Mail#forward
-p Find me in app/views/mail/forward.html.slim
+.ibox-title
+  | メール配信ユーザの管理
+
+.ibox-content[ng-controller="AuthorController" ng-init="init()"]
+  - if can? :create, @author
+    /- for error in @author.errors.full_messages
+    /  li
+    /    = error
+    /section#new
+    /  = simple_form_for(@author, url:url_for(), html: {class: 'form-horizontal'}) do |f|
+    /    .form-group
+    /      label.col-sm-2.control-label
+    /        | 名称
+    /      .col-sm-7
+    /        = f.input_field :name, class: 'form-control', placeholder: '名称を入力'
+    /    .form-group
+    /      label.col-sm-2.control-label
+    /        | アイコン名
+    /      .col-sm-7
+    /        = f.input_field :icon, class: 'form-control', placeholder: 'アイコン名を入力'
+    /    .form-group
+    /      label.col-sm-2.control-label
+    /        | メールアドレス
+    /      .col-sm-7
+    /        .input-group
+    /          span.input-group-addon
+    /            | @
+    /          = f.input_field :email, as: :email, class: 'form-control', placeholder: 'メールアドレスを入力'
+    /    .form-group
+    /      label.col-sm-2.control-label
+    /        | 送信間隔
+    /      .col-sm-3
+    /        .input-group
+    /          = f.input_field :time_span, as: :integer, class: 'form-control', min: 0, placeholder: '送信間隔を入力'
+    /          span.input-group-addon
+    /            | 分
+    /      label.col-sm-1_5.text-left.control-label
+    /        | 最大文字
+    /      .col-sm-3.text-left
+    /        .input-group
+    /          = f.input_field :max_characters, as: :integer, class: 'form-control', min: 0, placeholder: '最大文字数を入力'
+    /          span.input-group-addon
+    /            | 字
+    /    .form-group
+    /      label.col-sm-2.control-label
+    /        | 有効・無効
+    /      .col-sm-1
+    /        = f.input_field :enable, as: :boolean, class: 'form-control', placeholder: '有効・無効'
+    /      .col-sm-2.text-right
+    /        = f.button :button, '追加', class: 'btn-primary'
+
+  hr[height='10px']
+
+  section#update
+    table.table
+      thead
+        tr
+          th
+            | ID
+          th
+            | 名称
+          th
+            | アイコン名
+          th
+            | 送信日時
+          - if can? :update, @author
+            th.text-center
+              | 操作
+      tbody
+        tr[ng-repeat="author in list"]
+          form.simple_form.edit_author[name="edit_author" id="edit_author_{{author.id}}"]
+            td.text[width="10%"]
+              | {{author.id}}
+            td[width="20%"]
+              | {{author.name}}
+            td[width="30%"]
+              span[ng-repeat="medium in author.media"]
+                | {{medium.icon}} /
+            td[width="20%"]
+              | {{author.send_at}}
+            - if can? :update, @author
+              td.text-center
+                button.btn.btn-primary.button-left[type="submit"]
+                  i.fa.fa-pencil-square-o
+                - if can? :destroy, @author
+                  a.btn.btn-danger[id="ngword_delete_{{author.id}}" ng-click="deleteMediaScaffold(author)"]
+                    i.fa.fa-trash-o

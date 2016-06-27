@@ -18,7 +18,7 @@ Rails.application.routes.draw do
   end
 
   namespace :api, defaults: { format: :json } do
-    resources :ng_words, :media_scaffolds, except: [:show, :new, :edit]
+    resources :ng_words, :media_scaffolds, :authors, except: [:show, :new, :edit]
   end
 
   # The priority is based upon order of creation: first created -> highest priority.
