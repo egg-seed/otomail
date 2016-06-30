@@ -63,7 +63,7 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
     label.col-sm-2.control-label
       | 有効・無効
     .col-sm-1
-      input.form-control type="checkbox" name="enable" ng-model="#{controller_name}.enable"  placeholder="有効・無効"
+      input.checkbox type="checkbox" name="enable" ng-model="#{controller_name}.enable"  placeholder="有効・無効"
     .col-sm-2.text-right
       button.btn.btn-primary[type="submit"]
         - if action_name == :edit or action_name == :update

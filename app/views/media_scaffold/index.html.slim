@@ -22,7 +22,7 @@ section#update
       tr[ng-repeat="media_scaffold in list"]
         form.simple_form.edit_media_scaffold[name="edit_media_scaffold" id="edit_media_scaffold_{{media_scaffold.id}}"]
           td.text-center
-            input[type="checkbox" ng-model="media_scaffold.enable" ng-click="toggleMediaScaffold(media_scaffold)"]
+            input.checkbox[type="checkbox" ng-model="media_scaffold.enable" ng-click="toggleMediaScaffold(media_scaffold)"]
           /| {{media_scaffold.enable}}
           td.text[width="10%"]
             | {{media_scaffold.id}}

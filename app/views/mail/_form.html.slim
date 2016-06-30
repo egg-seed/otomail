@@ -6,8 +6,6 @@
 /:spoofed_email
 /:forward_email
 /:private_id
-
-
   /validates :name, allow_blank: true, length: { in: 1..64 }
   /# ふりがな
 
@@ -33,7 +31,8 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
         | 入力して下さい
       span.text-danger[ng-show="#{action_name}_#{controller_name}.name.$error.maxlength"]
         | 64文字以内で入力して下さい
-    label.col-sm-1.text-left.control-label
+  .form-group
+    label.col-sm-2.control-label
       | ふりがな
     .col-sm-3
       /validates :kana, allow_blank: true, length: { in: 1..128 }, format: {with: /\A[\p{hiragana}\p{blank}]+\z/, message: 'はひらがなで入力して下さい。'}
@@ -42,21 +41,19 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
         | 入力して下さい
       span.text-danger[ng-show="#{action_name}_#{controller_name}.kana.$error.maxlength"]
         | 128文字以内で入力して下さい
-
-
   .form-group
     label.col-sm-2.control-label
       | システムID
     .col-sm-4
       /validates :private_id, presence: true
       /validates :private_id, allow_blank: true, format: { with:  /\A(?:[a-zA-Z0-9]+)\z/}
-      input.form-control type="text" name="icon" ng-model="#{controller_name}.icon" placeholder="システムIDを入力" ng-required="true" ng-maxlength= "32"
-      span.text-danger[ng-show="#{action_name}_#{controller_name}.icon.$error.maxlength"]
+      input.form-control type="text" name="private_id" ng-model="#{controller_name}.private_id" placeholder="システムIDを入力" ng-maxlength= "32"
+      span.text-danger[ng-show="#{action_name}_#{controller_name}.private_id.$error.maxlength"]
         | 32文字以内で入力して下さい
   .form-group
     label.col-sm-2.control-label
       | メールアドレス
-    .col-sm-7
+    .col-sm-4
       /validates :email, allow_blank: true, length: { in: 10..50 }
       .input-group
         span.input-group-addon
@@ -70,6 +67,9 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
         | 50文字以内で入力して下さい
       span.text-danger[ng-show="#{action_name}_#{controller_name}.email.$error.email"]
         | メールの形式が正しくありません
+    .col-sm-5
+      input.checkbox type="checkbox" name="email_enable" ng-model="#{controller_name}.email_enable"
+      label.normal アドレスをそのまま使う
   .form-group
     label.col-sm-2.control-label
       | 送信間隔
@@ -94,11 +94,7 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
       span.text-danger[ng-show="#{action_name}_#{controller_name}.max_characters.$error.number"]
         | 数字を入力して下さい
   .form-group
-    label.col-sm-2.control-label
-      | 有効・無効
-    .col-sm-1
-      input.form-control type="checkbox" name="enable" ng-model="#{controller_name}.enable"  placeholder="有効・無効"
-    .col-sm-2.text-right
+    .col-sm-5.text-right
       button.btn.btn-primary[type="submit"]
         - if action_name == :edit or action_name == :update
           | 更新
