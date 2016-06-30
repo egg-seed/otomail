@@ -1,6 +1,5 @@
 class NgWordController < ApplicationController
-  require 'concerns/crudable'
-  include CRUDable
+  include ::CRUDable
 
   def index
     @ng_word = params.include?(model_sym_name)? NgWord.new(resource_params):NgWord.new()

@@ -7,8 +7,8 @@ app.config ($httpProvider) ->
   authToken = $("meta[name=\"csrf-token\"]").attr("content")
   $httpProvider.defaults.headers.common["X-CSRF-TOKEN"] = authToken
 
-# AngularJSがturbolinksと一緒に動くようにする
-$(document).on 'page:load', ->
-  $('[ng-app]').each ->
-    module = $(this).attr('ng-app')
-    angular.bootstrap(this, [module])
+#app.config ($routeProvider, $locationProvider) ->
+#  $locationProvider.html5Mode true
+#  $routeProvider.when '/',                    redirectTo:  '/dashboard'
+#  $routeProvider.when '/dashboard',           templateUrl: '/templates/dashboard.html', controller: 'DashboardCtrl'
+#  $routeProvider.when '/admin/media_scaffold/:id/edit', templateUrl: '/admin/views/media_scaffold/edit.html', controller: 'MediaScaffoldController'

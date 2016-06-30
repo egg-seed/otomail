@@ -18,7 +18,7 @@ class Author < ActiveRecord::Base
   validates :name, :kana, presence: true
   validates :name, allow_blank: true, length: { in: 1..64 }
   # ふりがな
-  validates :kana, allow_blank: true, length: { in: 1..128 }, format: {with: /\A[\p{hiragana}]+\z/, message: 'はひらがなで入力して下さい。'}
+  validates :kana, allow_blank: true, length: { in: 1..128 }, format: {with: /\A[\p{hiragana}\p{blank}]+\z/, message: 'はひらがなで入力して下さい。'}
   validates :email, uniqueness: true, on: :create
   validates :email, presence: true
   validates :email, :forward_email, allow_blank: true, length: { in: 10..50 }
@@ -32,8 +32,24 @@ class Author < ActiveRecord::Base
   has_many :media, class_name: 'Medium', foreign_key: 'author_id', dependent: :delete_all
   after_initialize :set_default_value, if: :new_record?
   # before_validation :set_default_value
+  after_create :media_create
 
   private
+
+  # after_insert
+  def media_create
+    media_scaffolds = MediaScaffold.all
+    media = []
+    media_scaffolds.each do |media_scaffold|
+      medium = Medium.new
+      medium.author = self
+      medium.media_scaffold = media_scaffold
+      medium.email = media_scaffold.email
+      medium.enable = media_scaffold.enable
+      media << medium
+    end
+    Medium.import media
+  end
 
   def set_default_value
     self.private_id  ||= Author.count + 1

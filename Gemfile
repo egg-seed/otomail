@@ -67,6 +67,8 @@ gem 'capistrano3-unicorn'
 gem 'seed-fu', '~> 2.3'
 gem 'factory_girl_rails'
 gem 'faker'
+gem 'faker_japanese'
+gem 'activerecord-import'
 
 # Use Capistrano for deployment
 # gem 'capistrano-rails', group: :development

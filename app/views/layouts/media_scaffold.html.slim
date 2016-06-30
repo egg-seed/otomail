@@ -1,0 +1,14 @@
+- content_for :title do
+  | 【Otomail】投稿先の管理
+
+- content_for :content do
+  .ibox-title
+    | 投稿先の管理
+  - if action_name == 'edit' or action_name == 'update'
+    .ibox-content[ng-controller="MediaScaffoldController" ng-init="find(#{params[:id]})"]
+      = yield
+  - else
+    .ibox-content[ng-controller="MediaScaffoldController" ng-init="init()"]
+      = yield
+
+= render template: 'layouts/application'

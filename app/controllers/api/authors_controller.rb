@@ -1,6 +1,5 @@
 class Api::AuthorsController < ApplicationController
-  require 'concerns/api'
-  include Api
+  include ::Api
   skip_before_action :set_resources
 
   def index
@@ -10,7 +9,7 @@ class Api::AuthorsController < ApplicationController
 
   def resource_params
     params = [:name, :email, :email_enable, :spoofed_emai, :forward_email, :private_id]
-    params.require(model_sym_name).permit(&params)
+    params.require(model_sym_name).permit(*params)
   end
 
 end

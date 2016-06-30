@@ -174,18 +174,12 @@ section {
         &.text {
           padding:15px 0px 0px 0px;
         }
-        & > button {
-          &.button-left {
+        & > button, & > a {
+          &.button-left  {
             margin: 2px 5px 0px -10Px;
           }
         }
       }
-      //& > tbody > tr  {
-      //  /* 奇数行の背景色を変更 */
-      //  &:nth-child(odd){
-      //    background-color: #ee4c9b;
-      //  }
-      //}
 
       & > thead > tr > th,
       & > tbody > tr > th,

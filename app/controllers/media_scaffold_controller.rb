@@ -1,9 +1,17 @@
 class MediaScaffoldController < ApplicationController
-  require 'concerns/crudable'
-  include CRUDable
+  include ::CRUDable
+  skip_before_action :set_resource
 
   def index
     @media_scaffold = params.include?(model_sym_name)? MediaScaffold.new(resource_params):MediaScaffold.new()
+    authorize! :create, resource
+  end
+
+
+
+  def edit
+    @media_scaffold = params.include?(model_sym_name)? MediaScaffold.new(resource_params):MediaScaffold.new()
+    authorize! :update, @media_scaffold
   end
 
   def resource_params

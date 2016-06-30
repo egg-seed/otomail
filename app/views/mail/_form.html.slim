@@ -1,0 +1,106 @@
+/:id
+/:name
+/:kana
+/:email
+/:email_enable
+/:spoofed_email
+/:forward_email
+/:private_id
+
+
+  /validates :name, allow_blank: true, length: { in: 1..64 }
+  /# ふりがな
+
+  /validates :email, uniqueness: true, on: :create
+  /validates :email, presence: true
+  /validates :email, :forward_email, allow_blank: true, length: { in: 10..50 }
+  /validates :email, :forward_email, email: true,
+  /          if: Proc.new { |author| !author.email.nil? && author.email.length >= 10 && author.email.length <= 50 }
+  /validates :spoofed_email, allow_blank: true, length: { in: 10..320 } # ダミーが使用される可能性があるので長めに
+  /validates :spoofed_email, email: true,
+  /          if: Proc.new { |author| !author.email.nil? && author.email.length >= 10 && author.email.length <= 320 }
+
+
+form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{action_name}_#{controller_name}" ng-submit="#{ng_action}(#{controller_name})"]
+  .form-group
+    label.col-sm-2.control-label
+      | 名前
+    .col-sm-3
+      /validates :name, :kana, presence: true
+      /validates :name, allow_blank: true, length: { in: 1..64 }
+      input.form-control type="text" name="name" ng-model="#{controller_name}.name" placeholder="名前を入力" ng-required="true" ng-minlength="1" ng-maxlength= "64"
+      span.text-danger[ng-show="#{action_name}_#{controller_name}.name.$error.required"]
+        | 入力して下さい
+      span.text-danger[ng-show="#{action_name}_#{controller_name}.name.$error.maxlength"]
+        | 64文字以内で入力して下さい
+    label.col-sm-1.text-left.control-label
+      | ふりがな
+    .col-sm-3
+      /validates :kana, allow_blank: true, length: { in: 1..128 }, format: {with: /\A[\p{hiragana}\p{blank}]+\z/, message: 'はひらがなで入力して下さい。'}
+      input.form-control type="text" name="kana" ng-model="#{controller_name}.kana" placeholder="ふりがなを入力" ng-required="true" ng-minlength="1" ng-maxlength= "128"
+      span.text-danger[ng-show="#{action_name}_#{controller_name}.kana.$error.required"]
+        | 入力して下さい
+      span.text-danger[ng-show="#{action_name}_#{controller_name}.kana.$error.maxlength"]
+        | 128文字以内で入力して下さい
+
+
+  .form-group
+    label.col-sm-2.control-label
+      | システムID
+    .col-sm-4
+      /validates :private_id, presence: true
+      /validates :private_id, allow_blank: true, format: { with:  /\A(?:[a-zA-Z0-9]+)\z/}
+      input.form-control type="text" name="icon" ng-model="#{controller_name}.icon" placeholder="システムIDを入力" ng-required="true" ng-maxlength= "32"
+      span.text-danger[ng-show="#{action_name}_#{controller_name}.icon.$error.maxlength"]
+        | 32文字以内で入力して下さい
+  .form-group
+    label.col-sm-2.control-label
+      | メールアドレス
+    .col-sm-7
+      /validates :email, allow_blank: true, length: { in: 10..50 }
+      .input-group
+        span.input-group-addon
+          | @
+        input.form-control type="email" name="email" ng-model="#{controller_name}.email" placeholder="メールアドレスを入力" ng-required="true" ng-minlength="10" ng-maxlength= "50"
+      span.text-danger[ng-show="#{action_name}_#{controller_name}.email.$error.required"]
+        | 入力して下さい
+      span.text-danger[ng-show="#{action_name}_#{controller_name}.email.$error.minlength"]
+        | 10文字以上で入力して下さい
+      span.text-danger[ng-show="#{action_name}_#{controller_name}.email.$error.maxlength"]
+        | 50文字以内で入力して下さい
+      span.text-danger[ng-show="#{action_name}_#{controller_name}.email.$error.email"]
+        | メールの形式が正しくありません
+  .form-group
+    label.col-sm-2.control-label
+      | 送信間隔
+    .col-sm-3
+      .input-group
+        input.form-control type="number" name="time_span" ng-model="#{controller_name}.time_span" placeholder="送信間隔を入力" ng-required="true" min="0"
+        span.input-group-addon
+          | 分
+      span.text-danger[ng-show="#{action_name}_#{controller_name}.time_span.$error.required"]
+        | 入力して下さい
+      span.text-danger[ng-show="#{action_name}_#{controller_name}.time_span.$error.number"]
+        | 数字を入力して下さい
+    label.col-sm-1_5.text-left.control-label
+      | 最大文字
+    .col-sm-3.text-left
+      .input-group
+        input.form-control type="number" name="max_characters" ng-model="#{controller_name}.max_characters" placeholder="最大文字数を入力" ng-required="true" min="0"
+        span.input-group-addon
+          | 字
+      span.text-danger[ng-show="#{action_name}_#{controller_name}.max_characters.$error.required"]
+        | 入力して下さい
+      span.text-danger[ng-show="#{action_name}_#{controller_name}.max_characters.$error.number"]
+        | 数字を入力して下さい
+  .form-group
+    label.col-sm-2.control-label
+      | 有効・無効
+    .col-sm-1
+      input.form-control type="checkbox" name="enable" ng-model="#{controller_name}.enable"  placeholder="有効・無効"
+    .col-sm-2.text-right
+      button.btn.btn-primary[type="submit"]
+        - if action_name == :edit or action_name == :update
+          | 更新
+        - else
+          | 追加

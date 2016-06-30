@@ -1,17 +1,22 @@
+require 'crudable'
 module Api
   extend ActiveSupport::Concern
-  require 'concerns/crudable'
-  include CRUDable
+  include ::CRUDable
 
   def index
   end
 
+  def show
+  end
+
   def create
+    authorize! :create, resource
     obj = resource.tap(&:save!)
     render json: obj, status: 201
   end
 
   def update
+    authorize! :update, resource
     resource.update!(resource_params)
     render nothing: true, status: 204
   end

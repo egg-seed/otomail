@@ -1,88 +1,41 @@
-- content_for :title do
-  | 【Otomail】投稿先の管理
+- if can? :create, @media_scaffold
+  section#new
+    = render partial: 'media_scaffold/form', locals: {controller_name:controller.controller_name,  action_name:'new', ng_action: :addMediaScaffold }
+hr[height='10px']
 
-
-.ibox-title
-  | 投稿先の管理
-
-.ibox-content[ng-controller="MediaScaffoldController" ng-init="init()"]
-  - if can? :create, @media_scaffold
-    - for error in @media_scaffold.errors.full_messages
-      li
-        = error
-    section#new
-      = simple_form_for(@media_scaffold, url:url_for(), html: {class: 'form-horizontal'}) do |f|
-        .form-group
-          label.col-sm-2.control-label
-            | 名称
-          .col-sm-7
-            = f.input_field :name, class: 'form-control', placeholder: '名称を入力'
-        .form-group
-          label.col-sm-2.control-label
-            | アイコン名
-          .col-sm-7
-            = f.input_field :icon, class: 'form-control', placeholder: 'アイコン名を入力'
-        .form-group
-          label.col-sm-2.control-label
-            | メールアドレス
-          .col-sm-7
-            .input-group
-              span.input-group-addon
-                | @
-              = f.input_field :email, as: :email, class: 'form-control', placeholder: 'メールアドレスを入力'
-        .form-group
-          label.col-sm-2.control-label
-            | 送信間隔
-          .col-sm-3
-            .input-group
-              = f.input_field :time_span, as: :integer, class: 'form-control', min: 0, placeholder: '送信間隔を入力'
-              span.input-group-addon
-                | 分
-          label.col-sm-1_5.text-left.control-label
-            | 最大文字
-          .col-sm-3.text-left
-            .input-group
-              = f.input_field :max_characters, as: :integer, class: 'form-control', min: 0, placeholder: '最大文字数を入力'
-              span.input-group-addon
-                | 字
-        .form-group
-          label.col-sm-2.control-label
-            | 有効・無効
-          .col-sm-1
-            = f.input_field :enable, as: :boolean, class: 'form-control', placeholder: '有効・無効'
-          .col-sm-2.text-right
-            = f.button :button, '追加', class: 'btn-primary'
-
-  hr[height='10px']
-
-  section#update
-    table.table.table-bordered.table-striped
-      thead
-        tr
-          th
-            | ID
-          th
-            | 名称
-          th
-            | アイコン名
+section#update
+  table.table.table-bordered.table-striped
+    thead
+      tr
+        th[width="1%"]
+          | 有効？
+        th
+          | ID
+        th
+          | 名称
+        th
+          | アイコン名
+        - if can? :update, @media_scaffold
+          th.text-center
+            | 操作
+    tbody
+      tr[ng-repeat="media_scaffold in list"]
+        form.simple_form.edit_media_scaffold[name="edit_media_scaffold" id="edit_media_scaffold_{{media_scaffold.id}}"]
+          td.text-center
+            input[type="checkbox" ng-model="media_scaffold.enable" ng-click="toggleMediaScaffold(media_scaffold)"]
+          /| {{media_scaffold.enable}}
+          td.text[width="10%"]
+            | {{media_scaffold.id}}
+          td[width="30%"]
+            | {{media_scaffold.name}}
+          td[width="30%"]
+            | {{media_scaffold.icon}}
           - if can? :update, @media_scaffold
-            th.text-center
-              | 操作
-      tbody
-        tr[ng-repeat="media_scaffold in list"]
-          form.simple_form.edit_media_scaffold[name="edit_media_scaffold" id="edit_media_scaffold_{{media_scaffold.id}}"]
-            td.text[width="10%"]
-              | {{media_scaffold.id}}
-            td[width="30%"]
-              | {{media_scaffold.name}}
-            td[width="30%"]
-              | {{media_scaffold.icon}}
-            - if can? :update, @media_scaffold
-              td.text-center
-                button.btn.btn-primary.button-left[type="submit"]
-                  i.fa.fa-pencil-square-o
-                - if can? :destroy, @media_scaffold
-                  a.btn.btn-danger[id="ngword_delete_{{media_scaffold.id}}" ng-click="deleteMediaScaffold(media_scaffold)"]
-                    i.fa.fa-trash-o
+            td.text-center
+              a.btn.btn-primary.button-left[href="admin/media_scaffold/{{media_scaffold.id}}/edit"]
+                i.fa.fa-pencil-square-o
+              - if can? :destroy, @media_scaffold
+                a.btn.btn-danger[id="ngword_delete_{{media_scaffold.id}}" ng-click="deleteMediaScaffold(media_scaffold)"]
+                  i.fa.fa-trash-o
 
 

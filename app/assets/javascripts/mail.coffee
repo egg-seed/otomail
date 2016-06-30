@@ -12,7 +12,11 @@ ng_app.factory 'Author', ($resource, $http) ->
       @errorHandler = errorHandler
     all: ->
       @service.query((-> null), @errorHandler)
-
+    find: (id, successHandler) ->
+      @service.get(id: id, ((list)->
+          successHandler?(list)
+          list),
+        @errorHandler)
     create: (attrs) ->
       new @service(author: attrs).$save ((author) -> attrs.id = author.id), @errorHandler
       attrs
@@ -34,6 +38,11 @@ ng_app.controller "AuthorController", ($scope, Author) ->
     $scope.searchName   = ''
 
     $scope.list = @authorService.all()
+
+  $scope.find = (id) ->
+    @authorService = new Author(serverErrorHandler)
+    $scope.mail = @authorService.find(id)
+
 
   $scope.isEnable = (medium, index) ->
     block = 'block'

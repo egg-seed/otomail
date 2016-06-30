@@ -14,7 +14,7 @@
       form.simple_form.new_ng_word#new_ng_word[name="new_ng_word" ng-submit="addNgWord(str, other_str)"]
         input.form-control type="text" name="str" ng-model="str" placeholder="禁止語句を入力" ng-required="true"
         input.form-control type="text" name="other_str" ng-model="other_str" placeholder="置き換える語句を入力" ng-required="true"
-        button.btn.btn-primary[type="submit" uib-tooltip="After today restriction"]
+        button.btn.btn-primary[type="submit"]
           | 追加
         p.text-danger[ng-show="new_ng_word.str.$error.required"]
           | 禁止語句は入力必須です
