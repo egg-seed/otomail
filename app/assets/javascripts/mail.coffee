@@ -29,6 +29,7 @@ ng_app.factory 'Author', ($resource, $http) ->
 
 
 ng_app.controller "AuthorController", ($scope, Author) ->
+  $scope.emailEnableValue = true
 
 # 初期データを用意するメソッド
   $scope.init = ->
@@ -52,6 +53,10 @@ ng_app.controller "AuthorController", ($scope, Author) ->
       return block + ' label-success'
     else
       return block + ' label-default'
+
+  $scope.toggleSpoofedEmail = (author) ->
+    $scope.emailEnableValue = author.email_enable
+    console.log(author)
 
   # authorを追加する
   $scope.addAuthor = (str, other_str) ->

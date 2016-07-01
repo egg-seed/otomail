@@ -20,7 +20,7 @@ FactoryGirl.define do
     kana { name.yomi }
     email { Faker::Internet.safe_email }
     email_enable { [true, false].sample }
-    spoofed_email { ['', Faker::Internet.safe_email].sample }
+    spoofed_email { Faker::Internet.safe_email unless email_enable }
     forward_email { ['', Faker::Internet.safe_email].sample }
   end
 end
