@@ -22,5 +22,6 @@ FactoryGirl.define do
     email_enable { [true, false].sample }
     spoofed_email { Faker::Internet.safe_email unless email_enable }
     forward_email { ['', Faker::Internet.safe_email].sample }
+    send_at { Faker::Time.between(30.days.ago , 0.days.ago) }
   end
 end

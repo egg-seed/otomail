@@ -17,6 +17,11 @@ ng_app.factory 'Author', ($resource, $http) ->
           successHandler?(list)
           list),
         @errorHandler)
+    default_media: ->
+      $resource('/api/media_scaffolds/default_media', {}, {
+        names: { method: 'GET', isArray: true }
+      }).query((-> null), @errorHandler)
+
     create: (attrs) ->
       new @service(author: attrs).$save ((author) -> attrs.id = author.id), @errorHandler
       attrs
@@ -44,6 +49,12 @@ ng_app.controller "AuthorController", ($scope, Author) ->
     @authorService = new Author(serverErrorHandler)
     $scope.mail = @authorService.find(id)
 
+  $scope.default_media = ->
+    @authorService = new Author(serverErrorHandler)
+    console.log(@authorService.default_media())
+    $scope.mail = {}
+    $scope.mail.media = @authorService.default_media()
+
 
   $scope.isEnable = (medium, index) ->
     block = 'block'
@@ -56,23 +67,46 @@ ng_app.controller "AuthorController", ($scope, Author) ->
 
   $scope.toggleSpoofedEmail = (author) ->
     $scope.emailEnableValue = author.email_enable
-    console.log(author)
+#    console.log(author)
+    if author.email_enable
+      author.spoofed_email = ''
+
 
   # authorを追加する
-  $scope.addAuthor = (str, other_str) ->
-    str = $.trim(str)
-    other_str = $.trim(other_str)
-    author = @authorService.create('str' : str, 'other_str':  other_str)
+  $scope.addAuthor = (author) ->
+    author = @authorService.create(
+        'name': author.name,
+        'kana': author.kana,
+        'private_id': author.private_id,
+        'email': author.email,
+        'email_enable': author.true,
+        'forward_email': author.forward_email,
+        'spoofed_email': author.spoofed_email,
+        'media_attributes': author.media
+      )
     # initメソッドで用意したlistの一番最初にauthorを追加する
-    if str && other_str
-      $scope.list.unshift(author)
-      # 入力テキストフィールドを空にする
-      $scope.str = ""
-      $scope.other_str = ""
+    if author
+      author = ""
 
   $scope.updateAuthor = (author) ->
-#    console.log(author)
-    @authorService.update(author, 'str': author.str, 'other_str':  author.other_str)
+#m {id: 579, name: "浜野 通",
+#  kana: "はまの つう",
+#  email: "elaina.botsford@example.net",
+#  email_enable: true…
+#  forward_email: ""id: 579kana: "はまの つう"media: Array[4]name: "浜野 通"private_id: "1"send_at: "2016-07-01 13:32:54"spoofed_email: null__proto__: Object
+
+    console.log(author)
+    @authorService.update(
+      author,
+      'name': author.name,
+      'kana': author.kana,
+      'private_id': author.private_id,
+      'email': author.email,
+      'email_enable': author.true,
+      'forward_email': author.forward_email,
+      'spoofed_email': author.spoofed_email,
+      'media_attributes': author.media
+    )
   $scope.deleteAuthor = (author) ->
     console.log(author)
     if confirm author.name +  "を削除しますか?"

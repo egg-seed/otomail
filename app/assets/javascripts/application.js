@@ -17,6 +17,7 @@
 //= require angular.min
 //= require angular-route.min
 //= require angular-resource.min
+//= require angular-messages.min
 //= require SweetAlert
 //= require ui-bootstrap-tpls-1.3.3.min
 // require services/NgWordService
@@ -24,5 +25,4 @@
 
 
 //= require_self
-
 

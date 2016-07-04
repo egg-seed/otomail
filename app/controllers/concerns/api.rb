@@ -11,14 +11,24 @@ module Api
 
   def create
     authorize! :create, resource
-    obj = resource.tap(&:save!)
-    render json: obj, status: 201
+    if resource.valid?
+      obj = resource.tap(&:save!)
+      render json: obj, status: 201
+    else
+      render nothing: true, status: 500
+    end
+
   end
 
   def update
     authorize! :update, resource
-    resource.update!(resource_params)
-    render nothing: true, status: 204
+    if resource.valid?
+      resource.update!(resource_params)
+      render nothing: true, status: 204
+    else
+      render nothing: true, status: 500
+    end
+
   end
 
   def destroy

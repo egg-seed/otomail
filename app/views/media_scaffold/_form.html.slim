@@ -5,20 +5,22 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
     .col-sm-7
       /validates :name, allow_blank: true, length: { in: 1..255 }
       input.form-control type="text" name="name" ng-model="#{controller_name}.name" placeholder="名称を入力" ng-required="true" ng-minlength="1" ng-maxlength= "255"
-      span.text-danger[ng-show="#{action_name}_#{controller_name}.name.$error.required"]
-        | 入力して下さい
-      span.text-danger[ng-show="#{action_name}_#{controller_name}.name.$error.maxlength"]
-        | 255文字以内で入力して下さい
+      span[ng-messages="#{action_name}_#{controller_name}.name.$error"]
+        span.text-danger[ng-message="required"]
+          | 入力して下さい
+        span.text-danger[ng-message="minlength, maxlength"]
+          | 255文字以内で入力して下さい
   .form-group
     label.col-sm-2.control-label
       | アイコン名
     .col-sm-7
       /validates :icon, allow_blank: true, length: { in: 1..20 }
       input.form-control type="text" name="icon" ng-model="#{controller_name}.icon" placeholder="アイコン名を入力" ng-required="true" ng-minlength="1" ng-maxlength= "20"
-      span.text-danger[ng-show="#{action_name}_#{controller_name}.icon.$error.required"]
-        | 入力して下さい
-      span.text-danger[ng-show="#{action_name}_#{controller_name}.icon.$error.maxlength"]
-        | 20文字以内で入力して下さい
+      span[ng-messages="#{action_name}_#{controller_name}.icon.$error"]
+        span.text-danger[ng-message="required"]
+          | 入力して下さい
+        span.text-danger[ng-message="minlength, maxlength"]
+          | 20文字以内で入力して下さい
   .form-group
     label.col-sm-2.control-label
       | メールアドレス
@@ -28,14 +30,15 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
         span.input-group-addon
           | @
         input.form-control type="email" name="email" ng-model="#{controller_name}.email" placeholder="メールアドレスを入力" ng-required="true" ng-minlength="10" ng-maxlength= "50"
-      span.text-danger[ng-show="#{action_name}_#{controller_name}.email.$error.required"]
-        | 入力して下さい
-      span.text-danger[ng-show="#{action_name}_#{controller_name}.email.$error.minlength"]
-        | 10文字以上で入力して下さい
-      span.text-danger[ng-show="#{action_name}_#{controller_name}.email.$error.maxlength"]
-        | 50文字以内で入力して下さい
-      span.text-danger[ng-show="#{action_name}_#{controller_name}.email.$error.email"]
-        | メールの形式が正しくありません
+      span[ng-messages="#{action_name}_#{controller_name}.email.$error"]
+        span.text-danger[ng-message="required"]
+          | 入力して下さい
+        span.text-danger[ng-message="minlength"]
+          | 10文字以上で入力して下さい
+        span.text-danger[ng-message="maxlength"]
+          | 50文字以下で入力して下さい
+        span.text-danger[ng-message="email"]
+          | メールの形式が正しくありません
   .form-group
     label.col-sm-2.control-label
       | 送信間隔
@@ -44,10 +47,11 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
         input.form-control type="number" name="time_span" ng-model="#{controller_name}.time_span" placeholder="送信間隔を入力" ng-required="true" min="0"
         span.input-group-addon
           | 分
-      span.text-danger[ng-show="#{action_name}_#{controller_name}.time_span.$error.required"]
-        | 入力して下さい
-      span.text-danger[ng-show="#{action_name}_#{controller_name}.time_span.$error.number"]
-        | 数字を入力して下さい
+      span[ng-messages="#{action_name}_#{controller_name}.time_span.$error"]
+        span.text-danger[ng-message="required"]
+          | 入力して下さい
+        span.text-danger[ng-message="number"]
+          | 数字を入力して下さい
     label.col-sm-1_5.text-left.control-label
       | 最大文字
     .col-sm-3.text-left
@@ -55,10 +59,11 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
         input.form-control type="number" name="max_characters" ng-model="#{controller_name}.max_characters" placeholder="最大文字数を入力" ng-required="true" min="0"
         span.input-group-addon
           | 字
-      span.text-danger[ng-show="#{action_name}_#{controller_name}.max_characters.$error.required"]
-        | 入力して下さい
-      span.text-danger[ng-show="#{action_name}_#{controller_name}.max_characters.$error.number"]
-        | 数字を入力して下さい
+      span[ng-messages="#{action_name}_#{controller_name}.max_characters.$error"]
+        span.text-danger[ng-message="required"]
+          | 入力して下さい
+        span.text-danger[ng-message="number"]
+          | 数字を入力して下さい
   .form-group
     label.col-sm-2.control-label
       | 有効・無効

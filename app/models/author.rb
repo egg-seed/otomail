@@ -33,11 +33,13 @@ class Author < ActiveRecord::Base
   after_initialize :set_default_value, if: :new_record?
   # before_validation :set_default_value
   after_create :media_create
+  accepts_nested_attributes_for :media
 
   private
 
   # after_insert
   def media_create
+    return if self.media.present?
     media_scaffolds = MediaScaffold.all
     media = []
     media_scaffolds.each do |media_scaffold|
@@ -52,6 +54,6 @@ class Author < ActiveRecord::Base
   end
 
   def set_default_value
-    self.private_id  ||= Author.count + 1
+    self.private_id  ||= Author.maximum('id') + 1
   end
 end

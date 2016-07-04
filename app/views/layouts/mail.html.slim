@@ -7,6 +7,9 @@
   - if action_name == 'edit' or action_name == 'update'
     .ibox-content[ng-controller="AuthorController" ng-init="find(#{params[:id]})"]
       = yield
+  - elsif action_name == 'new'
+    .ibox-content[ng-controller="AuthorController" ng-init="default_media()"]
+      = yield
   - else
     .ibox-content[ng-controller="AuthorController" ng-init="init()"]
       = yield
