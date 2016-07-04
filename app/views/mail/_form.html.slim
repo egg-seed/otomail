@@ -37,7 +37,7 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
       | ふりがな
     .col-sm-3
       /validates :kana, allow_blank: true, length: { in: 1..128 }, format: {with: /\A[\p{hiragana}\p{blank}]+\z/, message: 'はひらがなで入力して下さい。'}
-      input.form-control type="text" name="kana" ng-model="#{controller_name}.kana" placeholder="ふりがなを入力" required="true" ng-minlength="1" ng-maxlength= "128" ng-pattern="/^[ぁ-ゞ]+$/"
+      input.form-control type="text" name="kana" ng-model="#{controller_name}.kana" placeholder="ふりがなを入力" required="true" ng-minlength="1" ng-maxlength= "128" ng-pattern="/^[ぁ-ゞ-ー  ]+$/"
       span[ng-messages="#{action_name}_#{controller_name}.kana.$error"]
         span.text-danger[ng-message="required"]
           | 入力して下さい
