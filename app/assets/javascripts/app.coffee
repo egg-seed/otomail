@@ -29,32 +29,33 @@ app.directive('authorEmailUniqueValidator',
             () ->
               return
           )
-
-
-
         valid = true
 
         def = $q.defer();
 
-        $http.post('/api/authors/valid_unique', {'author':{'email': value}})
+        try
+          $http.post('/api/authors/valid_unique', {'author':{'email': value}})
 #        .catch(
 #          (e)->
 #            console.log("got an error in initial processing",e)
 #            valid = false
 #            false
 #        )
-        .then(
-          resolved = () ->
-            console.log('OK?')
-            #            console.log($q.reject())
+          .then(
+            () ->
+              console.log('OK?')
+              #            console.log($q.reject())
 
-            true
-          rejected = () ->
-            console.log('error?')
-            $q.reject('exists')
+              true
+            () ->
+              console.log('error?')
+              $q.reject('exists')
+          ).promise
+        catch e
+          console.log("got an error in initial processing",e)
+          false
 
 
-        )
 #        def.promise
 #        console.log('-----------------')
 #        console.log(valid)

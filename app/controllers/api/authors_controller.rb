@@ -13,9 +13,6 @@ class Api::AuthorsController < ApplicationController
   end
 
   def valid_unique()
-    p 'valid_unique-----'
-    p resource_params
-
     if Author.where(resource_params).count('id') == 0
       render nothing: true, status: 200
     else
