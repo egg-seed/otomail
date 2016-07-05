@@ -12,11 +12,17 @@ section#update
   /  p
   /    | Search Query: {{ searchName }}
   form
-    .form-group
-      .input-group.col-sm-4
-        span.input-group-addon
-          i.fa.fa-search
-        input.form-control[type="text" placeholder="名前で検索" ng-model="searchName"]
+    .col-sm-6
+      .form-group
+        .input-group.col-sm-8
+          span.input-group-addon
+            i.fa.fa-search
+          input.form-control[type="text" placeholder="名前で検索" ng-model="searchName"]
+    - if can? :destroy, @author
+      .col-sm-4.text-right
+        a.btn.btn-warning[ng-href="admin/author/csv_download.csv"]
+          | CSVエクスポート
+
 
   table.table.table-bordered.table-striped
     thead

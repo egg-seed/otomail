@@ -100,6 +100,7 @@ namespace :deploy do
       within release_path do
         execute "rm -f #{fetch(:release_path)}/bin/*"
         execute :rake, %w(rails:update:bin -a)
+        execute :rake, %w(bower:install)
       end
     end
   end

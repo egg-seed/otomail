@@ -1,7 +1,12 @@
 class MailController < ApplicationController
-  before_action :set_resource
+  before_action :set_resource, except: %w(csv_download)
   def forward
 
+  end
+
+  def csv_download
+    authorize! :destroy, resource
+    @authors = Author.eager_load({'media' => 'media_scaffold'}).merge(MediaScaffold.enabled).merge(Medium.enabled)
   end
 
   def new

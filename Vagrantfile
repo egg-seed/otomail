@@ -91,13 +91,16 @@ Vagrant.configure(2) do |config|
         }
     }
   end
-#   config.vm.provision 'shell', inline: <<-SHELL
-# cd /vagrant
-# rm -rf vendor/bundle/ruby/2.2.0
-# rm -rf Gemfile.lock
-# bundler install
-# rbenv rehash
-#   SHELL
+  config.vm.provision 'shell', inline: <<-SHELL
+rbenv rehash
+cd /vagrant
+rm -rf vendor/bundle/ruby/2.3.0
+rm -rf Gemfile.lock
+bundle config build.nokogiri --use-system-libraries
+bundle install
+bundle exec ridgepole --apply -c config/database.yml -f db/schemafile.rb --enable-mysql-awesome
+bundle exec rake db:seed_fu
+  SHELL
 end
 
 

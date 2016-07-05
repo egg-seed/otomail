@@ -17,4 +17,5 @@ class Medium < ActiveRecord::Base
             if: Proc.new { |media_scaffold| !media_scaffold.email.nil? && media_scaffold.email.length >= 10 && media_scaffold.email.length <= 50 }
   belongs_to :author, class_name: 'Author', foreign_key: 'author_id'
   belongs_to :media_scaffold, class_name: 'MediaScaffold', foreign_key: 'media_scaffold_id'
+  scope :enabled, ->  { where(enable: true) }
 end

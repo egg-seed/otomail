@@ -16,6 +16,8 @@ Rails.application.routes.draw do
     get 'author/new' => 'mail#new', as: :author_new
     # 投稿者 編集 （投稿者のメール設定の編集）
     get 'author/:id/edit' => 'mail#edit', as: :author_edit, id: /\d+/
+    # CSVエクスポート
+    get 'author/csv_download' => 'mail#csv_download', constraints: {format: :csv}
 
     # AngularJSの画面遷移の為の静的（部分出力）ファイル
     get 'views/:controller_name/:action_name.html' => 'templates#generate', controller_name: /[\d\w]+/, action_name:/[\d\w]+/

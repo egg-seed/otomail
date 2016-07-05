@@ -10,6 +10,9 @@
   - elsif action_name == 'new'
     .ibox-content[ng-controller="AuthorController" ng-init="default_media()"]
       = yield
+  - elsif action_name  == 'csv_download'
+    .ibox-content
+      = yield
   - else
     .ibox-content[ng-controller="AuthorController" ng-init="init()"]
       = yield

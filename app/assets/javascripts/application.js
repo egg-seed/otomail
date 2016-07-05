@@ -23,6 +23,5 @@
 // require services/NgWordService
 //= require app
 
-
 //= require_self
 
