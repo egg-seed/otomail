@@ -51,6 +51,8 @@ class Author < ActiveRecord::Base
       media << medium
     end
     Medium.import media
+
+    ActiveRecord::Import::Result
   end
 
   def set_default_value

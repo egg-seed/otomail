@@ -17,7 +17,6 @@ module Api
     else
       render nothing: true, status: 500
     end
-
   end
 
   def update

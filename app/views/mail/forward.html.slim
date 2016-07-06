@@ -19,10 +19,13 @@ section#update
             i.fa.fa-search
           input.form-control[type="text" placeholder="名前で検索" ng-model="searchName"]
     - if can? :destroy, @author
-      .col-sm-4.text-right
+      .col-sm-3.text-right
         a.btn.btn-warning[ng-href="admin/author/csv_download.csv"]
           | CSVエクスポート
-
+      .col-sm-3
+        input.form-control#file_hidden[type="file" style="display:none;"]
+        a.btn.btn-primary#csv_import[ng-href=""]
+          | CSVインポート
 
   table.table.table-bordered.table-striped
     thead
@@ -72,5 +75,5 @@ section#update
               a.btn.btn-primary.button-left[ng-href="admin/author/{{author.id}}/edit"]
                 i.fa.fa-pencil-square-o
               - if can? :destroy, @author
-                a.btn.btn-danger[id="ngword_delete_{{author.id}}" ng-click="deleteMediaScaffold(author)"]
+                a.btn.btn-danger[id="ngword_delete_{{author.id}}" ng-click="deleteAuthor(author)"]
                   i.fa.fa-trash-o

@@ -26,6 +26,7 @@ Rails.application.routes.draw do
   namespace :api, defaults: { format: :json } do
     get 'media_scaffolds/default_media'
     post 'authors/valid_unique'
+    post 'authors/import'
     resources :ng_words, :media_scaffolds, :authors, except: [:new, :edit]
   end
 

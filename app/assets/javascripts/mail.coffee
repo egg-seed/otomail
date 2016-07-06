@@ -115,3 +115,33 @@ ng_app.controller "AuthorController", ($scope, Author) ->
 
   serverErrorHandler = ->
     alert("サーバーでエラーが発生しました。画面を更新し、もう一度試してください。")
+
+# JQuery
+$ ->
+  $.ajaxPrefilter( (options, originalOptions, jqXHR) ->
+    authToken = $("meta[name=\"csrf-token\"]").attr("content")
+    jqXHR.setRequestHeader('X-CSRF-Token', authToken)
+  )
+
+  $('#file_hidden').on('change', (e)->
+    e.preventDefault()
+    formData = new FormData()
+    formData.append('import_file', $(this).prop("files")[0])
+    $.ajax({
+      url: '/api/authors/import',
+      type: 'post',
+      data: formData,
+      processData: false,
+      contentType: false,
+      dataType: 'html'
+    })
+    
+#      complete: function(){},
+#        success: function(res) {}
+
+
+  )
+  $('#csv_import').on('click', ()->
+    $('#file_hidden').click()
+  )
+

@@ -12,6 +12,18 @@ class Api::AuthorsController < ApplicationController
     @author = Author.eager_load({'media' => 'media_scaffold'}).where(id: params[:id]).merge(MediaScaffold.enabled).first
   end
 
+  def import
+    authorize! :destroy, resource
+    p params
+    render nothing: true, status: 200
+    # if resource.valid?
+    #   obj = resource.tap(&:save!)
+    #   render json: obj, status: 201
+    # else
+    #   render nothing: true, status: 500
+    # end
+  end
+
   def valid_unique()
     if Author.where(resource_params).count('id') == 0
       render nothing: true, status: 200
@@ -19,6 +31,9 @@ class Api::AuthorsController < ApplicationController
       render nothing: true, status: 500
     end
   end
+
+
+
 
   def resource_params
     # "name"=>"田渕", "icon"=>"cumque", "email"=>"roscoe.mann@example.org", "enable"=>true
