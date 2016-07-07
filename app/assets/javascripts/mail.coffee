@@ -133,9 +133,10 @@ $ ->
       data: formData,
       processData: false,
       contentType: false,
-      dataType: 'html'
+      dataType: 'json'
     })
-    
+    .fail (data) ->
+      console.log(data.responseJSON.errors)
 #      complete: function(){},
 #        success: function(res) {}
 

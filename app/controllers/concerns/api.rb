@@ -11,6 +11,8 @@ module Api
 
   def create
     authorize! :create, resource
+
+
     if resource.valid?
       obj = resource.tap(&:save!)
       render json: obj, status: 201

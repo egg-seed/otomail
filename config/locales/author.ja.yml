@@ -1,0 +1,12 @@
+ja:
+  activerecord:
+    models:
+      author: 投稿者
+    attributes:
+      author:
+        email: メールアドレス
+        name: 名前
+        kana: 振り仮名
+        spoofed_email: アドレス設定
+        forward_email: ショップアドレス
+        private_id: システムID
