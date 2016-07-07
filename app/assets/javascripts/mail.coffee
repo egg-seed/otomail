@@ -24,7 +24,7 @@ ng_app.factory 'Author', ($resource, $http) ->
 
     create: (attrs) ->
       new @service(author: attrs).$save ((author) -> attrs.id = author.id), @errorHandler
-      attrs
+      # attrs
 
     delete: (author) ->
       new @service().$delete { id: author.id }, (-> null), @errorHandler
@@ -48,6 +48,11 @@ ng_app.controller "AuthorController", ($scope, Author) ->
   $scope.find = (id) ->
     @authorService = new Author(serverErrorHandler)
     $scope.mail = @authorService.find(id)
+
+    # emailEnableValue の処理
+    if !$scope.mail.email_enable
+      $scope.emailEnableValue = false
+
 
   $scope.default_media = ->
     @authorService = new Author(serverErrorHandler)
@@ -74,7 +79,7 @@ ng_app.controller "AuthorController", ($scope, Author) ->
 
   # authorを追加する
   $scope.addAuthor = (author) ->
-    author = @authorService.create(
+    @authorService.create(
         'name': author.name,
         'kana': author.kana,
         'private_id': author.private_id,
@@ -83,19 +88,18 @@ ng_app.controller "AuthorController", ($scope, Author) ->
         'forward_email': author.forward_email,
         'spoofed_email': author.spoofed_email,
         'media_attributes': author.media
-      )
-    # initメソッドで用意したlistの一番最初にauthorを追加する
-    if author
-      author = ""
-
+    )
+    .then (
+      ( value ) ->
+#        alert('success')
+        window.location.href = '/admin/mail/forward';
+    )
+    .catch( (data, status) ->
+        # alert('error')
+    )
   $scope.updateAuthor = (author) ->
-#m {id: 579, name: "浜野 通",
-#  kana: "はまの つう",
-#  email: "elaina.botsford@example.net",
-#  email_enable: true…
-#  forward_email: ""id: 579kana: "はまの つう"media: Array[4]name: "浜野 通"private_id: "1"send_at: "2016-07-01 13:32:54"spoofed_email: null__proto__: Object
-
     console.log(author)
+
     @authorService.update(
       author,
       'name': author.name,
@@ -107,6 +111,15 @@ ng_app.controller "AuthorController", ($scope, Author) ->
       'spoofed_email': author.spoofed_email,
       'media_attributes': author.media
     )
+    .then (
+      ( value ) ->
+        # alert('success')
+        window.location.href = '/admin/mail/forward';
+    )
+    .catch( (data, status) ->
+      # alert('error')
+    )
+
   $scope.deleteAuthor = (author) ->
     console.log(author)
     if confirm author.name +  "を削除しますか?"

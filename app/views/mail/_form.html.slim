@@ -68,8 +68,9 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
           | @
         input.form-control[type="email" name="email" ng-model="#{controller_name}.email" placeholder="メールアドレスを入力" required="true" ng-minlength="10" ng-maxlength= "50" author-email-unique-validator]
       span[ng-messages="#{action_name}_#{controller_name}.email.$error"]
-        span.text-danger[ng-message="unique"]
-          | このメールアドレスは 登録済みです
+        - if action_name == 'new'
+          span.text-danger[ng-message="unique"]
+            | このメールアドレスは 登録済みです
         span.text-danger[ng-message="required"]
           | 入力して下さい
         span.text-danger[ng-message="minlength, maxlength"]

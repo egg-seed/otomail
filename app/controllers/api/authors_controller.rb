@@ -17,38 +17,65 @@ class Api::AuthorsController < ApplicationController
     authorize! :destroy, resource
     authors = []
     # CSV 読み取り
+    # システムIDの調整
+    private_id = Author.maximum('id')
+
     open(params[:import_file].path, 'rb:CP932:UTF-8', undef: :replace) do |f|
       CSV.new(f, headers:true).each_with_index do |row, index|
         author = Author.new()
         # CSVの行情報をHASHに変換
         table = Hash[[row.headers, row.fields].transpose]
+        # Bad リクエスト（パラメータ エラー）400
+        # :id
+        # :name => nil,
+        # :kana => nil,
+        # :email => nil,
+        # :email_enable => true,
+        # :spoofed_email => nil,
+        # :forward_email => nil,
+        # :private_id => "883",
 
+        not_save_columns = [:created_at, :updated_at]
+        table_to_hash = table.to_hash
+        if table_to_hash['private_id'].nil?
+          private_id += 1
+          table_to_hash['private_id'] = private_id
+        end
+        if table_to_hash['spoofed_email'].nil?
+          table_to_hash[:email_enable] = true
+        else
+          table_to_hash[:email_enable] = false
+        end
 
         # ユーザー情報更新
-        author.attributes = table.to_hash.slice(
-            *table.to_hash.except(:created_at, :updated_at).keys)
+        # p table.to_hash
+
+        author.attributes = table_to_hash.slice(
+            *table_to_hash.except(*not_save_columns).keys)
+
+
+
+        # システムID が重複するのを調整
+
+        p author.attributes
+
+
+        # p *table_to_hash.except(*not_save_columns).keys
+        #
+        # p '---------'
+        #
+        # p table_to_hash.slice(
+        #     *table_to_hash.except(*not_save_columns).keys)
+        #
+        # p not_save_columns
 
         render json: {'errors' => [index+1, author.errors.full_messages]}.to_json, status: :bad_request and return unless author.valid?
+
+        authors << author
       end
     end
 
-
-
-
-
-    authors << author
-
     result = Author.import authors, :on_duplicate_key_update=>{ :id=> :id }
-
-    # Bad リクエスト（パラメータ エラー）400
-    # :id
-    # :name => nil,
-    # :kana => nil,
-    # :email => nil,
-    # :email_enable => true,
-    # :spoofed_email => nil,
-    # :forward_email => nil,
-    # :private_id => "883",
 
     # 最後の関門 failed_instances が 存在したらエラーで返す
     if result.failed_instances.present?

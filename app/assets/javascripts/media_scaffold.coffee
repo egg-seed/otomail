@@ -76,6 +76,15 @@ ng_app.controller "MediaScaffoldController", ($scope, MediaScaffold) ->
       'email':           media_scaffold.email,
       'enable':          media_scaffold.enable
     )
+    .then (
+      ( value ) ->
+         # alert('success')
+         window.location.href = '/admin/media_scaffold/index';
+    )
+    .catch( (data, status) ->
+       # alert('error')
+    )
+
   # 投稿先の有効 無効を切り替える
   $scope.toggleMediaScaffold = (media_scaffold) ->
     @mediaScaffoldService.update(media_scaffold, enable: media_scaffold.enable)
