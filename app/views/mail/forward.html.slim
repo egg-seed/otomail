@@ -77,3 +77,23 @@ section#update
               - if can? :destroy, @author
                 a.btn.btn-danger[id="ngword_delete_{{author.id}}" ng-click="deleteAuthor(author)"]
                   i.fa.fa-trash-o
+
+#memberModal.modal.fade[tabindex="-1" role="dialog" aria-labelledby="memberModalLabel" aria-hidden="true"]
+  .modal-dialog
+    .modal-content
+      .modal-header
+        button.close[type="button" data-dismiss="modal" aria-label="Close"]
+          span[aria-hidden="true"]
+            | ×
+        h4#memberModalLabel.modal-title
+          | Thank you for signing in!
+      .modal-body
+        p
+          | However the account provided is not known.
+          br
+          | If you just got invited to the group, please wait for a day to have the database synchronized.
+        p
+          | You will now be shown the Demo site.
+      .modal-footer
+        button.btn.btn-primary#modal-close[type="button" data-dismiss="modal"]
+          | 閉じる

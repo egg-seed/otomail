@@ -19,7 +19,6 @@ class Api::AuthorsController < ApplicationController
     # CSV 読み取り
     # システムIDの調整
     private_id = Author.maximum('id')
-
     open(params[:import_file].path, 'rb:CP932:UTF-8', undef: :replace) do |f|
       CSV.new(f, headers:true).each_with_index do |row, index|
         author = Author.new()
@@ -37,6 +36,11 @@ class Api::AuthorsController < ApplicationController
 
         not_save_columns = [:created_at, :updated_at]
         table_to_hash = table.to_hash
+        unless table_to_hash['id'].nil?
+          author = Author.find(table_to_hash['id'])
+        end
+
+        # システムID が重複するのを調整
         if table_to_hash['private_id'].nil?
           private_id += 1
           table_to_hash['private_id'] = private_id
@@ -49,42 +53,31 @@ class Api::AuthorsController < ApplicationController
 
         # ユーザー情報更新
         # p table.to_hash
-
         author.attributes = table_to_hash.slice(
             *table_to_hash.except(*not_save_columns).keys)
 
-
-
-        # システムID が重複するのを調整
-
-        p author.attributes
-
-
-        # p *table_to_hash.except(*not_save_columns).keys
-        #
-        # p '---------'
-        #
-        # p table_to_hash.slice(
-        #     *table_to_hash.except(*not_save_columns).keys)
-        #
-        # p not_save_columns
-
+        # p author.attributes
         render json: {'errors' => [index+1, author.errors.full_messages]}.to_json, status: :bad_request and return unless author.valid?
 
         authors << author
       end
     end
 
-    result = Author.import authors, :on_duplicate_key_update=>{ :id=> :id }
+    authors.map{|author| author.save()}
 
-    # 最後の関門 failed_instances が 存在したらエラーで返す
-    if result.failed_instances.present?
-      messages = 'インポート処理の途中で何らかのエラーが発生しました。'
-      render json: {'errors' => messages}.to_json, status: :internal_server_error
-    else
-      message = "#{result.num_inserts}行 更新しました"
-      render json: {'message' => message}.to_json, status: :ok
-    end
+    message = "#{authors.count}行 更新しました"
+
+    render json: {'message' => message}.to_json, status: :ok
+
+    # result = Author.import authors, :on_duplicate_key_update=>{ :id=> :id }, recursive: true
+    # # 最後の関門 failed_instances が 存在したらエラーで返す
+    # if result.failed_instances.present?
+    #   messages = 'インポート処理の途中で何らかのエラーが発生しました。'
+    #   render json: {'errors' => messages}.to_json, status: :internal_server_error
+    # else
+    #   message = "#{result.num_inserts}行 更新しました"
+    #   render json: {'message' => message}.to_json, status: :ok
+    # end
   end
 
   def valid_unique()

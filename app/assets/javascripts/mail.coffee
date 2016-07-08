@@ -92,7 +92,7 @@ ng_app.controller "AuthorController", ($scope, Author) ->
     .then (
       ( value ) ->
 #        alert('success')
-        window.location.href = '/admin/mail/forward';
+        window.location.href = '/admin/mail/forward'
     )
     .catch( (data, status) ->
         # alert('error')
@@ -114,7 +114,7 @@ ng_app.controller "AuthorController", ($scope, Author) ->
     .then (
       ( value ) ->
         # alert('success')
-        window.location.href = '/admin/mail/forward';
+        window.location.href = '/admin/mail/forward'
     )
     .catch( (data, status) ->
       # alert('error')
@@ -148,13 +148,27 @@ $ ->
       contentType: false,
       dataType: 'json'
     })
+    .done (data) ->
+      console.log(data.message)
+      $('h4#memberModalLabel').html('インポートが完了しました')
+      $('#memberModal .modal-body').html(data.message)
+      $('#memberModal').modal('show')
     .fail (data) ->
-      console.log(data.responseJSON.errors)
-#      complete: function(){},
-#        success: function(res) {}
-
-
+      # console.log(data.responseJSON.errors)
+      errors = data.responseJSON.errors
+      # モーダルタイトル
+      $('h4#memberModalLabel').html(errors[0] + '行目でエラーが発生しました。')
+      message = ''
+      jQuery.each(errors[1], (i, val) ->
+        message += '<p>' + val + '</p>'
+      )
+      $('#memberModal .modal-body').html(message)
+      $('#memberModal').modal('show')
   )
+  $('#modal-close').on('click', ()->
+    window.location.href = '/admin/mail/forward'
+  )
+
   $('#csv_import').on('click', ()->
     $('#file_hidden').click()
   )

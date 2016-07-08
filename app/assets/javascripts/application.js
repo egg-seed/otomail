@@ -19,9 +19,9 @@
 //= require angular-resource.min
 //= require angular-messages.min
 //= require SweetAlert
+//= require bootstrap.min
 //= require ui-bootstrap-tpls-1.3.3.min
 // require services/NgWordService
 //= require app
-
 //= require_self
 
