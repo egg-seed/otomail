@@ -38,7 +38,7 @@
             - if can? :update, @ng_word
               td
                 button.btn.btn-primary.button-left[ng-click="updateNgWord(ng_word)" id="ngword_update_{{ng_word.id}}"]
-                  i.fa.fa-pencil-square-o
+                  i.fa.fa-check
                 - if can? :destroy, @ng_word
                   a.btn.btn-danger[id="ngword_delete_{{ng_word.id}}" ng-click="deleteNgWord(ng_word)"]
                     i.fa.fa-trash-o
