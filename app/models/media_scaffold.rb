@@ -14,7 +14,7 @@
 #
 
 class MediaScaffold < ActiveRecord::Base
-  validates :name, :icon, :email, presence: true
+  validates :name, :icon, presence: true
   validates :name, allow_blank: true, length: { in: 1..255 }
   validates :icon, allow_blank: true, length: { in: 1..20 }
   validates :email, allow_blank: true, length: { in: 10..50 }

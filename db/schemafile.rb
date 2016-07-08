@@ -42,7 +42,7 @@ end
 # - 投稿先のメールアドレス ※ media_scaffolds の メールアドレスを上書き して変更可能
 # - 有効・無効 ※ media_scaffolds の enableフラグを上書き して変更可能
 create_table 'media', id: 'bigint primary key auto_increment', force: :cascade, options:   'ENGINE=InnoDB DEFAULT CHARSET=utf8' do |t|
-  t.string   'email', null: false, limit: 255, comment: '投稿先のメールアドレス, デフォルト値は media_scaffoldsの emailの値と一致する'
+  t.string   'email', null: true, limit: 255, comment: '投稿先のメールアドレス, デフォルト値は media_scaffoldsの emailの値と一致する'
   # 関連キー
   t.integer  'author_id',     limit: 8, comment: '日記（メール）の投稿ユーザ'
   #
@@ -95,7 +95,7 @@ create_table 'media_scaffolds', force: :cascade, options:   'ENGINE=InnoDB DEFAU
   t.string   'icon',          null: false, limit: 255
   t.integer  'time_span',     default: 0, limit: 3, comment:'メールの送信間隔 - 連続投稿の場合はtime_spanの間隔を見て投稿する。'
   t.integer  'max_characters',     default: 0, limit: 6
-  t.string   'email',         null: false, limit: 255
+  t.string   'email',         null: true, limit: 255
   # 有効
   t.boolean   'enable', default: true, comment: 'このフラグを無効にした時は関連するmediaのデータも無効となる。削除も同様の処理となる。'
   t.datetime 'created_at'
