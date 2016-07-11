@@ -6,7 +6,8 @@ class MailController < ApplicationController
 
   def csv_download
     authorize! :destroy, resource
-    @authors = Author.eager_load({'media' => 'media_scaffold'}).merge(MediaScaffold.enabled).merge(Medium.enabled)
+    @authors = Author.eager_load({'media' => 'media_scaffold'}).merge(MediaScaffold.enabled).order(:id).order('media_scaffolds.id')
+    #.merge(Medium.enabled)
   end
 
   def new

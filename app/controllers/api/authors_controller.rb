@@ -23,7 +23,31 @@ class Api::AuthorsController < ApplicationController
       CSV.new(f, headers:true).each_with_index do |row, index|
         author = Author.new()
         # CSVの行情報をHASHに変換
-        table = Hash[[row.headers, row.fields].transpose]
+        pair_data = [row.headers, row.fields].transpose
+
+        table = Hash[pair_data.reject{ |a| a[0].nil? }]
+
+
+
+        # media
+        # header = nil → media
+        # 108,occaecati,damien@example.org,1
+        media_data = pair_data.select{ |a| a[0].nil? }.map{|a| a[1]}
+
+        media = []
+        media_data.each do |row|
+          value = row.split(',').map { |a| a.strip }
+          if value[0].present?
+            medium = Medium.where(media_scaffold_id: value[0])
+          else
+            medium = Medium
+          end
+          medium = medium.where(author_id: table['id']) if table['id'].present?
+          medium.first.email = value[2]
+          medium.first.enable = value[3]
+          media << medium.first
+        end
+
         # Bad リクエスト（パラメータ エラー）400
         # :id
         # :name => nil,
@@ -34,11 +58,13 @@ class Api::AuthorsController < ApplicationController
         # :forward_email => nil,
         # :private_id => "883",
 
-        not_save_columns = [:created_at, :updated_at]
+        not_save_columns = %w(created_at updated_at send_at)
         table_to_hash = table.to_hash
         unless table_to_hash['id'].nil?
           author = Author.find(table_to_hash['id'])
         end
+
+        author.media = media if media.present?
 
         # システムID が重複するのを調整
         if table_to_hash['private_id'].nil?
@@ -51,8 +77,14 @@ class Api::AuthorsController < ApplicationController
           table_to_hash[:email_enable] = false
         end
 
+        p  *table_to_hash.except(*not_save_columns).keys
+
+        p '----------'
+
+        p table_to_hash.slice(
+            *table_to_hash.except(*not_save_columns).keys)
+
         # ユーザー情報更新
-        # p table.to_hash
         author.attributes = table_to_hash.slice(
             *table_to_hash.except(*not_save_columns).keys)
 

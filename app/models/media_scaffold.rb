@@ -27,7 +27,7 @@ class MediaScaffold < ActiveRecord::Base
   after_update :media_update,
                if: Proc.new { |media_scaffold| media_scaffold.enable_changed? }
   after_create :media_create
-  has_many :media, class_name: 'Medium', foreign_key: 'media_scaffold_id', :dependent => :delete_all
+  has_many :media, class_name: 'Medium', foreign_key: 'media_scaffold_id', inverse_of: :media_scaffold, :dependent => :delete_all
   # scope
   scope :enabled, ->  { where(enable: true) }
 

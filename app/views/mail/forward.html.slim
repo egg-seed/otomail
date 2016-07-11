@@ -31,10 +31,10 @@ section#update
     thead
       tr
         th[width="5%"]
-          span[ng-click="sortType = 'id'; sortReverse = !sortReverse"]
+          span[ng-click="sortType = 'private_id'; sortReverse = !sortReverse"]
             | ID
-            span.fa.fa-caret-down[ng-show="sortType == 'id' && !sortReverse"]
-            span.fa.fa-caret-up[ng-show="sortType == 'id' && sortReverse"]
+            span.fa.fa-caret-down[ng-show="sortType == 'private_id' && !sortReverse"]
+            span.fa.fa-caret-up[ng-show="sortType == 'private_id' && sortReverse"]
         th[width="15%"]
           span[ng-click="sortType = 'kana'; sortReverse = !sortReverse"]
             | 名前
@@ -59,7 +59,7 @@ section#update
       tr[ng-repeat="author in list | orderBy:sortType:sortReverse | filter:searchName"]
         form.simple_form.edit_author[name="edit_author" id="edit_author_{{author.id}}"]
           td.text[width="10%"]
-            | {{author.id}}
+            | {{author.private_id}}
           td[width="20%"]
             | {{author.name}}
           td[width="20%"]

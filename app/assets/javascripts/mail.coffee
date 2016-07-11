@@ -39,7 +39,7 @@ ng_app.controller "AuthorController", ($scope, Author) ->
 # 初期データを用意するメソッド
   $scope.init = ->
     @authorService = new Author(serverErrorHandler)
-    $scope.sortType     = 'id'
+    $scope.sortType     = 'private_id'
     $scope.sortReverse  = false
     $scope.searchName   = ''
 
