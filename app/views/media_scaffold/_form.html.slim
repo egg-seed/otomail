@@ -56,7 +56,7 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
       | 最大文字
     .col-sm-3.text-left
       .input-group
-        input.form-control type="number" name="max_characters" ng-init="#{controller_name}.max_characters=6000" ng-model="#{controller_name}.max_characters" placeholder="最大文字数を入力" ng-required="true" min="0"
+        input.form-control type="number" name="max_characters" ng-init="#{controller_name}.max_characters=9999" ng-model="#{controller_name}.max_characters" placeholder="最大文字数を入力" ng-required="true" min="0"
         span.input-group-addon
           | 字
       span[ng-messages="#{action_name}_#{controller_name}.max_characters.$error"]
