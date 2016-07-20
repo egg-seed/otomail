@@ -122,7 +122,7 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
     label.col-sm-2.control-label
       | 送信先登録
     .col-sm-7
-      table.table.table-bordered.table-striped
+      table.table.table-bordered
         thead
           tr
             th[width="8%"]
@@ -141,12 +141,12 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
               .input-group
                 span.input-group-addon
                   | @
-                input.form-control type="email" name="_email"  ng-model="medium.email" placeholder="メールアドレスを入力" required="true" ng-minlength="10" ng-maxlength= "50"
-              /span[ng-messages="#{action_name}_#{controller_name}._email.$error"]
-              /  span.text-danger[ng-message="minlength, maxlength"]
-              /    | 10文字以上 50文字以下で入力して下さい
-              /  span.text-danger[ng-message="email"]
-              /    | メールの形式が正しくありません
+                input.form-control type="email" name="email_{{$index}}"  ng-model="medium.email" placeholder="メールアドレスを入力" required="true" ng-minlength="10" ng-maxlength= "50"
+              span[ng-messages="#{action_name}_#{controller_name}['email_' + $index ].$error"]
+                span.text-danger[ng-message="minlength, maxlength"]
+                  | 10文字以上 50文字以下で入力して下さい
+                span.text-danger[ng-message="email"]
+                  | メールの形式が正しくありません
 
   .form-group
     .col-sm-5.text-right

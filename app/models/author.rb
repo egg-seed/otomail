@@ -56,6 +56,6 @@ class Author < ActiveRecord::Base
   end
 
   def set_default_value
-    self.private_id  ||= Author.maximum('id') + 1
+    self.private_id  ||= Author.maximum('id').nil? ? 0:Author.maximum('id')  + 1
   end
 end

@@ -75,6 +75,8 @@ Vagrant.configure(2) do |config|
 
   config.omnibus.chef_version = :latest
   config.vm.provision 'chef_solo' do |chef|
+    chef.channel = 'stable'
+    chef.version = '12.10.24'
     chef.cookbooks_path = %w(./cookbooks ./site-cookbooks)
     chef.add_recipe 'rbenv-ruby'
     chef.add_recipe 'mariadb10'

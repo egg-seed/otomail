@@ -67,6 +67,8 @@ ng_app.controller "AuthorController", ($scope, Author) ->
 #      block = 'block'
     if medium.enable
       return block + ' label-success'
+    else if !medium.media_scaffold_enable
+      return block + ' label-warning'
     else
       return block + ' label-default'
 

@@ -67,8 +67,9 @@ gem 'capistrano3-unicorn'
 # Import for Master Data
 gem 'seed-fu', '~> 2.3'
 gem 'factory_girl_rails'
-gem 'faker'
 gem 'faker_japanese'
+gem 'faker'
+
 gem 'activerecord-import'
 
 # Use Capistrano for deployment

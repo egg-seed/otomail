@@ -2,7 +2,8 @@ class Api::MediaScaffoldsController < ApplicationController
   include ::Api
 
   def default_media
-    @media_scaffolds = MediaScaffold.enabled
+    # @media_scaffolds = MediaScaffold.enabled
+    @media_scaffolds = MediaScaffold.all
   end
 
   def resource_params

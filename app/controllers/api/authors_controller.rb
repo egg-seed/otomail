@@ -6,11 +6,13 @@ class Api::AuthorsController < ApplicationController
 
   def index
     #TODO: 送信時刻
-    @authors = Author.eager_load({'media' => 'media_scaffold'}).merge(MediaScaffold.enabled)
+    @authors = Author.eager_load({'media' => 'media_scaffold'})
+                   #.merge(MediaScaffold.enabled)
   end
 
   def show
-    @author = Author.eager_load({'media' => 'media_scaffold'}).where(id: params[:id]).merge(MediaScaffold.enabled).first
+    @author = Author.eager_load({'media' => 'media_scaffold'}).where(id: params[:id]).first
+                  # .merge(MediaScaffold.enabled)
   end
 
   def import
