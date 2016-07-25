@@ -30,8 +30,8 @@ class Author < ActiveRecord::Base
   validates :private_id, presence: true, on: :create
   validates :private_id, allow_blank: true, format: { with:  /\A(?:[a-zA-Z0-9]+)\z/}
   has_many :media, class_name: 'Medium', foreign_key: 'author_id', inverse_of: :author, dependent: :delete_all
-  after_initialize :set_default_value, if: :new_record?
-  # before_validation :set_default_value
+  # after_initialize :set_default_value, if: :new_record?
+  before_validation :set_default_value, if: :new_record?
   after_create :media_create
   accepts_nested_attributes_for :media
 

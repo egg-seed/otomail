@@ -65,12 +65,17 @@ ng_app.controller "AuthorController", ($scope, Author) ->
     block = 'block'
 #    if index == 3
 #      block = 'block'
-    if medium.enable
+    if !medium.media_scaffold_enable
+      return block + ' label-stop'
+    else if medium.enable
       return block + ' label-success'
-    else if !medium.media_scaffold_enable
-      return block + ' label-warning'
     else
       return block + ' label-default'
+
+  $scope.mediaStatusStop = (medium) ->
+    if medium.media_scaffold_enable == false || (medium.media_scaffold_enable == undefined && !medium.enable)
+      return 'media-stop'
+
 
   $scope.toggleSpoofedEmail = (author) ->
     $scope.emailEnableValue = author.email_enable

@@ -13,4 +13,5 @@ json.media @author.media do |medium|
   json.icon     medium.media_scaffold.icon
   json.email    medium.email
   json.enable   medium.enable
+  json.media_scaffold_enable   medium.media_scaffold.enable
 end

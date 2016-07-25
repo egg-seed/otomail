@@ -15,6 +15,7 @@ module Api
       obj = resource.tap(&:save!)
       render json: obj, status: 201
     else
+      p resource.errors
       render nothing: true, status: 500
     end
   end
