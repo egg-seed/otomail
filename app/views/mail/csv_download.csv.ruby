@@ -1,5 +1,5 @@
 require 'csv'
-column_names = %w(id name kana email spoofed_email forward_email private_id send_at)
+column_names = %w(private_id name kana email spoofed_email forward_email id send_at)
 CSV.generate({row_sep: "\r\n", headers:true, encoding: Encoding::CP932}) do |csv|
   headers = []
   @authors.first.media.select(:id).count.times do | index |
