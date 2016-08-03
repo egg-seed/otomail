@@ -50,6 +50,6 @@ class MediaScaffold < ActiveRecord::Base
 
   # after_update
   def media_update
-    self.media.update_all(enable: self.enable)
+    # self.media.update_all(enable: self.enable)
   end
 end

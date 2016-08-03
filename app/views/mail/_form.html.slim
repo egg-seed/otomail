@@ -132,7 +132,7 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
             th
               | メールアドレス
         tbody
-          tr[ng-repeat="medium in #{controller_name}.media"]
+          tr[ng-repeat="medium in #{controller_name}.media" ng-class="mediaStatusStop(medium)"]
             td
               input[type="checkbox" ng-model="medium.enable" ]
             td.text
