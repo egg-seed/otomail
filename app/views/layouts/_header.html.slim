@@ -6,6 +6,7 @@
         span.icon-bar
         span.icon-bar
       a.navbar-brand[href="#{url_for(:root)}"] otomail
+      == controller_name
 
     span.logout-spn
       p#user_name
@@ -16,19 +17,37 @@
 nav.navbar-default.navbar-side[role="navigation"]
   .sidebar-collapse
     ul#main-menu.nav
-      li.active-link
-        a[href="#{url_for(:mail_forward)}"]
-          i.fa.fa-envelope
-          | メール配信ユーザの管理
+      -if  controller_name == 'mail'
+        li.active-link
+          a
+            i.fa.fa-envelope
+            | メール配信ユーザの管理
+      -else
+        li
+          a[href="#{url_for(:mail_forward)}"]
+            i.fa.fa-envelope
+            | メール配信ユーザの管理
+      -if  controller_name == 'media_scaffold'
+        li.active-link
+          a
+            i.fa.fa-table
+            | 投稿先の管理
+      -else
+        li
+          a[href="#{url_for(:media_scaffold_index)}"]
+           i.fa.fa-table
+           | 投稿先の管理
+      -if controller_name == 'ng_word'
+        li.active-link
+          a
+            i.fa.fa-edit
+            | NGワードの管理
+      -else
+        li
+          a[href="#{url_for(:ng_word_index)}"]
+            i.fa.fa-edit
+            | NGワードの管理
       li
-        a[href="#{url_for(:media_scaffold_index)}"]
-          i.fa.fa-table
-          | 投稿先の管理
-      li
-        a[href="#{url_for(:ng_word_index)}"]
-          i.fa.fa-edit
-          | NGワードの管理
-      li
-        a[href="#"]
+        a
           i.fa.fa-qrcode
           | ログインユーザの管理
