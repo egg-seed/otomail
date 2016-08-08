@@ -3,6 +3,7 @@ column_names = %w(private_id name kana email spoofed_email forward_email id send
 CSV.generate({row_sep: "\r\n", headers:true, encoding: Encoding::CP932}) do |csv|
   headers = []
   @authors.first.media.select(:id).count.times do | index |
+    headers << "medium_id_#{index +1}"
     headers << "media_scaffold_id_#{index +1}"
     headers << "media_scaffold_icon_#{index +1}"
     headers << "medium_email_#{index +1}"
@@ -18,6 +19,7 @@ CSV.generate({row_sep: "\r\n", headers:true, encoding: Encoding::CP932}) do |csv
       raw << author[column]
     end
     author.media.each do |medium|
+      raw << medium.id
       raw << medium.media_scaffold.id
       raw << medium.media_scaffold.icon
       raw << medium.email

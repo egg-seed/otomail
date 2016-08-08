@@ -163,11 +163,13 @@ $ ->
     .fail (data) ->
       # console.log(data.responseJSON.errors)
       errors = data.responseJSON.errors
+      console.log(errors);
       # モーダルタイトル
-      $('h4#memberModalLabel').html(errors[0] + '行目でエラーが発生しました。')
+      $('h4#memberModalLabel').html('インポート作業の途中でエラーが発生しました。')
       message = ''
-      jQuery.each(errors[1], (i, val) ->
-        message += '<p>' + val + '</p>'
+
+      jQuery.each(errors, (i, val) ->
+        message += '<p>' + val[0] + '行目</p>'
       )
       $('#memberModal .modal-body').html(message)
       $('#memberModal').modal('show')
