@@ -25,14 +25,16 @@ class Api::AuthorsController < ApplicationController
     private_id = Author.maximum('id')
     open(params[:import_file].path, 'rb:CP932:UTF-8', undef: :replace) do |f|
       CSV.new(f, headers:true).each_with_index do |row, number|
-        author = Author.new()
         # CSVの行情報をHASHに変換
         pair_data = [row.headers, row.fields].transpose
         table = Hash[pair_data.reject{ |a| a[0].nil? }]
         not_save_columns = %w(created_at updated_at send_at)
         table_to_hash = table.to_hash
         media = []
-        unless table_to_hash['id'].nil?
+
+        if table_to_hash['id'].nil?
+          author = Author.new()
+        else
           author = Author.find_by(id: table_to_hash['id'])
           # author がなかったとき
           next if author.nil?
