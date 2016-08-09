@@ -83,10 +83,10 @@ ng_app.controller "AuthorController", ($scope, Author) ->
     if author.email_enable
       author.spoofed_email = ''
 
-
   # authorを追加する
   $scope.addAuthor = (author) ->
-    @authorService.create(
+    if confirm author.name +  "を追加しますか?"
+      @authorService.create(
         'name': author.name,
         'kana': author.kana,
         'private_id': author.private_id,
@@ -95,37 +95,37 @@ ng_app.controller "AuthorController", ($scope, Author) ->
         'forward_email': author.forward_email,
         'spoofed_email': author.spoofed_email,
         'media_attributes': author.media
-    )
-    .then (
-      ( value ) ->
-#        alert('success')
-        window.location.href = '/admin/mail/forward'
-    )
-    .catch( (data, status) ->
+      )
+      .then (
+        ( value ) ->
+#         alert('success')
+          window.location.href = '/admin/mail/forward'
+      )
+      .catch( (data, status) ->
         # alert('error')
-    )
+      )
   $scope.updateAuthor = (author) ->
     console.log(author)
-
-    @authorService.update(
-      author,
-      'name': author.name,
-      'kana': author.kana,
-      'private_id': author.private_id,
-      'email': author.email,
-      'email_enable': author.true,
-      'forward_email': author.forward_email,
-      'spoofed_email': author.spoofed_email,
-      'media_attributes': author.media
-    )
-    .then (
-      ( value ) ->
-        # alert('success')
-        window.location.href = '/admin/mail/forward'
-    )
-    .catch( (data, status) ->
-      # alert('error')
-    )
+    if confirm author.name +  "を更新しますか?"
+      @authorService.update(
+        author,
+        'name': author.name,
+        'kana': author.kana,
+        'private_id': author.private_id,
+        'email': author.email,
+        'email_enable': author.true,
+        'forward_email': author.forward_email,
+        'spoofed_email': author.spoofed_email,
+        'media_attributes': author.media
+      )
+      .then (
+        ( value ) ->
+          # alert('success')
+          window.location.href = '/admin/mail/forward'
+      )
+      .catch( (data, status) ->
+        # alert('error')
+      )
 
   $scope.deleteAuthor = (author) ->
     console.log(author)

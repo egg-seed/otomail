@@ -33,19 +33,21 @@ ng_app.controller "NgWordController", ($scope, NgWord) ->
     $scope.list = @ngWordService.all()
   # ng_wordを追加する
   $scope.addNgWord = (str, other_str) ->
-    str = $.trim(str)
-    other_str = $.trim(other_str)
-    ng_word = @ngWordService.create('str' : str, 'other_str':  other_str)
-    # initメソッドで用意したlistの一番最初にng_wordを追加する
-    if str && other_str
-      $scope.list.unshift(ng_word)
-      # 入力テキストフィールドを空にする
-      $scope.str = ""
-      $scope.other_str = ""
+    if confirm  str +  "を追加しますか?"
+      str = $.trim(str)
+      other_str = $.trim(other_str)
+      ng_word = @ngWordService.create('str' : str, 'other_str':  other_str)
+      # initメソッドで用意したlistの一番最初にng_wordを追加する
+      if str && other_str
+        $scope.list.unshift(ng_word)
+        # 入力テキストフィールドを空にする
+        $scope.str = ""
+        $scope.other_str = ""
 
   $scope.updateNgWord = (ng_word) ->
-#    console.log(ng_word)
-    @ngWordService.update(ng_word, 'str': ng_word.str, 'other_str':  ng_word.other_str)
+    if confirm ng_word.str +  "を更新しますか?"
+#     console.log(ng_word)
+      @ngWordService.update(ng_word, 'str': ng_word.str, 'other_str':  ng_word.other_str)
   $scope.deleteNgWord = (ng_word) ->
     console.log(ng_word)
     if confirm ng_word.str +  "を削除しますか?"

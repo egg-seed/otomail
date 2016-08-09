@@ -18,7 +18,7 @@ class Author < ActiveRecord::Base
   validates :name, :kana, presence: true
   validates :name, allow_blank: true, length: { in: 1..64 }
   # ふりがな
-  validates :kana, allow_blank: true, length: { in: 1..128 }, format: {with: /\A[\p{hiragana}\p{blank}]+\z/, message: 'はひらがなで入力して下さい。'}
+  validates :kana, allow_blank: true, length: { in: 1..128 }, format: {with: /\A[\p{hiragana}\p{blank}\-ー]+\z/, message: 'はひらがなで入力して下さい。'}
   validates :email, uniqueness: true, on: :create
   validates :email, presence: true
   validates :email, :forward_email, allow_blank: true, length: { in: 10..50 }

@@ -28,8 +28,6 @@ ng_app.factory 'MediaScaffold', ($resource, $http) ->
     update: (media_scaffold, attrs) ->
       new @service(media_scaffold: attrs).$update {id: media_scaffold.id}, (-> null), @errorHandler
 
-
-
 ng_app.controller "MediaScaffoldController", ($scope, MediaScaffold) ->
 
 # 初期データを用意するメソッド
@@ -44,46 +42,52 @@ ng_app.controller "MediaScaffoldController", ($scope, MediaScaffold) ->
 
   # media_scaffoldを追加する
   $scope.addMediaScaffold = (media_scaffold) ->
-#    str = $.trim(str)
-#    other_str = $.trim(other_str)
-    media_scaffold = @mediaScaffoldService.create(
-      'name':            media_scaffold.name,
-      'icon':            media_scaffold.icon,
-      'time_span':       media_scaffold.time_span,
-      'max_characters':  media_scaffold.max_characters,
-      'email':           media_scaffold.email,
-      'enable':          media_scaffold.enable
-    )
+    if confirm media_scaffold.name +  "を追加しますか?"
+      media_scaffold = @mediaScaffoldService.create(
+        'name':            media_scaffold.name,
+        'icon':            media_scaffold.icon,
+        'time_span':       media_scaffold.time_span,
+        'max_characters':  media_scaffold.max_characters,
+        'email':           media_scaffold.email,
+        'enable':          media_scaffold.enable
+      )
 
-    if !media_scaffold.enable
-      media_scaffold.enable = false
+      if !media_scaffold.enable
+        media_scaffold.enable = false
 
-    console.log(media_scaffold)
+      console.log(media_scaffold)
 
-    # initメソッドで用意したlistの一番最初にmedia_scaffoldを追加する
-    if media_scaffold
-      $scope.list.unshift(media_scaffold)
-      # 入力テキストフィールドを空にする
-      $scope.media_scaffold = ""
+      # initメソッドで用意したlistの一番最初にmedia_scaffoldを追加する
+      if media_scaffold
+        $scope.list.unshift(media_scaffold)
+        # 入力テキストフィールドを空にする
+        $scope.media_scaffold.name = ""
+        $scope.media_scaffold.icon = ""
+        $scope.media_scaffold.email = ""
+        # フォームの初期値 が設定されているものはそのまま残す
+        $scope.media_scaffold.time_span = 0
+        $scope.media_scaffold.max_characters = 9999
+        $scope.media_scaffold.enable = true
 
   $scope.updateMediaScaffold = (media_scaffold) ->
-    @mediaScaffoldService.update(
-      media_scaffold,
-      'name':            media_scaffold.name,
-      'icon':            media_scaffold.icon,
-      'time_span':       media_scaffold.time_span,
-      'max_characters':  media_scaffold.max_characters,
-      'email':           media_scaffold.email,
-      'enable':          media_scaffold.enable
-    )
-    .then (
-      ( value ) ->
-         # alert('success')
-         window.location.href = '/admin/media_scaffold/index';
-    )
-    .catch( (data, status) ->
-       # alert('error')
-    )
+    if confirm media_scaffold.name +  "を更新しますか?"
+      @mediaScaffoldService.update(
+        media_scaffold,
+        'name':            media_scaffold.name,
+        'icon':            media_scaffold.icon,
+        'time_span':       media_scaffold.time_span,
+        'max_characters':  media_scaffold.max_characters,
+        'email':           media_scaffold.email,
+        'enable':          media_scaffold.enable
+      )
+      .then (
+        ( value ) ->
+           # alert('success')
+           window.location.href = '/admin/media_scaffold/index';
+      )
+      .catch( (data, status) ->
+         # alert('error')
+      )
 
   # 投稿先の有効 無効を切り替える
   $scope.toggleMediaScaffold = (media_scaffold) ->
