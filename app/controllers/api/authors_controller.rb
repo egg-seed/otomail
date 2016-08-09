@@ -33,7 +33,7 @@ class Api::AuthorsController < ApplicationController
         table_to_hash = table.to_hash
         media = []
         unless table_to_hash['id'].nil?
-          author = Author.Author.find_by(id: table_to_hash['id'])
+          author = Author.find_by(id: table_to_hash['id'])
           # author がなかったとき
           next if author.nil?
         end
