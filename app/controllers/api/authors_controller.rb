@@ -33,7 +33,9 @@ class Api::AuthorsController < ApplicationController
         table_to_hash = table.to_hash
         media = []
         unless table_to_hash['id'].nil?
-          author = Author.find(table_to_hash['id'])
+          author = Author.Author.find_by(id: table_to_hash['id'])
+          # author がなかったとき
+          next if author.nil?
         end
 
         # システムID が重複するのを調整
