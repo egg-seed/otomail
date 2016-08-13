@@ -3,7 +3,7 @@
 # Table name: media
 #
 #  id                :integer          not null, primary key
-#  email             :string(255)      not null
+#  email             :string(255)
 #  author_id         :integer
 #  media_scaffold_id :integer
 #  enable            :boolean          default(TRUE)

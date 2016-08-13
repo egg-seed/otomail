@@ -62,23 +62,16 @@ end
 # メッセージ送信フラグ
 # ユーザ（投稿者）ID
 create_table 'messages', id: 'bigint primary key auto_increment', force: :cascade, options:   'ENGINE=InnoDB DEFAULT CHARSET=utf8' do |t|
-  t.string   'subject',    null: false, limit: 255
-  t.text     'body',       null: false, collation: 'utf8mb4_bin', limit: 65535
-  t.binary   'attached_files', comment: '添付ファイル: 複数保持可能'
-  t.datetime 'send_at', comment:'メッセージ送信時刻：デフォルトは現在時刻 mediaテーブルのtime_spanを見て送信時刻の調整を行う'
-  t.datetime 'real_send_at', comment:'実際の送信時刻'
-  t.boolean  'completed', default: false,  comment: 'フラグ： メール送信完了フラグ'
+  t.text     'raw_mail',       null: false, collation: 'utf8mb4_bin', limit: 4294967295
+  t.string   'sender',         null: false, limit: 255, comment: '差し出し人'
+  t.string   'addressee',         null: false, limit: 255, comment: '受信者'
+  t.string   'return_path',         null: true, limit: 255, comment: 'エラーメールの宛先'
+  t.datetime 'send_at', null: false, comment:'メッセージ送信時刻：デフォルトは現在時刻 mediaテーブルのtime_spanを見て送信時刻の調整を行う'
+  t.boolean  'completed', default: false,  comment: 'フラグ： メール送信完了フラグ ※ 原則は送信したら削除する'
   # 作者ID
-  t.integer  'author_id',           limit: 8, comment: '日記（メール）の投稿ユーザ'
-  t.datetime 'created_at'
-  t.datetime 'updated_at'
-end
-
-# 添付ファイル
-create_table 'attached_files', comment: 'メッセージの添付ファイル', id: 'bigint primary key auto_increment', force: :cascade, options:   'ENGINE=InnoDB DEFAULT CHARSET=utf8' do |t|
-  t.string   'path', limit: 2048, null: false
-  # メッセージID
-  t.integer  'message_id', limit:8, null: false
+  t.integer  'author_id', null: false, limit: 8, comment: '日記（メール）の投稿者 ※ 使用しないと思われるが念の為保存'
+  # 投稿先ID
+  t.integer  'medium_id', null: false, limit: 8, comment: 'メディア(投稿先)ID'
   t.datetime 'created_at'
   t.datetime 'updated_at'
 end

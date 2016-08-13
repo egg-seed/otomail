@@ -40,18 +40,17 @@ namespace :received_emails do
         rescue Aws::SES::Errors::MessageRejected => e
           /^([\w\s\-.]+):\s?(.+)$/ =~ e.message
           rejected_emails[$2] = 1
-          p $2
           # p e.message
         end
       else
         # キューに入れる
         # authors テーブルのsend_at を見て送信時刻を調整
       end
-
     end
     # MessageRejected されたメールには 認証メールを送信する
     client = Aws::SES::Client.new()
     rejected_emails.keys.each do |rejected_email|
+      p rejected_email
       client.verify_email_address({email_address: rejected_email})
     end
     # send_at (最新(last)送信時刻)を設定 （一度でも送信が成功したら）
@@ -60,5 +59,4 @@ namespace :received_emails do
       author.save()
     end
   end
-
 end

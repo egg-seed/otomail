@@ -2,16 +2,17 @@
 #
 # Table name: messages
 #
-#  id             :integer          not null, primary key
-#  subject        :string(255)      not null
-#  body           :text(65535)      not null
-#  attached_files :binary(65535)
-#  send_at        :datetime
-#  real_send_at   :datetime
-#  completed      :boolean          default(FALSE)
-#  author_id      :integer
-#  created_at     :datetime
-#  updated_at     :datetime
+#  id          :integer          not null, primary key
+#  raw_mail    :text(4294967295) not null
+#  sender      :string(255)      not null
+#  addressee   :string(255)      not null
+#  return_path :string(255)
+#  send_at     :datetime         not null
+#  completed   :boolean          default(FALSE)
+#  author_id   :integer          not null
+#  medium_id   :integer          not null
+#  created_at  :datetime
+#  updated_at  :datetime
 #
 
 FactoryGirl.define do

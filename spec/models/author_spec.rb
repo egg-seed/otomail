@@ -10,6 +10,7 @@
 #  spoofed_email :string(255)
 #  forward_email :string(255)
 #  private_id    :string(64)
+#  send_at       :string(255)
 #  created_at    :datetime
 #  updated_at    :datetime
 #
