@@ -1,8 +1,11 @@
 class ForwardEmail < ApplicationMailer
+  default :charset => 'utf-8'
   class << self
     def receive(raw_mail)
       # super(raw_mail)
-      ActiveSupport::Notifications.instrument("receive.action_mailer") do |payload|
+      ActiveSupport::Notifications.instrument('receive.action_mailer') do |payload|
+        # raw_mail
+
         mail = Mail.new(raw_mail)
         set_payload_for_mail(payload, mail)
         new.receive(mail, raw_mail)
@@ -11,16 +14,24 @@ class ForwardEmail < ApplicationMailer
   end
 
   def receive(mail, raw_mail)
-
-    # 送信メールアドレス
-    # 送信先に使われているメールアドレスから投稿先を取得します。
-
-    p mail.to.first
+    p mail.from.first
     p '------'
-    p mail.body
 
-    author = Author.where(['authors.email=? or authors.spoofed_email=?', mail.to.first, mail.to.first] )
+    # 添付ファイルの あり なし で区別
+
+    # mail.header['Content-Type'].to_s =~ /charset=(\S+)/m
+    # if $1.present? && $1!='utf-8'
+    #   charset = $1.downcase
+    #   str = mail.body.decoded.to_s.encode("utf-8", charset, :invalid => :replace, :undef => :replace)
+    # else
+    #   str = mail.body.decoded.to_s.force_encoding('utf-8')
+    # end
+    #
+    # p str
+    author = Author.where(['authors.email=? or authors.spoofed_email=?', mail.from.first, mail.from.first] )
                  .eager_load({'media' => 'media_scaffold'}).merge(Medium.enabled).merge(MediaScaffold.enabled).first
+
+    return if author.nil?
 
     author.media.each do |medium|
       media_scaffold = medium.media_scaffold
@@ -37,16 +48,29 @@ class ForwardEmail < ApplicationMailer
       message.send_at = max_send_at + media_scaffold.time_span.minutes unless max_send_at.nil?
       message.save()
     end
-
   end
 
-  def execute(headers = {})
-    # デバッグ用
-    from = headers['from'] || 'info@otomail.jp'
-    to = headers['to'] || 'nasu@eggplant.org.uk'
-    subject = headers['subject'] || 'Mail from Message'
-    body = headers['body'] || 'test'
-    reply_to = headers['reply_to'] || 'reply@otomail.jp'
+  def execute(message)
+    mail = Mail.new(message.raw_mail)
+    body = ''
+    if mail.multipart?
+      mail.parts.each do |part|
+        # text/plain のみ 追加
+        if part.text?
+          if part.mime_type == 'text/plain'
+            charset = part.charset
+            body += encoding(part.body, charset)
+          end
+        # 添付ファイル
+        elsif part.attachment?
+
+        end
+      end
+    else
+      charset = mail.charset
+      body = encoding(mail.body, charset)
+    end
+
     # 本文の作成
     # メール本文の禁止語句を置換します
     ng_words = NgWord.all.select(:str, :other_str)
@@ -54,19 +78,18 @@ class ForwardEmail < ApplicationMailer
       body = body.gsub(ng_word.str, ng_word.other_str);
     end
 
+    # 最大文字長で切り捨て
+    max_characters = message.medium.media_scaffold.max_characters-1
+    body = body[0..max_characters]
 
-    headers = {}
-    headers['subject'] = 'Mail from Message'
-    headers['from'] = sender
-    headers['reply_to'] = author.forward_email || 'reply@otomail.jp'
+    p body
 
-    is_send = false
-    # 承認されていないメール
-    rejected_emails = {}
+    # デバッグ用
+    from = message.sender
+    to = message.addressee
+    subject = mail.subject || '無題'
 
-    # 承認メールを送信する
-
-
+    reply_to = message.return_path || 'reply@otomail.jp'
 
     # subject, body, from, to, return_to
     mail(
@@ -77,5 +100,20 @@ class ForwardEmail < ApplicationMailer
         body: body,
         reply_to: reply_to
     )
+
   end
+
+  private
+
+  def encoding(body, charset = 'utf-8')
+    if charset.downcase == 'utf-8'
+      body.decoded.to_s.force_encoding('utf-8')
+    else
+      body.decoded.to_s.encode('utf-8', charset, :invalid => :replace, :undef => :replace)
+    end
+  end
+
+  # 投稿先の
+
 end
+

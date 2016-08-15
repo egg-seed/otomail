@@ -19,5 +19,6 @@ class Medium < ActiveRecord::Base
   validates :media_scaffold, presence: true
   belongs_to :author, class_name: 'Author', inverse_of: :media, foreign_key: 'author_id'
   belongs_to :media_scaffold, class_name: 'MediaScaffold', inverse_of: :media, foreign_key: 'media_scaffold_id'
+  has_many :messages, class_name: 'Message', foreign_key: 'medium_id'
   scope :enabled, ->  { where(enable: true) }
 end

@@ -25,8 +25,13 @@ class Message < ActiveRecord::Base
   # メールアドレスの検証
   validates :sender, :addressee, :return_path, allow_blank: true, email: true
 
+  belongs_to :medium, class_name: 'Medium', foreign_key: 'medium_id'
+
   # 関連先
   # medium_id
+  scope :past, -> { where('send_at <= ?', DateTime.now.to_s) }
+
+  scope :not_send, ->  { where(completed: false) }
 
   private
 
