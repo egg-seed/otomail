@@ -33,6 +33,7 @@ ng_app.factory 'Author', ($resource, $http) ->
       new @service(author: attrs).$update {id: author.id}, (-> null), @errorHandler
 
 
+
 ng_app.controller "AuthorController", ($scope, Author) ->
   $scope.emailEnableValue = true
 

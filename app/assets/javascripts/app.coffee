@@ -13,64 +13,56 @@ app.config ($httpProvider) ->
 #  $routeProvider.when '/dashboard',           templateUrl: '/templates/dashboard.html', controller: 'DashboardCtrl'
 #  $routeProvider.when '/admin/media_scaffold/:id/edit', templateUrl: '/admin/views/media_scaffold/edit.html', controller: 'MediaScaffoldController'
 
-app.directive('authorEmailUniqueValidator',
+app.directive('emailUniqueValidator',
   ($http,$q) ->
     return {
     restrict: "A",
     require: "ngModel",
     link: (scope,element,attrs,ngModel) ->
-
       ngModel.$validators.unique = (modelValue,viewValue) ->
-        value = modelValue || viewValue
-        if value == undefined
-          return $http.get('').then(
+        element.bind('blur', (e) ->
+          id = attrs.id || 0
+          if !ngModel || !element.val()
+            return
+          value = modelValue || viewValue
+#          console.log(value)
+#          console.log(id)
+          $http.post('/api/authors/valid_unique', {'author':{'id': id, email: element.val()}})
+          .then(
             () ->
-              return
+              console.log('OK?')
+              ngModel.$setValidity('unique', true);
             () ->
-              return
+              console.log('NG?')
+              ngModel.$setValidity('unique', false);
           )
-        valid = true
-
-        def = $q.defer();
-
-#        try
-#          $http.post('/api/authors/valid_unique', {'author':{'email': value}})
-##        .catch(
-##          (e)->
-##            console.log("got an error in initial processing",e)
-##            valid = false
-##            false
-##        )
-#          .then(
-#            () ->
-#              console.log('OK?')
-#              #            console.log($q.reject())
-#
-#              true
-#            () ->
-#              console.log('error?')
-#              $q.reject('exists')
-#          ).promise
-#        catch e
-#          console.log("got an error in initial processing",e)
-#          false
-
-
-#        def.promise
-#        console.log('-----------------')
-#        console.log(valid)
-#        true
-        # return false
-#        console.log(status.status)
-#        status.status
-#        console.log(scope.flag)
-        # return status
-#        if status
-#          return true
-#        return false
-#        console.log(a)
-#        return false
+        )
     }
-
 )
 
+app.directive('pidUniqueValidator',
+  ($http,$q) ->
+    return {
+    restrict: "A",
+    require: "ngModel",
+    link: (scope,element,attrs,ngModel) ->
+      ngModel.$validators.unique = (modelValue,viewValue) ->
+        element.bind('blur', (e) ->
+          id = attrs.id || 0
+          if !ngModel || !element.val()
+            return
+          value = modelValue || viewValue
+          #          console.log(value)
+          #          console.log(id)
+          $http.post('/api/authors/valid_unique', {'author':{'id': id, private_id: element.val()}})
+          .then(
+            () ->
+              console.log('OK?')
+              ngModel.$setValidity('unique', true);
+            () ->
+              console.log('NG?')
+              ngModel.$setValidity('unique', false);
+          )
+        )
+    }
+)
