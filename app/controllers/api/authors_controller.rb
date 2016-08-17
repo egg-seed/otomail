@@ -15,7 +15,6 @@ class Api::AuthorsController < ApplicationController
                   # .merge(MediaScaffold.enabled)
   end
 
-
   def import
     authorize! :destroy, resource
     authors = []

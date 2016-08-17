@@ -66,9 +66,11 @@ class ForwardEmail < ApplicationMailer
 
         end
       end
+      LateAttachmentsProxy.new(mail.attachments)
     else
       charset = mail.charset
       body = encoding(mail.body, charset)
+
     end
 
     # 本文の作成
@@ -91,15 +93,18 @@ class ForwardEmail < ApplicationMailer
 
     reply_to = message.return_path || 'reply@otomail.jp'
 
+    to = 'nasu@eggplant.org.uk'
+
     # subject, body, from, to, return_to
     mail(
-        content_type: 'text/html',
+        # content_type: 'text/html',
         from: from,
         to:      to,
         subject: subject,
         body: body,
         reply_to: reply_to
     )
+
 
   end
 

@@ -33,6 +33,7 @@ class Author < ActiveRecord::Base
   has_many :media, class_name: 'Medium', foreign_key: 'author_id', inverse_of: :author, dependent: :delete_all
   # after_initialize :set_default_value, if: :new_record?
   before_validation :set_default_value, if: :new_record?
+  before_save :send_verify_email
   after_create :media_create
   accepts_nested_attributes_for :media
 
@@ -52,8 +53,18 @@ class Author < ActiveRecord::Base
       media << medium
     end
     Medium.import media
-
     ActiveRecord::Import::Result
+  end
+
+  def send_verify_email
+    logger.info('---------send_verify_email----------')
+    client = Aws::SES::Client.new()
+    [:email, :spoofed_email, :forward_email].each do |email|
+      if  self.send(email).present? && self.send("#{email}_changed?")
+        logger.info("----認証メール送信---：#{self.send(email)}")
+        client.verify_email_address({email_address: self.send(email)})
+      end
+    end
   end
 
   def set_default_value

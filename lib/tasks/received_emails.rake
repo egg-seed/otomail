@@ -1,13 +1,16 @@
 namespace :received_emails do
   desc 'メールを受け取り、指定された投稿先へ転送します'
+
   task delivery: :environment do
+    logger = Logger.new(STDOUT)
+    logger.info('---- 転送スクリプト開始 -----')
     is_send = false
     # 承認されていないメール
+
     rejected_emails = {}
     messages = Message.past.not_send
     messages.each do |message|
       begin
-        p '---start--'
         ForwardEmail.execute(message).deliver_now
         is_send = true
       rescue Aws::SES::Errors::MessageRejected => e
@@ -20,16 +23,18 @@ namespace :received_emails do
       # MessageRejected されたメールには 認証メールを送信する
       client = Aws::SES::Client.new()
       rejected_emails.keys.each do |rejected_email|
+        logger.info("#{rejected_email}: 承認メールを送信")
         p rejected_email
         client.verify_email_address({email_address: rejected_email})
       end
       # send_at (最新(last)送信時刻)を設定 （一度でも送信が成功したら）
       if is_send
-        p '---end--'
+        logger.info("#{message.author_id}: 送信時刻を設定 ")
         author = Author.find(message.author_id)
         author.send_at = Time.zone.now
         author.save()
       end
     end
+    logger.info('---- 転送スクリプト終了 -----')
   end
 end
