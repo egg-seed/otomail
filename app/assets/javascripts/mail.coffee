@@ -36,11 +36,24 @@ ng_app.factory 'Author', ($resource, $http) ->
 
 ng_app.controller "AuthorController", ($scope, Author) ->
   $scope.emailEnableValue = true
+  $scope.privateId = (author) ->
+#    console.log(author)
+#    console.log('---------')
+    # AからZまでを格納
+    str = author.private_id
+    for i in [65..90]
+      str = str.replace(new RegExp(String.fromCharCode(i), 'g'), i)
+      # console.log(str)
+    # aからzまでを格納
+    for j in [97..122]
+      str = str.replace(new RegExp(String.fromCharCode(j), 'g'), j);
+    #console.log(str)
+    return parseInt(str)
 
 # 初期データを用意するメソッド
   $scope.init = ->
     @authorService = new Author(serverErrorHandler)
-    $scope.sortType     = 'private_id'
+    $scope.sortType     = $scope.privateId
     $scope.sortReverse  = false
     $scope.searchName   = ''
 

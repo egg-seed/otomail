@@ -31,10 +31,10 @@ section#update
     thead
       tr
         th[width="5%"]
-          span[ng-click="sortType = 'private_id'; sortReverse = !sortReverse"]
+          span[ng-click="sortType = privateId; sortReverse = !sortReverse"]
             | ID
-            span.fa.fa-caret-down[ng-show="sortType == 'private_id' && !sortReverse"]
-            span.fa.fa-caret-up[ng-show="sortType == 'private_id' && sortReverse"]
+            span.fa.fa-caret-down[ng-show="sortType == privateId && !sortReverse"]
+            span.fa.fa-caret-up[ng-show="sortType == privateId && sortReverse"]
         th[width="15%"]
           span[ng-click="sortType = 'kana'; sortReverse = !sortReverse"]
             | 名前
