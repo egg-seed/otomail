@@ -108,7 +108,6 @@ ng_app.controller "AuthorController", ($scope, Author) ->
 
   $scope.toggleSpoofedEmail = (author) ->
     $scope.emailEnableValue = author.email_enable
-#    console.log(author)
     if author.email_enable
       author.spoofed_email = ''
 

@@ -24,9 +24,6 @@ app.directive('emailUniqueValidator',
           id = attrs.id || 0
           if !ngModel || !element.val()
             return
-          value = modelValue || viewValue
-#          console.log(value)
-#          console.log(id)
           $http.post('/api/authors/valid_unique', {'author':{'id': id, email: element.val()}})
           .then(
             () ->
@@ -51,9 +48,6 @@ app.directive('pidUniqueValidator',
           id = attrs.id || 0
           if !ngModel || !element.val()
             return
-          value = modelValue || viewValue
-          #          console.log(value)
-          #          console.log(id)
           $http.post('/api/authors/valid_unique', {'author':{'id': id, private_id: element.val()}})
           .then(
             () ->
