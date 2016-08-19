@@ -40,15 +40,30 @@ ng_app.controller "AuthorController", ($scope, Author) ->
 #    console.log(author)
 #    console.log('---------')
     # AからZまでを格納
-    str = author.private_id
-    for i in [65..90]
-      str = str.replace(new RegExp(String.fromCharCode(i), 'g'), i)
-      # console.log(str)
-    # aからzまでを格納
-    for j in [97..122]
-      str = str.replace(new RegExp(String.fromCharCode(j), 'g'), j);
-    #console.log(str)
-    return parseInt(str)
+#    str = ''
+    private_id = author.private_id
+    str = ("0000000000000000000000000000000"+private_id).slice(-32)
+#    console.log(str)
+    return str
+#    pidCharAt = private_id.split(/([0-9]+)/)
+#    for  char in pidCharAt
+#      if isFinite(char)
+#        str += ("0000000000000000000000000000000"+char).slice(-32)
+#      else
+#        str += char
+#    console.log(str)
+#    return str
+
+
+
+#    for i in [65..90]
+#      str = str.replace(new RegExp(String.fromCharCode(i), 'g'), i*10)
+#      # console.log(str)
+#    # aからzまでを格納
+#    for j in [97..122]
+#      str = str.replace(new RegExp(String.fromCharCode(j), 'g'), j*10);
+#    #console.log(str)
+#    return parseFloat(str)
 
 # 初期データを用意するメソッド
   $scope.init = ->
