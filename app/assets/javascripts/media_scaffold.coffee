@@ -86,7 +86,7 @@ ng_app.controller "MediaScaffoldController", ($scope, MediaScaffold) ->
            window.location.href = '/admin/media_scaffold/index';
       )
       .catch( (data, status) ->
-         # alert('error')
+         alert('error')
     )
 
   # 投稿先の有効 無効を切り替える
