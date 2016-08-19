@@ -49,7 +49,7 @@ ng_app.controller "NgWordController", ($scope, NgWord) ->
 #     console.log(ng_word)
       @ngWordService.update(ng_word, 'str': ng_word.str, 'other_str':  ng_word.other_str)
   $scope.deleteNgWord = (ng_word) ->
-    console.log(ng_word)
+    # console.log(ng_word)
     if confirm ng_word.str +  "を削除しますか?"
       @ngWordService.delete(ng_word)
       $scope.list.splice($scope.list.indexOf(ng_word), 1)

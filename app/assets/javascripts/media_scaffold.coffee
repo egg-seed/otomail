@@ -55,7 +55,7 @@ ng_app.controller "MediaScaffoldController", ($scope, MediaScaffold) ->
       if !media_scaffold.enable
         media_scaffold.enable = false
 
-      console.log(media_scaffold)
+      # console.log(media_scaffold)
 
       # initメソッドで用意したlistの一番最初にmedia_scaffoldを追加する
       if media_scaffold
@@ -87,14 +87,14 @@ ng_app.controller "MediaScaffoldController", ($scope, MediaScaffold) ->
       )
       .catch( (data, status) ->
          # alert('error')
-      )
+    )
 
   # 投稿先の有効 無効を切り替える
   $scope.toggleMediaScaffold = (media_scaffold) ->
     @mediaScaffoldService.update(media_scaffold, enable: media_scaffold.enable)
 
   $scope.deleteMediaScaffold = (media_scaffold) ->
-    console.log(media_scaffold)
+    # console.log(media_scaffold)
     if confirm media_scaffold.name +  "を削除しますか?"
       @mediaScaffoldService.delete(media_scaffold)
       $scope.list.splice($scope.list.indexOf(media_scaffold), 1)

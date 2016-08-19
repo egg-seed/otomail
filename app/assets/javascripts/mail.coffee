@@ -85,7 +85,7 @@ ng_app.controller "AuthorController", ($scope, Author) ->
 
   $scope.default_media = ->
     @authorService = new Author(serverErrorHandler)
-    console.log(@authorService.default_media())
+    # console.log(@authorService.default_media())
     $scope.mail = {}
     $scope.mail.media = @authorService.default_media()
 
@@ -134,7 +134,7 @@ ng_app.controller "AuthorController", ($scope, Author) ->
         # alert('error')
       )
   $scope.updateAuthor = (author) ->
-    console.log(author)
+    #console.log(author)
     if confirm author.name +  "を更新しますか?"
       @authorService.update(
         author,
@@ -157,7 +157,7 @@ ng_app.controller "AuthorController", ($scope, Author) ->
       )
 
   $scope.deleteAuthor = (author) ->
-    console.log(author)
+    # console.log(author)
     if confirm author.name +  "を削除しますか?"
       @authorService.delete(author)
       $scope.list.splice($scope.list.indexOf(author), 1)
@@ -185,14 +185,14 @@ $ ->
       dataType: 'json'
     })
     .done (data) ->
-      console.log(data.message)
+      # console.log(data.message)
       $('h4#memberModalLabel').html('インポートが完了しました')
       $('#memberModal .modal-body').html(data.message)
       $('#memberModal').modal('show')
     .fail (data) ->
       # console.log(data.responseJSON.errors)
       errors = data.responseJSON.errors
-      console.log(errors);
+      # console.log(errors);
       # モーダルタイトル
       $('h4#memberModalLabel').html('インポート作業の途中でエラーが発生しました。')
       message = ''

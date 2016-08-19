@@ -14,8 +14,8 @@ class ForwardEmail < ApplicationMailer
   end
 
   def receive(mail, raw_mail)
-    p mail.from.first
-    p '------'
+    # p mail.from.first
+    # p '------'
 
     # 添付ファイルの あり なし で区別
 
@@ -63,10 +63,12 @@ class ForwardEmail < ApplicationMailer
           end
         # 添付ファイル
         elsif part.attachment?
-
+          attachments[part.filename] = {
+              content: part.body.decoded,
+              # transfer_encoding: :binary
+          }
         end
       end
-      LateAttachmentsProxy.new(mail.attachments)
     else
       charset = mail.charset
       body = encoding(mail.body, charset)
@@ -84,7 +86,7 @@ class ForwardEmail < ApplicationMailer
     max_characters = message.medium.media_scaffold.max_characters-1
     body = body[0..max_characters]
 
-    p body
+    # p body
 
     # デバッグ用
     from = message.sender
@@ -93,7 +95,8 @@ class ForwardEmail < ApplicationMailer
 
     reply_to = message.return_path || 'reply@otomail.jp'
 
-    to = 'nasu@eggplant.org.uk'
+    # デバッグ用
+    # to = 'nasu@eggplant.org.uk'
 
     # subject, body, from, to, return_to
     mail(
@@ -117,8 +120,6 @@ class ForwardEmail < ApplicationMailer
       body.decoded.to_s.encode('utf-8', charset, :invalid => :replace, :undef => :replace)
     end
   end
-
-  # 投稿先の
 
 end
 

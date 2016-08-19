@@ -30,10 +30,10 @@ app.directive('emailUniqueValidator',
           $http.post('/api/authors/valid_unique', {'author':{'id': id, email: element.val()}})
           .then(
             () ->
-              console.log('OK?')
+              #console.log('OK?')
               ngModel.$setValidity('unique', true);
             () ->
-              console.log('NG?')
+              #console.log('NG?')
               ngModel.$setValidity('unique', false);
           )
         )
@@ -57,10 +57,10 @@ app.directive('pidUniqueValidator',
           $http.post('/api/authors/valid_unique', {'author':{'id': id, private_id: element.val()}})
           .then(
             () ->
-              console.log('OK?')
+              #console.log('OK?')
               ngModel.$setValidity('unique', true);
             () ->
-              console.log('NG?')
+              #console.log('NG?')
               ngModel.$setValidity('unique', false);
           )
         )

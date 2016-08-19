@@ -13,6 +13,9 @@ namespace :received_emails do
       begin
         ForwardEmail.execute(message).deliver_now
         is_send = true
+        message.completed = true
+        message.save()
+
       rescue Aws::SES::Errors::MessageRejected => e
         p e.message
         /^([\w\s\-.]+):\s?(.+)$/ =~ e.message
@@ -24,7 +27,6 @@ namespace :received_emails do
       client = Aws::SES::Client.new()
       rejected_emails.keys.each do |rejected_email|
         logger.info("#{rejected_email}: 承認メールを送信")
-        p rejected_email
         client.verify_email_address({email_address: rejected_email})
       end
       # send_at (最新(last)送信時刻)を設定 （一度でも送信が成功したら）
