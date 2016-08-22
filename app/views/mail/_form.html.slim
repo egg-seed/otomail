@@ -126,8 +126,10 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
       table.table.table-bordered
         thead
           tr
-            th[width="8%"]
-              | 有効？
+            th[width="10%"]
+              | 有効/
+              br
+              | 無効
             th
               | 投稿先
             th
@@ -142,7 +144,7 @@ form.simple_form.form-horizontal[id="#{action_name}_#{controller_name}" name="#{
               .input-group
                 span.input-group-addon
                   | @
-                input.form-control type="email" name="email_{{$index}}"  ng-model="medium.email" placeholder="メールアドレスを入力" required="true" ng-minlength="10" ng-maxlength= "50"
+                input.form-control type="email" name="email_{{$index}}"  ng-model="medium.email" placeholder="メールアドレスを入力" ng-minlength="10" ng-maxlength= "50"
               span[ng-messages="#{action_name}_#{controller_name}['email_' + $index ].$error"]
                 span.text-danger[ng-message="minlength, maxlength"]
                   | 10文字以上 50文字以下で入力して下さい
