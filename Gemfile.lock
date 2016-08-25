@@ -190,6 +190,8 @@ GEM
     lumberjack (1.0.10)
     mail (2.6.4)
       mime-types (>= 1.16, < 4)
+    mail-iso-2022-jp (2.0.5)
+      mail (>= 2.2.6, <= 2.6.4)
     method_source (0.8.2)
     mime-types (3.1)
       mime-types-data (~> 3.2015)
@@ -390,6 +392,7 @@ DEPENDENCIES
   jbuilder (~> 2.0)
   jquery-rails
   jquery-turbolinks
+  mail-iso-2022-jp
   pry-byebug
   pry-doc
   pry-rails

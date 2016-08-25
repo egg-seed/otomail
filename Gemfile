@@ -74,6 +74,8 @@ gem 'activerecord-import'
 
 gem 'aws-sdk-rails'
 
+gem 'mail-iso-2022-jp'
+
 # Use Capistrano for deployment
 # gem 'capistrano-rails', group: :development
 
