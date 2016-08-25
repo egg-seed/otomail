@@ -85,19 +85,20 @@ class ForwardEmail < ApplicationMailer
     reply_to = message.return_path || 'reply@otomail.jp'
 
     # デバッグ用
-    to = 'nasu@eggplant.org.uk'
-
+    # to = 'nasu@eggplant.org.uk'
+    # to = 'b-e12d11603ec0@blogcms.jp'
     # subject, body, from, to, return_to
     m = mail(
         # content_type: 'text/html',
-        charset: 'iso-2022-jp',
+        # charset: 'iso-2022-jp',
+        charset: 'utf-8',
         from: from,
         to:      to,
         subject: subject,
         body: body,
         reply_to: reply_to
     )
-    m.transport_encoding = '8bit'
+    m.transport_encoding = 'base64'
     m
   end
 
