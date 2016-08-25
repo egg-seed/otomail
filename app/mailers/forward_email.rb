@@ -88,7 +88,7 @@ class ForwardEmail < ApplicationMailer
     to = 'nasu@eggplant.org.uk'
 
     # subject, body, from, to, return_to
-    mail(
+    m = mail(
         # content_type: 'text/html',
         charset: 'iso-2022-jp',
         from: from,
@@ -97,7 +97,8 @@ class ForwardEmail < ApplicationMailer
         body: body,
         reply_to: reply_to
     )
-
+    m.transport_encoding = '8bit'
+    m
   end
 
   # def execute(message)
