@@ -1,11 +1,12 @@
 class ForwardEmail < ApplicationMailer
+  # TODO: ISO-2022-JP
   default :charset => 'utf-8'
+  # default  :charset => 'ISO-2022-JP'
   class << self
     def receive(raw_mail)
       # super(raw_mail)
       ActiveSupport::Notifications.instrument('receive.action_mailer') do |payload|
         # raw_mail
-
         mail = Mail.new(raw_mail)
         set_payload_for_mail(payload, mail)
         new.receive(mail, raw_mail)
@@ -16,7 +17,6 @@ class ForwardEmail < ApplicationMailer
   def receive(mail, raw_mail)
     # p mail.from.first
     # p '------'
-
     # 添付ファイルの あり なし で区別
 
     # mail.header['Content-Type'].to_s =~ /charset=(\S+)/m
@@ -52,19 +52,15 @@ class ForwardEmail < ApplicationMailer
 
   def execute(message)
     mail = Mail.new(message.raw_mail)
-    body = ''
+    #multipart = true
     if mail.multipart?
-      mail.parts.each do |part|
-        # text/plain のみ 追加
-        if part.text?
-          if part.mime_type == 'text/plain'
-            charset = part.charset
-            body += encoding(part.body, charset)
-          end
-        # 添付ファイル
-        elsif part.attachment?
-          attachments[part.filename] = {
-              content: part.body.decoded,
+      #TODO: charset
+      charset = mail.text_part.charset
+      body = encoding(mail.text_part, charset)
+      if mail.attachments.present?
+        mail.attachments.each do |attachment|
+          attachments[attachment.filename] = {
+              content: attachment.body.decoded,
               # transfer_encoding: :binary
           }
         end
@@ -72,11 +68,8 @@ class ForwardEmail < ApplicationMailer
     else
       charset = mail.charset
       body = encoding(mail.body, charset)
-
     end
 
-    # 本文の作成
-    # メール本文の禁止語句を置換します
     ng_words = NgWord.all.select(:str, :other_str)
     ng_words.each do |ng_word|
       body = body.gsub(ng_word.str, ng_word.other_str);
@@ -85,10 +78,6 @@ class ForwardEmail < ApplicationMailer
     # 最大文字長で切り捨て
     max_characters = message.medium.media_scaffold.max_characters-1
     body = body[0..max_characters]
-
-    # p body
-
-    # デバッグ用
     from = message.sender
     to = message.addressee
     subject = mail.subject || '無題'
@@ -96,11 +85,12 @@ class ForwardEmail < ApplicationMailer
     reply_to = message.return_path || 'reply@otomail.jp'
 
     # デバッグ用
-    # to = 'nasu@eggplant.org.uk'
+    to = 'nasu@eggplant.org.uk'
 
     # subject, body, from, to, return_to
     mail(
         # content_type: 'text/html',
+        charset: 'iso-2022-jp',
         from: from,
         to:      to,
         subject: subject,
@@ -108,8 +98,70 @@ class ForwardEmail < ApplicationMailer
         reply_to: reply_to
     )
 
-
   end
+
+  # def execute(message)
+  #
+  #     #       attachments[part.filename] = {
+  #     #           content: part.body.decoded,
+  #     #           # transfer_encoding: :binary
+  #     #       }
+  #
+  #   # if mail.multipart?
+  #   #   # mail.parts[0].mime_type
+  #   #   # => "multipart/related"
+  #   #   # mail.parts[0].parts[0].mime_type
+  #   #   # => "multipart/alternative"
+  #   #   # mail.parts[0].parts[0].part[0].body.decoded.to_s.force_encoding('utf-8')
+  #   #   # => "こんにちわ\n\n今向かっています\n\n待ってて下さいね\n"
+  #   #
+  #   #
+  #   #
+  #   #   mail.parts.each do |part|
+  #   #     if part.mime_type == 'multipart/related'
+  #   #       part.parts do |part_1|
+  #   #         if part_1.attachment?
+  #   #           attachments[part_1.filename] = {
+  #   #               content: part_1.body.decoded,
+  #   #               # transfer_encoding: :binary
+  #   #           }
+  #   #         elsif part.mime_type == 'text/plain'
+  #   #           charset = part.charset
+  #   #           body += encoding(part.body, charset)
+  #   #         elsif part_1.mime_type == 'multipart/alternative'
+  #   #
+  #   #         end
+  #   #       end
+  #   #     # text/plain のみ 追加
+  #   #     elsif part.text?
+  #   #       if part.mime_type == 'text/plain'
+  #   #         charset = part.charset
+  #   #         body += encoding(part.body, charset)
+  #   #       end
+  #   #     # 添付ファイル
+  #   #     elsif part.attachment?
+  #   #       attachments[part.filename] = {
+  #   #           content: part.body.decoded,
+  #   #           # transfer_encoding: :binary
+  #   #       }
+  #   #     end
+  #   #   end
+  #   # else
+  #   #   charset = mail.charset
+  #   #   body = encoding(mail.body, charset)
+  #   #
+  #   # end
+  #
+  #
+  #   # 本文の作成
+  #   # メール本文の禁止語句を置換します
+  #
+  #   # p body
+  #
+  #   # デバッグ用
+  #
+  #
+  # end
 
   private
 
