@@ -50,6 +50,7 @@ Rails.application.configure do
   # config.log_level = :debug
   # config.log_level = :warn
   config.logger = Logger.new('log/production.log', 'daily')
+  config.log_level = :warn
 
   # Prepend all log lines with the following tags.
   # config.log_tags = [ :subdomain, :uuid ]
