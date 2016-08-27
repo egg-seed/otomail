@@ -49,7 +49,7 @@ Rails.application.configure do
   # when problems arise.
   # config.log_level = :debug
   config.log_level = :warn
-  config.logger = Logger.new('log/production.log', 'daily')
+  # config.logger = Logger.new('log/production.log', 'daily')
 
   # Prepend all log lines with the following tags.
   # config.log_tags = [ :subdomain, :uuid ]
