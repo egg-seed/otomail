@@ -90,15 +90,15 @@ class ForwardEmail < ApplicationMailer
     # subject, body, from, to, return_to
     m = mail(
         # content_type: 'text/html',
-        # charset: 'iso-2022-jp',
-        charset: 'utf-8',
+        charset: 'iso-2022-jp',
+        # charset: 'utf-8',
         from: from,
         to:      to,
         subject: subject,
         body: body,
         reply_to: reply_to
     )
-    m.transport_encoding = 'base64'
+    # m.transport_encoding = 'base64'
     m
   end
 

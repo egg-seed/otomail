@@ -158,6 +158,9 @@ section {
     margin: 0px 15px 0px 0px;
     width: 30%;
     display: inline;
+    &.middle {
+      width: 60%;
+    }
   }
   &#update {
     & > table.table {

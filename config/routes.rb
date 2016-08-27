@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get 'user/index'
+
   # ログイン・ログアウト
   root 'session#login', via: [:get, :post]
   get 'logout' => 'session#logout'
@@ -19,6 +21,9 @@ Rails.application.routes.draw do
     # CSVエクスポート
     get 'author/csv_download' => 'mail#csv_download', constraints: {format: :csv}
 
+    # 管理ユーザ
+    get 'user/index'
+
     # AngularJSの画面遷移の為の静的（部分出力）ファイル
     get 'views/:controller_name/:action_name.html' => 'templates#generate', controller_name: /[\d\w]+/, action_name:/[\d\w]+/
   end
@@ -27,7 +32,7 @@ Rails.application.routes.draw do
     get 'media_scaffolds/default_media'
     post 'authors/valid_unique'
     post 'authors/import'
-    resources :ng_words, :media_scaffolds, :authors, except: [:new, :edit]
+    resources :ng_words, :media_scaffolds, :authors, :users, except: [:new, :edit]
   end
 
   # The priority is based upon order of creation: first created -> highest priority.
