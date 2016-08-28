@@ -16,12 +16,14 @@
           label.col-sm-2.control-label
             | 名前
           .col-sm-7
-            input.form-control.middle type="text" name="name" ng-model="user.name" placeholder="名称を入力" ng-required="true" ng-minlength="3" ng-maxlength= "255"
+            input.form-control.middle type="text" name="name" ng-model="user.name" placeholder="名称を入力" ng-required="true" ng-minlength="3" ng-maxlength= "20" ng-pattern="/^[A-Za-z0-9_-]+$/"
               p[ng-messages="new_user.name.$error"]
                 span.text-danger[ng-message="required"]
                   | 入力して下さい
                 span.text-danger[ng-message="minlength, maxlength"]
-                  | 255文字以内で入力して下さい
+                  | 3文字以上20文字以内で入力して下さい
+                span.text-danger[ng-message="pattern"]
+                  | 半角英数字のみを使用してください
         .form-group
           label.col-sm-2.control-label
             | メールアドレス
@@ -29,26 +31,28 @@
             .input-group
               span.input-group-addon
                 | @
-              input.form-control type="email" name="email" ng-model="user.email" placeholder="メールアドレスを入力" ng-required="true" ng-minlength="10" ng-maxlength= "50"
+              input.form-control type="email" name="email" ng-model="user.email" placeholder="メールアドレスを入力" ng-required="true" ng-minlength="10" ng-maxlength= "30"
             p[ng-messages="new_user.email.$error"]
               span.text-danger[ng-message="required"]
                 | 入力して下さい
               span.text-danger[ng-message="minlength"]
                 | 10文字以上で入力して下さい
               span.text-danger[ng-message="maxlength"]
-                | 50文字以下で入力して下さい
+                | 30文字以下で入力して下さい
               span.text-danger[ng-message="email"]
                 | メールの形式が正しくありません
         .form-group
           label.col-sm-2.control-label
             | パスワード
           .col-sm-8
-            input.form-control.middle type="password" name="password" ng-model="user.password" placeholder="パスワードを入力" ng-required="true" ng-minlength="4" ng-maxlength= "72"
+            input.form-control.middle type="password" name="password" ng-model="user.password" placeholder="パスワードを入力" ng-required="true" ng-minlength="4" ng-maxlength= "72" ng-pattern="/^[!-~]+$/"
               p[ng-messages="new_user.password.$error"]
                 span.text-danger[ng-message="required"]
                   | 入力して下さい
                 span.text-danger[ng-message="minlength, maxlength"]
-                  | 72文字以内で入力して下さい
+                  | 4文字以上72文字以内で入力して下さい
+                span.text-danger[ng-message="pattern"]
+                  | 半角英数字記号のみで入力してください
 
         .form-group
           label.col-sm-2.control-label
@@ -64,41 +68,59 @@
 
 
   section#update
-    table.table.table-bordered.table-striped
-      thead
-        th
-          | ID
-        th
-          | 名前
-        th
-          | メールアドレス
-        th
-          | 権限
-        th
-          | パスワード
-        - if can? :update, @user
-          th.text-center
-            | 操作
-      tbody
-        tr[ng-repeat="user in list"]
-          form.simple_form.edit_user[name="edit_user" id="edit_user_{{user.id}}"]
+    form.edit_user[name="edit_user"]
+      table.table.table-bordered.table-striped
+        thead
+          th
+            | ID
+          th
+            | 名前
+          th
+            | メールアドレス
+          th
+            | 権限
+          th
+            | パスワード
+          - if can? :update, @user
+            th.text-center
+              | 操作
+        tbody
+          tr[ng-repeat="user in list"]
             td.text
               | {{user.id}}
             td[width="20%"]
-              input.form-control type="text" name="name" ng-init="user.name" ng-model="user.name"  placeholder="名前を入力" ng-required="true"
-              p.text-danger[ng-show="edit_user.user.name.$error.required"]
-                | 名前は入力必須です
+              input.form-control type="text" name="name_{{$index}}" ng-model="user.name"  placeholder="名前を入力" ng-required="true" ng-minlength="3" ng-maxlength= "20" ng-pattern="/^[A-Za-z0-9_-]+$/"
+              p[ng-messages="edit_user['name_' + $index].$error"]
+                span.text-danger[ng-message="required"]
+                  | 入力して下さい
+                span.text-danger[ng-message="minlength"]
+                  | 3文字以上で入力して下さい
+                span.text-danger[ng-message="maxlength"]
+                  | 20文字以下で入力して下さい
+                span.text-danger[ng-message="pattern"]
+                  | 半角英数字のみを使用してください
             td[width="20%"]
-              input.form-control type="text" name="email" value="user.email" ng-model="user.email" placeholder="メールアドレスを入力" ng-required="true"
-                p.text-danger[ng-show="edit_user.user.email.$error.required"]
-                  | メールアドレスは入力必須です
+              input.form-control type="email" name="email_{{$index}}" ng-model="user.email" placeholder="メールアドレスを入力" ng-required="true" ng-minlength="10" ng-maxlength= "30"
+              p[ng-messages="edit_user['email_' + $index].$error"]
+                span.text-danger[ng-message="required"]
+                  | 入力して下さい
+                span.text-danger[ng-message="minlength"]
+                  | 10文字以上で入力して下さい
+                span.text-danger[ng-message="maxlength"]
+                  | 30文字以下で入力して下さい
+                span.text-danger[ng-message="email"]
+                  | メールの形式が正しくありません
             td[width="20%"]
               select[ng-model="user.role" name="role" ng-options="role.role as role.name for role in roles" ng-required="true"]
                 p.text-danger[ng-show="edit_user.user.role.$error.required"]
                   | 権限は入力必須です
             td[width="20%"]
-              input.form-control type="text" name="password" value="user.password" ng-model="user.password" placeholder="変更する場合は入力" ng-required="true"
-
+              input.form-control type="password" name="password_{{$index}}" ng-model="user.password" placeholder="変更する場合は入力" ng-minlength="4" ng-maxlength= "72" ng-pattern="/^[!-~]+$/"
+              p[ng-messages="edit_user['password_' + $index].$error"]
+                span.text-danger[ng-message="minlength"]
+                  | 4文字以上で入力して下さい
+                span.text-danger[ng-message="maxlength"]
+                  | 72文字以下で入力して下さい
             - if can? :update, @user
               td
                 button.btn.btn-primary.button-left[ng-click="updateUser(user)" id="ngword_update_{{user.id}}"]

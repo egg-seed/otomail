@@ -33,19 +33,28 @@ ng_app.controller "UserController", ($scope, User) ->
   # userを追加する
   # :name, :email, :role, :password
   $scope.addUser = (user) ->
+    # 名前が重複していないかをチェック
+    for i, cur_user of $scope.list
+      if $.trim(user.name) == cur_user.name
+        alert("その名前は既に使用されています")
+        return
+
     if confirm  user.name +  "を追加しますか?"
       user = @userService.create('name' : $.trim(user.name), 'email': $.trim(user.email), 'role': user.role, password: user.password)
       # initメソッドで用意したlistの一番最初にuserを追加する
       if user.name && user.email && user.password && user.role
         $scope.list.unshift(user)
+        # $scope.list[0].password = ""
         # 入力テキストフィールドを空にする
         $scope.user = ""
-#        $scope.name = ""
-#        $scope.email = ""
-        $scope.user.role = "admin"
-#        $scope.password = ""
 
   $scope.updateUser = (user) ->
+    # 名前が重複していないかをチェック
+    for i, cur_user of $scope.list
+      if cur_user.id != user.id && $.trim(user.name) == cur_user.name
+        alert("その名前は既に使用されています")
+        return
+
     if confirm user.name +  "を更新しますか?"
 #     console.log(user)
       @userService.update(user, 'name' : $.trim(user.name), 'email': $.trim(user.email), 'role': user.role, password: user.password)

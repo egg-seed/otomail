@@ -21,20 +21,20 @@
         p.text-danger[ng-show="new_ng_word.other_str.$error.required"] 置き換える語句は入力必須です
 
   section#update
-    table.table
-      tbody
-        tr[ng-repeat="ng_word in list"]
-          form.simple_form.edit_ng_word[name="edit_ng_word" id="edit_ng_word_{{ng_word.id}}"]
+    form.edit_ng_word[name="edit_ng_word"]
+      table.table
+        tbody
+          tr[ng-repeat="ng_word in list"]
             td.text
               | {{ng_word.id}}
             td[width="40%"]
-              input.form-control type="text" name="str" ng-init="ng_word.str" ng-model="ng_word.str"  placeholder="禁止語句を入力" ng-required="true"
-              p.text-danger[ng-show="edit_ng_word.ng_word.str.$error.required"]
+              input.form-control type="text" name="str_{{$index}}" ng-model="ng_word.str"  placeholder="禁止語句を入力" ng-required="true"
+              p.text-danger[ng-show="edit_ng_word['str_' + $index].$error.required"]
                 | 禁止語句は入力必須です
             td[width="40%"]
-              input.form-control type="text" name="other_str" value="ng_word.other_str" ng-model="ng_word.other_str" placeholder="置き換える語句を入力" ng-required="true"
-                p.text-danger[ng-show="edit_ng_word.ng_word.other_str.$error.required"]
-                  | 禁止語句は入力必須です
+              input.form-control type="text" name="other_str_{{$index}}" ng-model="ng_word.other_str" placeholder="置き換える語句を入力" ng-required="true"
+              p.text-danger[ng-show="edit_ng_word['other_str_' + $index].$error.required"]
+                | 禁止語句は入力必須です
             - if can? :update, @ng_word
               td
                 button.btn.btn-primary.button-left[ng-click="updateNgWord(ng_word)" id="ngword_update_{{ng_word.id}}"]
