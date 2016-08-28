@@ -32,6 +32,7 @@ class Message < ActiveRecord::Base
   scope :past, -> { where('send_at <= ?', DateTime.now.to_s) }
 
   scope :not_send, ->  { where(completed: false) }
+  scope :sent, ->  { where(completed: true) }
 
   private
 

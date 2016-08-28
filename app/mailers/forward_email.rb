@@ -18,7 +18,6 @@ class ForwardEmail < ApplicationMailer
     # p mail.from.first
     # p '------'
     # 添付ファイルの あり なし で区別
-
     # mail.header['Content-Type'].to_s =~ /charset=(\S+)/m
     # if $1.present? && $1!='utf-8'
     #   charset = $1.downcase
