@@ -37,7 +37,29 @@ class Author < ActiveRecord::Base
   after_create :media_create
   accepts_nested_attributes_for :media
 
+  def verified_email?
+    verified_email_addresses.include?(self.email)
+  end
+
+  def verified_spoofed_email?
+    verified_email_addresses.include?(self.spoofed_email)
+  end
+
+  def verified_forward_email?
+    verified_email_addresses.include?(self.forward_email)
+  end
+
   private
+
+  @cache_expire = 10.minute
+
+  def verified_email_addresses
+    Rails.cache.fetch(:verified_email_addresses, expires_in: @cache_expire) do
+      client = Aws::SES::Client.new
+      resp = client.list_verified_email_addresses()
+      resp.verified_email_addresses
+    end
+  end
 
   # after_insert
   def media_create
@@ -59,8 +81,10 @@ class Author < ActiveRecord::Base
   def send_verify_email
     logger.info('---------send_verify_email----------')
     client = Aws::SES::Client.new()
-    [:email, :spoofed_email, :forward_email].each do |email|
-      if  self.send(email).present? && self.send("#{email}_changed?")
+    # ショップアドレス(forward_email) のみ認証されていない時にメールを送信する
+    [:forward_email].each do |email|
+    # [:email, :spoofed_email, :forward_email].each do |email|
+      if  self.send(email).present? && self.send("#{email}_changed?") && !self.send("verified_#{email}?")
         logger.info("----認証メール送信---：#{self.send(email)}")
         client.verify_email_address({email_address: self.send(email)})
       end

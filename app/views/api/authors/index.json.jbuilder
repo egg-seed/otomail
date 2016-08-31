@@ -8,6 +8,7 @@ json.array! @authors do |author|
   json.forward_email   author.forward_email
   json.private_id      author.private_id
   json.send_at         author.send_at
+  json.verified_email  author.verified_email?
   json.media author.media do |medium|
     json.id       medium.id
     json.name     medium.media_scaffold.name

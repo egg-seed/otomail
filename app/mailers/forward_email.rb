@@ -94,12 +94,74 @@ class ForwardEmail < ApplicationMailer
         from: from,
         to:      to,
         subject: subject,
-        body: body,
+        text_part: mail.text_part,
+        html_part: mail.html_part,
+        # body: body,
         reply_to: reply_to
     )
     # m.transport_encoding = 'base64'
     m
   end
+
+  def execute_for_test(message)
+    mail = Mail.new(message.raw_mail)
+    if mail.multipart?
+      #TODO: charset
+      charset = mail.text_part.charset
+      body = encoding(mail.text_part, charset)
+      charset = mail.html_part.charset
+      html_body = encoding(mail.html_part, charset)
+
+      if mail.attachments.present?
+        mail.attachments.each do |attachment|
+          attachments[attachment.filename] = {
+              content: attachment.body.decoded,
+              content_type: attachment.content_type,
+              content_disposition: attachment.content_disposition,
+              # transfer_encoding: :binary
+              content_id: attachment.content_id,
+          }
+        end
+      end
+    else
+      charset = mail.charset
+      body = encoding(mail.body, charset)
+    end
+
+    ng_words = NgWord.all.select(:str, :other_str)
+    ng_words.each do |ng_word|
+      body = body.gsub(ng_word.str, ng_word.other_str);
+    end
+
+    from = message.sender
+    to = message.addressee
+    subject = mail.subject || '無題'
+    reply_to = message.return_path || 'reply@otomail.jp'
+
+    # デバッグ用
+    # to = 'nasu@eggplant.org.uk'
+    # to = 'b-e12d11603ec0@blogcms.jp'
+    # subject, body, from, to, return_to
+    m = mail(
+        # content_type: 'text/html',
+        charset: 'iso-2022-jp',
+        # charset: 'utf-8',
+        from: from,
+        to:      to,
+        subject: subject,
+        reply_to: reply_to
+    ) do |format|
+      format.html {
+        render text: html_body, transfer_encoding: 'quoted-printable'
+      }
+      format.text {
+        render text: body
+      }
+    end
+    m
+  end
+
+
 
   # def execute(message)
   #
