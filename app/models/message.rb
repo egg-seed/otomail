@@ -37,6 +37,6 @@ class Message < ActiveRecord::Base
   private
 
   def set_send_at
-    self.send_at = Time.now
+    # self.send_at = Time.now
   end
 end

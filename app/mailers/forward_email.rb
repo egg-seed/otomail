@@ -43,8 +43,13 @@ class ForwardEmail < ApplicationMailer
       message.addressee = medium.email || media_scaffold.email
       message.return_path = author.forward_email || 'reply@otomail.jp'
       max_send_at =  Message.where(author_id: message.author_id, medium_id: message.medium_id).maximum(:send_at)
+
       # 前回送信した時刻と現在時刻の差 が time_span 以下だったら かつ send_at が null なら すぐメールを転送
-      message.send_at = max_send_at + media_scaffold.time_span.minutes unless max_send_at.nil?
+      if max_send_at.nil? || Time.now - (max_send_at + media_scaffold.time_span.minutes.minutes) >= 0
+        message.send_at = Time.now
+      else
+        message.send_at = max_send_at + media_scaffold.time_span.minutes
+      end
       message.save()
     end
   end
