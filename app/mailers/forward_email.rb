@@ -56,11 +56,17 @@ class ForwardEmail < ApplicationMailer
       #TODO: charset
       charset = mail.text_part.charset
       body = encoding(mail.text_part, charset)
+      charset = mail.html_part.charset
+      html_body = encoding(mail.html_part, charset)
+
       if mail.attachments.present?
         mail.attachments.each do |attachment|
           attachments[attachment.filename] = {
               content: attachment.body.decoded,
+              content_type: attachment.content_type,
+              content_disposition: attachment.content_disposition,
               # transfer_encoding: :binary
+              content_id: attachment.content_id,
           }
         end
       end
@@ -98,7 +104,14 @@ class ForwardEmail < ApplicationMailer
         html_part: mail.html_part,
         # body: body,
         reply_to: reply_to
-    )
+    ) do |format|
+      format.html {
+        render text: html_body, transfer_encoding: 'quoted-printable'
+      }
+      format.text {
+        render text: body
+      }
+    end
     # m.transport_encoding = 'base64'
     m
   end
@@ -111,7 +124,6 @@ class ForwardEmail < ApplicationMailer
       body = encoding(mail.text_part, charset)
       charset = mail.html_part.charset
       html_body = encoding(mail.html_part, charset)
-
       if mail.attachments.present?
         mail.attachments.each do |attachment|
           attachments[attachment.filename] = {
