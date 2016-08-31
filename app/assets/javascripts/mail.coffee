@@ -191,7 +191,7 @@ $ ->
     .fail (data) ->
       # console.log(data.responseJSON.errors)
       errors = data.responseJSON.errors
-      # console.log(errors);
+      console.log(errors);
       # モーダルタイトル
       $('h4#memberModalLabel').html('インポート作業の途中でエラーが発生しました。')
       message = ''
