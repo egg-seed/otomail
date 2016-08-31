@@ -30,11 +30,14 @@ section#update
   table.table.table-bordered.table-striped
     thead
       tr
-        th[width="5%"]
+        th[width="10%"]
           span[ng-click="sortType = privateId; sortReverse = !sortReverse"]
             | ID
             span.fa.fa-caret-down[ng-show="sortType == privateId && !sortReverse"]
             span.fa.fa-caret-up[ng-show="sortType == privateId && sortReverse"]
+        th[width="5%"]
+          span
+            | 認証
         th[width="15%"]
           span[ng-click="sortType = 'kana'; sortReverse = !sortReverse"]
             | 名前
@@ -47,19 +50,21 @@ section#update
             span.fa.fa-caret-up[ng-show="sortType == 'email' && sortReverse"]
         th[width="10%"]
           | 投稿先
-        th[width="25%"]
+        th
           span[ng-click="sortType = 'send_at'; sortReverse = !sortReverse"]
             | 送信日時
             span.fa.fa-caret-down[ng-show="sortType == 'send_at' && !sortReverse"]
             span.fa.fa-caret-up[ng-show="sortType == 'send_at' && sortReverse"]
         - if can? :update, @author
-          th.text-center[width="10%"]
+          th.text-center[width="15%"]
             | 操作
     tbody
       tr[ng-repeat="author in list | orderBy:sortType:sortReverse | filter:searchName"]
         form.simple_form.edit_author[name="edit_author" id="edit_author_{{author.id}}"]
           td.text[width="10%"]
             | {{author.private_id}}
+          td[width="5%"]
+            | {{author.verified_email?'済':'未'}}
           td[width="20%"]
             | {{author.name}}
           td[width="20%"]
@@ -68,15 +73,18 @@ section#update
             span.label[ng-repeat="medium in author.media" ng-class="isEnable(medium, $index)"]
               | {{medium.icon}}
             p
-          td[width="20%"]
+          td
             | {{author.send_at}}
           - if can? :update, @author
-            td.text-center
+            td.text-center[width="15%"]
               a.btn.btn-primary.button-left[ng-href="admin/author/{{author.id}}/edit"]
                 i.fa.fa-pencil-square-o
               - if can? :destroy, @author
                 a.btn.btn-danger[id="ngword_delete_{{author.id}}" ng-click="deleteAuthor(author)"]
                   i.fa.fa-trash-o
+              ||
+              a.btn.btn-primary[href="mailto:{{author.email}}?body=英文のメールが送られてきますので承認して下さい"]
+                i.fa.fa-envelope-o
 
 #memberModal.modal.fade[tabindex="-1" role="dialog" aria-labelledby="memberModalLabel" aria-hidden="true"]
   .modal-dialog
