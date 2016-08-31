@@ -56,13 +56,19 @@ class ForwardEmail < ApplicationMailer
 
   def execute(message)
     mail = Mail.new(message.raw_mail)
+
     #multipart = true
     if mail.multipart?
       #TODO: charset
-      charset = mail.text_part.charset
-      body = encoding(mail.text_part, charset)
-      charset = mail.html_part.charset
-      html_body = encoding(mail.html_part, charset)
+      if mail.text_part.present?
+        charset = mail.text_part.charset
+        body = encoding(mail.text_part, charset)
+      end
+
+      if mail.html_part.present?
+        charset = mail.html_part.charset
+        html_body = encoding(mail.html_part, charset)
+      end
 
       if mail.attachments.present?
         mail.attachments.each do |attachment|
@@ -99,23 +105,26 @@ class ForwardEmail < ApplicationMailer
     # to = 'b-e12d11603ec0@blogcms.jp'
     # subject, body, from, to, return_to
     m = mail(
-        # content_type: 'text/html',
         charset: 'iso-2022-jp',
         # charset: 'utf-8',
         from: from,
         to:      to,
         subject: subject,
-        text_part: mail.text_part,
-        html_part: mail.html_part,
+        # text_part: mail.text_part,
+        # html_part: mail.html_part,
         # body: body,
         reply_to: reply_to
     ) do |format|
-      format.html {
-        render text: html_body, transfer_encoding: 'quoted-printable'
-      }
-      format.text {
-        render text: body
-      }
+      if html_body.present?
+        format.html {
+          render text: html_body, transfer_encoding: 'quoted-printable'
+        }
+      end
+      if body.present?
+        format.text {
+          render text: body
+        }
+      end
     end
     # m.transport_encoding = 'base64'
     m
@@ -168,6 +177,7 @@ class ForwardEmail < ApplicationMailer
         subject: subject,
         reply_to: reply_to
     ) do |format|
+
       format.html {
         render text: html_body, transfer_encoding: 'quoted-printable'
       }
