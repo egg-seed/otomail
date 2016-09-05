@@ -195,10 +195,12 @@ class ForwardEmail < ApplicationMailer
   private
 
   def encoding(body, charset = 'utf-8')
-    if charset.downcase == 'utf-8'
-      body.decoded.to_s.force_encoding('utf-8')
+    body_decoded = body.decoded
+    real_charset = body_decoded.encoding.to_s.downcase
+    if charset.downcase == 'utf-8' || real_charset == 'utf-8'
+      body_decoded.to_s.force_encoding('utf-8')
     else
-      body.decoded.to_s.encode('utf-8', charset, :invalid => :replace, :undef => :replace)
+      body_decoded.to_s.encode('utf-8', charset, :invalid => :replace, :undef => :replace)
     end
   end
 
