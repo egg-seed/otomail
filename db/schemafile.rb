@@ -34,6 +34,7 @@ create_table 'authors', comment: '投稿者：メールで投稿', id: 'bigint p
   t.string   'forward_email', null: true, limit: 255, comment: 'ショップアドレス：ユーザが投稿システムにメールを送信したらこのメールアドレスにも転送する'
   t.string   'private_id',    null: true, limit: 64, comment: '内部ID: IDが空欄の場合は1から自動生成(IDと一致) 入力は英数のみで重複は不可'
   t.string   'send_at', null: true, comment: '最終メッセージ送信時刻'
+  t.boolean  'sent_auth_mail', default: false, comment: 'Amazonからの認証メールを送信したら真'
   t.datetime 'created_at'
   t.datetime 'updated_at'
 end

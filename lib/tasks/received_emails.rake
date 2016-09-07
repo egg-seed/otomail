@@ -9,6 +9,7 @@ namespace :received_emails do
     rejected_emails = {}
     messages = Message.past.not_send
     messages.each do |message|
+      author = Author.find(message.author_id)
       begin
         ForwardEmail.execute(message).deliver_now
         is_send = true
@@ -17,13 +18,12 @@ namespace :received_emails do
       rescue Aws::SES::Errors::MessageRejected => e
         p e.message
         /^([\w\s\-.]+):\s?(.+)$/ =~ e.message
-        rejected_emails[$2] = 1
+        rejected_emails[$2] = 1 unless author.sent_auth_mail
         is_send = false
       end
       # send_at (最新(last)送信時刻)を設定 （一度でも送信が成功したら）
       if is_send
         logger.info("#{message.author_id}: 送信時刻を設定 ")
-        author = Author.find(message.author_id)
         author.send_at = Time.zone.now
         author.save()
       end
