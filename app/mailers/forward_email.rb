@@ -1,3 +1,4 @@
+require 'nkf'
 class ForwardEmail < ApplicationMailer
   # TODO: ISO-2022-JP
   default :charset => 'utf-8'
@@ -15,18 +16,6 @@ class ForwardEmail < ApplicationMailer
   end
 
   def receive(mail, raw_mail)
-    # p mail.from.first
-    # p '------'
-    # 添付ファイルの あり なし で区別
-    # mail.header['Content-Type'].to_s =~ /charset=(\S+)/m
-    # if $1.present? && $1!='utf-8'
-    #   charset = $1.downcase
-    #   str = mail.body.decoded.to_s.encode("utf-8", charset, :invalid => :replace, :undef => :replace)
-    # else
-    #   str = mail.body.decoded.to_s.force_encoding('utf-8')
-    # end
-    #
-    # p str
     author = Author.where(['authors.email=? or authors.spoofed_email=?', mail.from.first, mail.from.first] )
                  .eager_load({'media' => 'media_scaffold'}).merge(Medium.enabled).merge(MediaScaffold.enabled).first
 
@@ -43,13 +32,12 @@ class ForwardEmail < ApplicationMailer
       message.addressee = medium.email || media_scaffold.email
       message.return_path = author.forward_email || 'reply@otomail.jp'
       max_send_at =  Message.where(author_id: message.author_id, medium_id: message.medium_id).maximum(:send_at)
-
       # 前回送信した時刻と現在時刻の差 が time_span 以下だったら かつ send_at が null なら すぐメールを転送
-      if max_send_at.nil? || Time.now - (max_send_at + media_scaffold.time_span.minutes.minutes) >= 0
-        message.send_at = Time.now
-      else
-        message.send_at = max_send_at + media_scaffold.time_span.minutes
-      end
+      message.send_at = if max_send_at.nil? || Time.now - (max_send_at + media_scaffold.time_span.minutes.minutes) >= 0
+                            Time.now
+                        else
+                          max_send_at + media_scaffold.time_span.minutes
+                        end
       message.save()
     end
   end
@@ -94,16 +82,16 @@ class ForwardEmail < ApplicationMailer
     body = body[0..max_characters]
     from = message.sender
     to = message.addressee
-    subject = mail.subject || '無題'
+    subject = utf8_encode(mail.subject) || '無題'
     reply_to = message.return_path || 'reply@otomail.jp'
     # デバッグ用
-    # from = 'nasu_1@eggplant.org.uk'
+    # from = 'nasu@eggplant.org.uk'
     # to = 'nasu@eggplant.org.uk'
     # to = 'b-e12d11603ec0@blogcms.jp'
     # subject, body, from, to, return_to
-    m = mail(
-        charset: 'iso-2022-jp',
-        # charset: 'utf-8',
+    mail(
+        # charset: 'iso-2022-jp',
+        charset: 'utf-8',
         from: from,
         to:      to,
         subject: subject,
@@ -123,8 +111,6 @@ class ForwardEmail < ApplicationMailer
         }
       end
     end
-    # m.transport_encoding = 'base64'
-    m
   end
 
   # TODO: 以下は 念の為に残してる
@@ -194,14 +180,13 @@ class ForwardEmail < ApplicationMailer
 
   private
 
-  def encoding(body, charset = 'utf-8')
-    body_decoded = body.decoded
-    real_charset = body_decoded.encoding.to_s.downcase
-    if charset.downcase == 'utf-8' || real_charset == 'utf-8'
-      body_decoded.to_s.force_encoding('utf-8')
-    else
-      body_decoded.to_s.encode('utf-8', charset, :invalid => :replace, :undef => :replace)
-    end
+  def encoding(mail_part, charset = 'utf-8')
+    mail_part.body.raw_source if charset.downcase == 'utf-8'
+    utf8_encode(mail_part.body.raw_source)
+  end
+
+  def utf8_encode(str)
+    NKF.nkf('-w', str)
   end
 
 end
