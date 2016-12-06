@@ -62,15 +62,18 @@ class ForwardEmail < ApplicationMailer
           attachments[attachment.filename] = {
               content: attachment.body.decoded,
               content_type: attachment.content_type,
-              content_disposition: attachment.content_disposition,
-              # transfer_encoding: :binary
-              content_id: attachment.content_id,
+              transfer_encoding: :binary,
           }
+
+          if attachment.content_id.present?
+            attachments[attachment.filename][:content_disposition] = attachment.content_disposition
+            attachments[attachment.filename][:content_id] = attachment.content_id
+          end
         end
       end
     else
       charset = mail.charset
-      body = encoding(mail.body, charset)
+      body = encoding(mail, charset)
     end
 
     ng_words = NgWord.all.select(:str, :other_str)
