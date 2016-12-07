@@ -62,7 +62,7 @@ class ForwardEmail < ApplicationMailer
           attachments[attachment.filename] = {
               content: attachment.body.decoded,
               content_type: attachment.content_type.match(/\A([^;]+);(.*)\z/)[1],
-              content_disposition: attachment.content_disposition,
+              content_disposition:  attachment.has_content_id? ? attachment.content_disposition : "ATTACHMENT; filename=#{attachment.filename}",
               transfer_encoding: :binary,
               content_id: attachment.content_id
           }
