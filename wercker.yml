@@ -1,13 +1,14 @@
-box: ruby
+box: wercker/ruby
+build:
+  steps:
+    - rvm-use:
+      version: ruby-2.3.1
 no-response-timeout: 10
 build:
   steps:
     - script:
       name: bundle - nokogiri use system libraries
       code: bundle config build.nokogiri --use-system-libraries
-    - script:
-      name: gem install json
-      code: gem install json -v '1.8.3'
     - bundle-install:
       jobs: 4
 deploy:
