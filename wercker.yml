@@ -5,13 +5,16 @@ build:
     - script:
       name: Clear bundle cache
       code: rm -rf /pipeline/cache/bundle-install/ruby/2.3.3/cache/bundler/git/*
+deploy:
+  steps:
+    - script:
+      name: Clear bundle cache
+      code: rm -rf /pipeline/cache/bundle-install/ruby/2.3.3/cache/bundler/git/*
     - script:
       name: bundle - nokogiri use system libraries
       code: bundle config build.nokogiri --use-system-libraries
     - bundle-install:
       jobs: 4
-deploy:
-  steps:
     - script:
       name: make .ssh directory
       code: mkdir -p "$HOME/.ssh"
