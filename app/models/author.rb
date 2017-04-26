@@ -80,6 +80,7 @@ class Author < ActiveRecord::Base
 
   def send_verify_email
     logger.info('---------send_verify_email----------')
+    Rails.cache.clear
     client = Aws::SES::Client.new()
     # ショップアドレス(forward_email) のみ認証されていない時にメールを送信する
     [:forward_email].each do |email|

@@ -73,9 +73,9 @@ Vagrant.configure(2) do |config|
   #   sudo apt-get install -y apache2
   # SHELL
 
-  config.omnibus.chef_version = :latest
+  # config.omnibus.chef_version = :latest
   config.vm.provision 'chef_solo' do |chef|
-    chef.channel = 'stable'
+    # chef.channel = 'stable'
     chef.version = '12.10.24'
     chef.cookbooks_path = %w(./cookbooks ./site-cookbooks)
     chef.add_recipe 'rbenv-ruby'

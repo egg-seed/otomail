@@ -1,11 +1,8 @@
 require 'nkf'
 class ForwardEmail < ApplicationMailer
-  # TODO: ISO-2022-JP
   default :charset => 'utf-8'
-  # default  :charset => 'ISO-2022-JP'
   class << self
     def receive(raw_mail)
-      # super(raw_mail)
       ActiveSupport::Notifications.instrument('receive.action_mailer') do |payload|
         # raw_mail
         mail = Mail.new(raw_mail)
@@ -46,7 +43,6 @@ class ForwardEmail < ApplicationMailer
     mail = Mail.new(message.raw_mail)
     #multipart = true
     if mail.multipart?
-      #TODO: charset
       if mail.text_part.present?
         charset = mail.text_part.charset
         body = encoding(mail.text_part, charset)
@@ -73,22 +69,27 @@ class ForwardEmail < ApplicationMailer
       body = encoding(mail, charset)
     end
 
-    ng_words = NgWord.all.select(:str, :other_str)
-    ng_words.each do |ng_word|
-      body = body.gsub(ng_word.str, ng_word.other_str);
+    if body.present?
+      ng_words = NgWord.all.select(:str, :other_str)
+      ng_words.each do |ng_word|
+        body = body.gsub(ng_word.str, ng_word.other_str)
+      end
+      # 最大文字長で切り捨て
+      max_characters = message.medium.media_scaffold.max_characters-1
+      body = body[0..max_characters]
     end
-    # 最大文字長で切り捨て
-    max_characters = message.medium.media_scaffold.max_characters-1
-    body = body[0..max_characters]
+
     from = message.sender
     to = message.addressee
-    subject = utf8_encode(mail.subject) || '無題'
+    subject = mail.header[:subject].nil?? '無題': NKF.nkf('-mw', mail.header[:subject].value)
     reply_to = message.return_path || 'reply@otomail.jp'
     # デバッグ用
     # from = 'nasu@eggplant.org.uk'
     # to = 'nasu@eggplant.org.uk'
     # to = 'b-e12d11603ec0@blogcms.jp'
     # subject, body, from, to, return_to
+    # p html_body
+    #p body
     mail(
         # charset: 'iso-2022-jp',
         charset: 'utf-8',
@@ -102,10 +103,15 @@ class ForwardEmail < ApplicationMailer
     ) do |format|
       if html_body.present?
         format.html {
-          render text: html_body, transfer_encoding: 'quoted-printable'
+          render text: html_body
         }
       end
       if body.present?
+        format.text {
+          render text: body
+        }
+      end
+      if html_body.blank? && body.blank?
         format.text {
           render text: body
         }
@@ -181,8 +187,25 @@ class ForwardEmail < ApplicationMailer
   private
 
   def encoding(mail_part, charset = 'utf-8')
-    mail_part.body.raw_source if charset.downcase == 'utf-8'
-    utf8_encode(mail_part.body.raw_source)
+    #mail_body = mail_part.body.raw_source
+    #case mail_part.content_transfer_encoding
+    #  when 'base64';
+    #    return mail_body.unpack('m').first.force_encoding(charset).encode(charset)
+    #  when 'quoted-printable';
+    #    return mail_body.unpack('M').first.force_encoding(charset).encode(charset)
+    #end
+
+    #return mail_body if charset.downcase == 'utf-8'
+    mail_body = case mail_part.content_transfer_encoding
+                  when 'base64', 'quoted-printable'
+                    mail_part.body.decoded
+                  else
+                    mail_part.body.raw_source
+                end
+
+    utf8_encode(mail_body)
+    #mail_part.body.raw_source if charset.downcase == 'utf-8'
+    #utf8_encode(mail_part.body.raw_source)
   end
 
   def utf8_encode(str)

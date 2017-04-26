@@ -101,8 +101,8 @@ ng_app.controller "AuthorController", ($scope, Author) ->
     else
       return block + ' label-default'
 
-  $scope.mediaStatusStop = (medium) ->
-    if medium.media_scaffold_enable == false || (medium.media_scaffold_enable == undefined && !medium.enable)
+  $scope.mediaStatusStop = (medium, action) ->
+    if (action == 'edit' || (action == 'new' && (medium.media_scaffold_enable == false || medium.media_scaffold_enable == undefined))) && !medium.enable
       return 'media-stop'
 
 
@@ -119,7 +119,7 @@ ng_app.controller "AuthorController", ($scope, Author) ->
         'kana': author.kana,
         'private_id': author.private_id,
         'email': author.email,
-        'email_enable': author.true,
+        'email_enable': author.email_enable,
         'forward_email': author.forward_email,
         'spoofed_email': author.spoofed_email,
         'media_attributes': author.media
@@ -141,7 +141,7 @@ ng_app.controller "AuthorController", ($scope, Author) ->
         'kana': author.kana,
         'private_id': author.private_id,
         'email': author.email,
-        'email_enable': author.true,
+        'email_enable': author.email_enable,
         'forward_email': author.forward_email,
         'spoofed_email': author.spoofed_email,
         'media_attributes': author.media

@@ -4,6 +4,7 @@
 #   Ensure the SQLite 3 gem is defined in your Gemfile
 #   gem 'sqlite3'
 #
+# otomail.cwj52jncwhpe.ap-northeast-1.rds.amazonaws.com
 default: &default
   adapter: mysql2
   encoding: utf8
@@ -30,5 +31,6 @@ test:
 production:
   <<: *default
   username: otomail
-  password: ikHRXCT5DflDe241uo0G5gmli4MNFhb7
+  password: <%= ENV['DB_PASSWORD'] %>
   database: otomail
+  # host: db.otomail
