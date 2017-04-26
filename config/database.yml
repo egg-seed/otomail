@@ -31,6 +31,6 @@ test:
 production:
   <<: *default
   username: otomail
-  password: <%= ENV['DB_PASSWORD'] %>
+  password: ikHRXCT5DflDe241uo0G5gmli4MNFhb7
   database: otomail
   # host: db.otomail
