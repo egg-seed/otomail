@@ -19,7 +19,8 @@ namespace :received_emails do
         p e.message
         /^([\w\s\-.]+):\s?(.+)$/ =~ e.message
         rejected_emails[$2] = 1 unless author.sent_auth_mail
-        author.sent_auth_mail = true
+        # TODO: 保存すべき？
+        # author.sent_auth_mail = true
         is_send = false
       end
       # send_at (最新(last)送信時刻)を設定 （一度でも送信が成功したら）
