@@ -67,7 +67,7 @@ namespace :deploy do
     on roles(:web), in: :sequence, wait: 5 do
       within current_path do
         info '---------- web 再起動 ----------'
-        execute :rake, %w(unicorn:stop unicorn:start)
+        execute :rake, %w(unicorn:restart)
       end
     end
   end

@@ -3,11 +3,9 @@ def real_path(rails_file)
   File.expand_path(rails_file, Dir.pwd)
 end
 
-
 timeout 30
 preload_app true
 worker_processes Integer(ENV['WEB_CONCURRENCY'] || 3)
-
 
 listen real_path("tmp/sockets/unicorn_#{rails_env}.sock")
 pid real_path("tmp/pids/unicorn_#{rails_env}.pid")
@@ -17,15 +15,23 @@ before_exec do |_server|
   ENV['BUNDLE_GEMFILE'] = real_path('Gemfile')
 end
 
-before_fork do |server, _worker|
+before_fork do |server, worker|
+  # This allows a new master process to incrementally
+  # phase out the old master process with SIGTTOU to avoid a
+  # thundering herd (especially in the "preload_app false" case)
+  # when doing a transparent upgrade.  The last worker spawned
+  # will then kill off the old master process with a SIGQUIT.
   old_pid = "#{server.config[:pid]}.oldbin"
   if File.exists?(old_pid) && server.pid != old_pid
     begin
-      Process.kill('QUIT', File.read(old_pid).to_i)
+      sig = (worker.nr + 1) >= server.worker_processes ? :QUIT : :TTOU
+      Process.kill(sig, File.read(old_pid).to_i)
     rescue Errno::ENOENT, Errno::ESRCH
       # someone else did our job for us
     end
   end
+
+  sleep(1)
 
   Signal.trap 'TERM' do
     puts 'Unicorn master intercepting TERM and sending myself QUIT instead'
