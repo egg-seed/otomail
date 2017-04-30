@@ -33,4 +33,4 @@ production:
   username: otomail
   password: ikHRXCT5DflDe241uo0G5gmli4MNFhb7
   database: otomail
-  # host: db.otomail
+  host: db.otomail
