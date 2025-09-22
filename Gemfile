@@ -7,7 +7,7 @@ gem 'rails', '~> 8.0.0'
 
 # Database drivers and tooling
 gem 'mysql2', '~> 0.5'
-gem 'activerecord-mysql-awesome'
+# gem 'activerecord-mysql-awesome' # Rails 8では不要
 gem 'ridgepole'
 
 # Application servers
@@ -56,6 +56,6 @@ group :development do
   gem 'capistrano', '~> 3.18', require: false
   gem 'capistrano-rails', '~> 1.6', require: false
   gem 'capistrano-bundler', '~> 2.0', require: false
-  gem 'capistrano-rbenv', '~> 2.3', require: false
+  gem 'capistrano-rbenv', '~> 2.2', require: false
   gem 'capistrano3-unicorn', '~> 0.2', require: false
 end
