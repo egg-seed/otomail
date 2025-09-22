@@ -1,127 +1,103 @@
 require 'csv'
+
 class Api::AuthorsController < ApplicationController
   include ::Api
   skip_before_action :set_resources
-  skip_before_action :set_resource, only:[:show]
+  skip_before_action :set_resource, only: [:show]
 
   def index
-    #TODO: 送信時刻
-    @authors = Author.eager_load({'media' => 'media_scaffold'})
-                   #.merge(MediaScaffold.enabled)
+    @authors = Author.eager_load({ 'media' => 'media_scaffold' })
   end
 
   def show
-    @author = Author.eager_load({'media' => 'media_scaffold'}).where(id: params[:id]).first
-                  # .merge(MediaScaffold.enabled)
+    @author = Author
+              .eager_load({ 'media' => 'media_scaffold' })
+              .find_by(id: params[:id])
   end
 
   def import
-    authorize! :destroy, resource
+    authorize! :destroy, Author
     authors = []
     errors = []
-    # CSV 読み取り
-    # システムIDの調整
-    private_id = Author.maximum('id')
-    open(params[:import_file].path, 'rb:CP932:UTF-8', undef: :replace) do |f|
-      CSV.new(f, headers:true).each_with_index do |row, number|
-        # CSVの行情報をHASHに変換
+
+    private_id = Author.maximum('id') || 0
+    File.open(params[:import_file].path, 'rb:CP932:UTF-8', undef: :replace) do |f|
+      CSV.new(f, headers: true).each_with_index do |row, number|
         pair_data = [row.headers, row.fields].transpose
-        table = Hash[pair_data.reject{ |a| a[0].nil? }]
-        not_save_columns = %w(created_at updated_at send_at)
+        table = Hash[pair_data.reject { |a| a[0].nil? }]
+        not_save_columns = %w[created_at updated_at send_at]
         table_to_hash = table.to_hash
         media = []
 
-        if table_to_hash['id'].nil?
-          author = Author.new()
-        else
-          author = Author.find_by(id: table_to_hash['id'])
-          # author がなかったとき
-          next if author.nil?
-        end
+        author = if table_to_hash['id'].present?
+                   Author.find_by(id: table_to_hash['id']) || next
+                 else
+                   Author.new
+                 end
 
-        # システムID が重複するのを調整
-        if table_to_hash['private_id'].nil?
+        if table_to_hash['private_id'].blank?
           private_id += 1
           table_to_hash['private_id'] = private_id
         end
 
-        if table_to_hash['spoofed_email'].nil?
-          table_to_hash['email_enable'] = true
-        else
-          table_to_hash['email_enable'] = false
-        end
+        table_to_hash['email_enable'] = table_to_hash['spoofed_email'].nil?
 
-        # "medium_id_1"=>"31", "media_scaffold_id_1"=>"31", "media_scaffold_icon_1"=>"fugiat", "medium_email_1"=>"ashton@example.net", "medium_enable_1"=>"1", "medium_scaffold_enable_1"=>"0"
-        # 関連 media
-        # accepts_nested_attributes_for :media
         table_to_hash.each do |field, value|
-          # p field
-          # media_scaffold_id_1
-          if (field_and_index = field.scan(/(media_scaffold_id)_([\d\-]+)/)).present?
-            index = field_and_index[0][1]
-            not_save_columns += %W(medium_id_#{index} media_scaffold_id_#{index} media_scaffold_icon_#{index} medium_email_#{index} medium_enable_#{index} medium_scaffold_enable_#{index})
-            #
-            if  value.present?
-              media << {id: table_to_hash["medium_id_#{index}"],  media_scaffold_id: value, email: table_to_hash["medium_email_#{index}"], enable: table_to_hash["medium_enable_#{index}"]}
-            end
-          end
+          next unless (field_and_index = field.scan(/(media_scaffold_id)_([\d\-]+)/)).present?
+
+          index = field_and_index[0][1]
+          not_save_columns += %W[
+            medium_id_#{index}
+            media_scaffold_id_#{index}
+            media_scaffold_icon_#{index}
+            medium_email_#{index}
+            medium_enable_#{index}
+            medium_scaffold_enable_#{index}
+          ]
+
+          next if value.blank?
+
+          media << {
+            id: table_to_hash["medium_id_#{index}"],
+            media_scaffold_id: value,
+            email: table_to_hash["medium_email_#{index}"],
+            enable: table_to_hash["medium_enable_#{index}"]
+          }
         end
 
-        # p not_save_columns
-        table_to_hash = table_to_hash.slice(
-            *table_to_hash.except(*not_save_columns).keys)
-
-        #関連データ保存
+        table_to_hash = table_to_hash.slice(*table_to_hash.except(*not_save_columns).keys)
         table_to_hash['media_attributes'] = media
-        # p table_to_hash
-        # ユーザー情報更新
-        author.attributes = table_to_hash
 
-        # p author.attributes
+        author.attributes = table_to_hash
         errors << [number + 2, author.errors.full_messages] unless author.valid?
         authors << author
       end
     end
 
     if errors.present?
-      p errors
-      render json: {'errors' => errors}.to_json, status: :bad_request
+      Rails.logger.info(errors)
+      render json: { errors: errors }, status: :bad_request
     else
-      authors.map{|author| author.save()}
+      authors.each(&:save)
       message = "#{authors.count}行 更新しました"
-      render json: {'message' => message}.to_json, status: :ok
+      render json: { message: message }, status: :ok
     end
-
-    # result = Author.import authors, :on_duplicate_key_update=>{ :id=> :id }, recursive: true
-    # # 最後の関門 failed_instances が 存在したらエラーで返す
-    # if result.failed_instances.present?
-    #   messages = 'インポート処理の途中で何らかのエラーが発生しました。'
-    #   render json: {'errors' => messages}.to_json, status: :internal_server_error
-    # else
-    #   message = "#{result.num_inserts}行 更新しました"
-    #   render json: {'message' => message}.to_json, status: :ok
-    # end
   end
 
-  def valid_unique()
-    author = Author
-    if params[:author][:id].present?
-      author = author.where.not(id: params[:author][:id])
-    end
-    if author.where(resource_params).count('id') == 0
-      render nothing: true, status: 200
+  def valid_unique
+    author_scope = Author
+    author_scope = author_scope.where.not(id: params[:author][:id]) if params[:author][:id].present?
+
+    if author_scope.where(resource_params).exists?
+      head :internal_server_error
     else
-      render nothing: true, status: 500
+      head :ok
     end
   end
 
   def resource_params
-    # "name"=>"田渕", "icon"=>"cumque", "email"=>"roscoe.mann@example.org", "enable"=>true
-    # params = [:name, :email, :email_enable, :spoofed_emai, :forward_email, :private_id]
-    params.require(model_sym_name).
-        permit(:name, :kana, :email, :email_enable, :spoofed_email, :forward_email, :private_id,
-               media_attributes: [:id, :email, :enable, :media_scaffold_id]
-        )
+    params.require(model_sym_name)
+          .permit(:name, :kana, :email, :email_enable, :spoofed_email, :forward_email, :private_id,
+                  media_attributes: [:id, :email, :enable, :media_scaffold_id])
   end
-
 end

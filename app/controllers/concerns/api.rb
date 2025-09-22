@@ -13,9 +13,9 @@ module Api
     authorize! :create, resource
     if resource.valid?
       obj = resource.tap(&:save!)
-      render json: obj, status: 201
+      render json: obj, status: :created
     else
-      render nothing: true, status: 500
+      head :internal_server_error
     end
   end
 
@@ -23,20 +23,18 @@ module Api
     authorize! :update, resource
     if resource.valid?
       resource.update!(resource_params)
-      render nothing: true, status: 204
+      head :no_content
     else
-      render nothing: true, status: 500
+      head :internal_server_error
     end
   end
 
   def destroy
     authorize! :destroy, resource
     resource.destroy
-    render nothing: true, status: 204
+    head :no_content
   end
 
   def resource_params
-    # params.require(model_sym_name).permit(:str, :other_str)
   end
-
 end

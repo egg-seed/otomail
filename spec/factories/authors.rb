@@ -15,7 +15,7 @@
 #  updated_at    :datetime
 #
 
-FactoryGirl.define do
+FactoryBot.define do
   factory :author do
     name { Faker::Name.name }
     kana { name.yomi }

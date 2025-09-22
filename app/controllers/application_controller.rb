@@ -1,24 +1,23 @@
 class ApplicationController < ActionController::Base
-  before_action :authentication!
-  # Prevent CSRF attacks by raising an exception.
-  # For APIs, you may want to use :null_session instead.
+  before_action :authenticate!
+
   protect_from_forgery with: :exception
 
-  rescue_from CanCan::AccessDenied do |exception|
-    redirect_to root_url, :alert => exception.message
-  end
+  helper_method :current_user
 
-  def current_user
-    if session.include?(:current_user)
-      User.find_by(id: session[:current_user]['id'])
-    end
+  rescue_from CanCan::AccessDenied do |exception|
+    redirect_to root_url, alert: exception.message
   end
 
   private
 
-  def authentication!
-    unless session.include?(:current_user)
-      redirect_to :root
-    end
+  def current_user
+    return @current_user if defined?(@current_user)
+
+    @current_user = User.find_by(id: session[:current_user_id]) if session[:current_user_id].present?
+  end
+
+  def authenticate!
+    redirect_to root_path unless current_user
   end
 end

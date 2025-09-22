@@ -15,7 +15,7 @@
 #  updated_at  :datetime
 #
 
-class Message < ActiveRecord::Base
+class Message < ApplicationRecord
   before_create :set_send_at
 
   validates :raw_mail, presence: true

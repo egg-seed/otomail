@@ -15,7 +15,7 @@
 #  updated_at    :datetime
 #
 
-class Author < ActiveRecord::Base
+class Author < ApplicationRecord
   validates :name, :kana, presence: true
   validates :name, allow_blank: true, length: { in: 1..64 }
   # ふりがな

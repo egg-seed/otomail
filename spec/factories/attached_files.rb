@@ -9,7 +9,7 @@
 #  updated_at :datetime
 #
 
-FactoryGirl.define do
+FactoryBot.define do
   factory :attached_file do
     
   end

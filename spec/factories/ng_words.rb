@@ -9,7 +9,7 @@
 #  updated_at :datetime
 #
 
-FactoryGirl.define do
+FactoryBot.define do
   factory :ng_word do
     str { Faker::Lorem.word }
     other_str { Faker::Lorem.word }

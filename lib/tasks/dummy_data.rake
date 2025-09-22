@@ -12,8 +12,8 @@ namespace :dummy_data do
     # 作成：マスタデータ
     10.times.each do
       begin
-        FactoryGirl.create(:ng_word)
-        FactoryGirl.create(:media_scaffold)
+        FactoryBot.create(:ng_word)
+        FactoryBot.create(:media_scaffold)
       rescue ActiveRecord::RecordInvalid => exception
         puts "error, #{exception.message}"
         redo
@@ -22,7 +22,7 @@ namespace :dummy_data do
 
     150.times.each do
       begin
-        FactoryGirl.create(:author)
+        FactoryBot.create(:author)
       rescue ActiveRecord::RecordInvalid => exception
         puts "error, #{exception.message}"
         redo
