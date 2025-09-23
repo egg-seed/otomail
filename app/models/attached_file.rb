@@ -9,5 +9,5 @@
 #  updated_at :datetime
 #
 
-class AttachedFile < ActiveRecord::Base
+class AttachedFile < ApplicationRecord
 end

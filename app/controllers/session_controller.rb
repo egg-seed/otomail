@@ -1,33 +1,25 @@
 class SessionController < ApplicationController
-  skip_before_action :authentication!
+  skip_before_action :authenticate!
+
   def login
-    valid = false
-    if params.include?(:form_login)
-      @form_login = Form::Login.new(resource_params)
-      valid = @form_login.valid?
-    else
-      @form_login = Form::Login.new()
-    end
+    @form_login = Form::Login.new(login_params)
 
-    if valid
-      user = User.find_by(name: params[:form_login][:name])
-      session[:current_user] = user
-      # 管理者情報をsessionに保存
-      redirect_to :mail_forward
+    if params.key?(:form_login) && @form_login.valid?
+      if (user = User.find_by(name: @form_login.name))
+        session[:current_user_id] = user.id
+        redirect_to mail_forward_path and return
+      end
     end
-
   end
 
   def logout
     reset_session
-    # ログイン画面へ
     redirect_to root_url
   end
 
   private
 
-  def resource_params
-      params.require(:form_login).permit(:name, :password)
+  def login_params
+    params.fetch(:form_login, {}).permit(:name, :password)
   end
-
 end

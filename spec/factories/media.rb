@@ -11,7 +11,7 @@
 #  updated_at        :datetime
 #
 
-FactoryGirl.define do
+FactoryBot.define do
   factory :medium do
     email { Faker::Internet.safe_email }
     enable { [true, false].sample }

@@ -1,46 +1,45 @@
-.navbar.navbar-inverse.navbar-fixed-top
-  .adjust-nav
-    .navbar-header
-      button.navbar-toggle[type="button" data-toggle="collapse" data-target=".sidebar-collapse"]
-        span.icon-bar
-        span.icon-bar
-        span.icon-bar
-      a.navbar-brand[href="#{url_for(:root)}"] otomail
-    span.logout-spn
-      p#user_name
-        i.fa.fa-user.fa-fw
-          = session[:current_user]['name']
-      a[href="#{url_for(:logout)}" style="color:#fff;"]
-        i.fa.fa-sign-out.fa-3[aria-hidden="true"] ログアウト
+.adjust-nav
+  .navbar-header
+    button.navbar-toggle[type="button" data-toggle="collapse" data-target=".sidebar-collapse"]
+      span.icon-bar
+      span.icon-bar
+      span.icon-bar
+    = link_to 'otomail', root_path, class: 'navbar-brand'
+  span.logout-spn
+    p#user_name
+      i.fa.fa-user.fa-fw
+        = current_user&.name
+    = link_to logout_path, style: 'color:#fff;' do
+      i.fa.fa-sign-out.fa-3[aria-hidden="true"] ログアウト
 nav.navbar-default.navbar-side[role="navigation"]
   .sidebar-collapse
     ul#main-menu.nav
-      -if  controller_name == 'mail'
+      - if controller_name == 'mail'
         li.active-link
           a
             i.fa.fa-envelope
             | メール配信ユーザの管理
-      -else
+      - else
         li
           a[href="#{url_for(:mail_forward)}"]
             i.fa.fa-envelope
             | メール配信ユーザの管理
-      -if  controller_name == 'media_scaffold'
+      - if controller_name == 'media_scaffold'
         li.active-link
           a
             i.fa.fa-table
             | 投稿先の管理
-      -else
+      - else
         li
           a[href="#{url_for(:media_scaffold_index)}"]
-           i.fa.fa-table
-           | 投稿先の管理
-      -if controller_name == 'ng_word'
+            i.fa.fa-table
+            | 投稿先の管理
+      - if controller_name == 'ng_word'
         li.active-link
           a
             i.fa.fa-edit
             | NGワードの管理
-      -else
+      - else
         li
           a[href="#{url_for(:ng_word_index)}"]
             i.fa.fa-edit

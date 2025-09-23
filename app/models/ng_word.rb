@@ -17,7 +17,7 @@ class NotEqualValidator < ActiveModel::Validator
   end
 end
 
-class NgWord < ActiveRecord::Base
+class NgWord < ApplicationRecord
   validates_with NotEqualValidator
   validates :str, :other_str, presence: true
   validates :str, :other_str, allow_blank: true, length: { in: 1..64 }

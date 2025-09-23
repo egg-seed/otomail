@@ -1,23 +1,19 @@
-module CRUDable
+module Crudable
   extend ActiveSupport::Concern
 
   included do
-    before_action :set_resource,  only: [:show, :edit, :update, :destroy]
-    before_action :set_resources, only:[:index]
-    before_action :set_empty_resource, only:[:new]
-    before_action :set_create_resource, only:[:create]
+    before_action :set_resource, only: [:show, :edit, :update, :destroy]
+    before_action :set_resources, only: [:index]
+    before_action :set_empty_resource, only: [:new]
+    before_action :set_create_resource, only: [:create]
     before_action :set_model_var_name
   end
 
-  def index
-  end
+  def index; end
 
-  def new
-  end
+  def new; end
 
-  def edit
-
-  end
+  def edit; end
 
   protected
 
@@ -49,7 +45,6 @@ module CRUDable
     instance_variable_set '@model_var_name', model_var_name
   end
 
-
   def model_sym_name
     model_var_name.to_sym
   end
@@ -62,10 +57,7 @@ module CRUDable
     controller_name.classify.constantize
   end
 
-  # 子供で必ず書く
   def resource_params
-    raise 'resource_params can\'t be blank'
+    raise "resource_params can't be blank"
   end
-
-
 end

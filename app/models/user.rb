@@ -11,7 +11,7 @@
 #  updated_at      :datetime
 #
 
-class User < ActiveRecord::Base
+class User < ApplicationRecord
   has_secure_password
   USER_ROLES = %w(admin write read)
   before_validation :set_password_confirmation

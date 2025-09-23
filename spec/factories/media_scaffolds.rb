@@ -13,7 +13,7 @@
 #  updated_at     :datetime
 #
 
-FactoryGirl.define do
+FactoryBot.define do
   factory :media_scaffold do
     name { Faker::Name.last_name }
     icon { Faker::Lorem.word }

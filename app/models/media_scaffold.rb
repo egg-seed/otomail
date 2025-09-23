@@ -13,7 +13,7 @@
 #  updated_at     :datetime
 #
 
-class MediaScaffold < ActiveRecord::Base
+class MediaScaffold < ApplicationRecord
   validates :name, :icon, presence: true
   validates :name, allow_blank: true, length: { in: 1..255 }
   validates :icon, allow_blank: true, length: { in: 1..20 }
