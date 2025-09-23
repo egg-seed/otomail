@@ -32,7 +32,7 @@ gem 'rails-i18n', '>= 7.0'
 gem 'seed-fu', '~> 2.3'
 gem 'faker', '~> 3.2'
 gem 'activerecord-import', '~> 1.7'
-gem 'aws-sdk-rails', '~> 3.10'
+gem 'aws-sdk-rails', '~> 5.1'
 gem 'mail-iso-2022-jp', '~> 2.0'
 
 gem 'dotenv-rails', groups: [:development, :test]
