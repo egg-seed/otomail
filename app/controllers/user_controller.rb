@@ -1,5 +1,5 @@
 class UserController < ApplicationController
-  include ::CRUDable
+  include ::Crudable
 
   def index
     @user = params.include?(model_sym_name)? User.new(resource_params):User.new()

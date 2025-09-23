@@ -1,13 +1,14 @@
 source 'https://rubygems.org'
 
-ruby '>= 3.2.0'
+ruby '>= 3.4.0'
 
 # Core Rails stack
 gem 'rails', '~> 8.0.0'
 
+gem 'kamal'
+
 # Database drivers and tooling
-gem 'mysql2', '~> 0.5'
-gem 'activerecord-mysql-awesome'
+# gem 'activerecord-mysql-awesome' # Rails 8では不要
 gem 'ridgepole'
 
 # Application servers
@@ -41,11 +42,16 @@ gem 'bootsnap', require: false
 group :development, :test do
   gem 'rspec-rails', '~> 6.1'
   gem 'factory_bot_rails', '~> 6.4'
-  gem 'pry-rails'
+  #gem 'pry-rails'
   gem 'database_rewinder'
   gem 'timecop'
   gem 'awesome_print'
   gem 'tapp'
+  gem 'sqlite3', '~> 2.6'
+end
+
+group :production do
+  gem 'mysql2', '~> 0.5'
 end
 
 group :development do
@@ -56,6 +62,6 @@ group :development do
   gem 'capistrano', '~> 3.18', require: false
   gem 'capistrano-rails', '~> 1.6', require: false
   gem 'capistrano-bundler', '~> 2.0', require: false
-  gem 'capistrano-rbenv', '~> 2.3', require: false
+  gem 'capistrano-rbenv', '~> 2.2', require: false
   gem 'capistrano3-unicorn', '~> 0.2', require: false
 end

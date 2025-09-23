@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Ensure bundler installs gems to the shared volume so hosts can reuse them.
+if [ -n "${BUNDLE_PATH:-}" ]; then
+  bundle config set --local path "${BUNDLE_PATH}"
+fi
+
+if [ -n "${BUNDLE_WITHOUT:-}" ]; then
+  bundle config set --local without "${BUNDLE_WITHOUT}"
+fi
+
+# Install gems only when missing to speed up container start.
+if [ -f Gemfile ]; then
+  bundle check || bundle install
+fi
+
+# Rails leaves a server PID around that prevents restart; clean it up here.
+mkdir -p tmp/pids
+rm -f tmp/pids/server.pid
+
+# Default to starting the Rails server if no command was provided.
+if [ $# -eq 0 ]; then
+  port=${PORT:-3000}
+  set -- bundle exec rails server -b 0.0.0.0 -p "$port"
+fi
+
+exec "$@"

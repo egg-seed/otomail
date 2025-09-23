@@ -1,28 +1,32 @@
-== README
+== 開発環境
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+* Ruby 3.4
+* Rails 8.0
+* SQLite3 (development / test)
+* Docker + docker compose
 
-Things you may want to cover:
+== 初期セットアップ
 
-* Ruby version
+1. Docker Desktop など Docker 実行環境を用意します。
+2. アプリケーションの依存関係をインストールします。
 
-* System dependencies
+      docker compose build
+      docker compose run --rm web bundle exec rails db:setup
 
-* Configuration
+3. 開発サーバーを起動します。
 
-* Database creation
+      docker compose up
 
-* Database initialization
+   ブラウザーからは http://localhost:3100 でアクセスできます。
 
-* How to run the test suite
+== よく使うコマンド
 
-* Services (job queues, cache servers, search engines, etc.)
+テスト実行:
 
-* Deployment instructions
+      docker compose run --rm web bundle exec rspec
 
-* ...
+DB マイグレーション:
 
+      docker compose run --rm web bundle exec rails db:migrate
 
-Please feel free to use a different markup language if you do not plan to run
-<tt>rake doc:app</tt>.
+サーバー停止は Ctrl+C または +docker compose down+ を実行してください。

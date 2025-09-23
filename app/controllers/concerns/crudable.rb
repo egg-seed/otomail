@@ -1,4 +1,4 @@
-module CRUDable
+module Crudable
   extend ActiveSupport::Concern
 
   included do
