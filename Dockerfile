@@ -1,36 +1,35 @@
-# syntax=docker/dockerfile:1
+FROM ruby:3.4
 
-FROM ruby:3.4-slim AS base
-
-ENV LANG=C.UTF-8 \
-    TZ=Asia/Tokyo \
-    BUNDLE_PATH=/bundle \
-    BUNDLE_BIN=/bundle/bin \
-    GEM_HOME=/bundle \
-    PATH=/bundle/bin:/bundle/gems/bin:$PATH \
-    BUNDLE_JOBS=4 \
-    BUNDLE_RETRY=3
-
-RUN apt-get update -qq \
-    && apt-get install -y --no-install-recommends \
-      build-essential \
-      git \
-      libsqlite3-dev \
-      libyaml-dev \
-      nodejs \
-      npm \
-      sqlite3 \
-      tzdata \
-    && npm install -g yarn \
-    && apt-get clean \
+# 必要なパッケージをインストール
+RUN apt-get update -qq && apt-get install -y \
+    build-essential \
+    default-libmysqlclient-dev \
+    default-mysql-client \
+    libyaml-dev \ 
     && rm -rf /var/lib/apt/lists/*
 
+# アプリケーションディレクトリを作成
 WORKDIR /app
 
-COPY bin/docker-entrypoint /usr/bin/docker-entrypoint
-RUN chmod +x /usr/bin/docker-entrypoint
+# GemfileとGemfile.lockをコピー
+COPY Gemfile Gemfile.lock ./
 
-ENTRYPOINT ["/usr/bin/docker-entrypoint"]
-CMD ["bundle", "exec", "rails", "server", "-b", "0.0.0.0", "-p", "3000"]
+# Bundlerをインストールしてgemをインストール
+RUN gem install bundler:2.7.2
+RUN bundle install
 
+# アプリケーションのソースコードをコピー
+COPY . .
+
+# entrypoint.shをコピーして実行権限を付与
+COPY entrypoint.sh /usr/bin/
+RUN chmod +x /usr/bin/entrypoint.sh
+
+# ポート3000を公開
 EXPOSE 3000
+
+# エントリーポイントを設定
+ENTRYPOINT ["/usr/bin/entrypoint.sh"]
+
+# Railsサーバーを起動
+CMD ["bundle", "exec", "rails", "server", "-b", "0.0.0.0"]

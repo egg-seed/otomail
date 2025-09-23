@@ -5,6 +5,8 @@ ruby '>= 3.4.0'
 # Core Rails stack
 gem 'rails', '~> 8.0.0'
 
+gem 'kamal'
+
 # Database drivers and tooling
 # gem 'activerecord-mysql-awesome' # Rails 8では不要
 gem 'ridgepole'
@@ -40,7 +42,7 @@ gem 'bootsnap', require: false
 group :development, :test do
   gem 'rspec-rails', '~> 6.1'
   gem 'factory_bot_rails', '~> 6.4'
-  gem 'pry-rails'
+  #gem 'pry-rails'
   gem 'database_rewinder'
   gem 'timecop'
   gem 'awesome_print'

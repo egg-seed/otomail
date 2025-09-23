@@ -1,5 +1,5 @@
 class MediaScaffoldController < ApplicationController
-  include ::CRUDable
+  include ::Crudable
   skip_before_action :set_resource
 
   def index

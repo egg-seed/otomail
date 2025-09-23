@@ -1,7 +1,6 @@
-require 'crudable'
 module Api
   extend ActiveSupport::Concern
-  include ::CRUDable
+  include ::Crudable
 
   def index
   end

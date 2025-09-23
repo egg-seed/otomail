@@ -129,3 +129,6 @@ Temporary Items
 slim_out
 node_modules
 .vagrant
+
+# Ignore master key for decrypting credentials and more.
+/config/master.key
