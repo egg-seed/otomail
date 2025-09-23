@@ -1,12 +1,11 @@
 source 'https://rubygems.org'
 
-ruby '>= 3.2.0'
+ruby '>= 3.4.0'
 
 # Core Rails stack
 gem 'rails', '~> 8.0.0'
 
 # Database drivers and tooling
-gem 'mysql2', '~> 0.5'
 # gem 'activerecord-mysql-awesome' # Rails 8では不要
 gem 'ridgepole'
 
@@ -46,6 +45,11 @@ group :development, :test do
   gem 'timecop'
   gem 'awesome_print'
   gem 'tapp'
+  gem 'sqlite3', '~> 2.6'
+end
+
+group :production do
+  gem 'mysql2', '~> 0.5'
 end
 
 group :development do

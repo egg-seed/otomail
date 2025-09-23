@@ -1,0 +1,14 @@
+.git
+log
+/tmp
+/tmp/*
+db/*.sqlite3
+vendor/bundle
+node_modules
+.tmp
+.byebug_history
+.bundle
+coverage
+.vscode
+.idea
+.DS_Store

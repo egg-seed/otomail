@@ -1,0 +1,23 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: otomail/web:dev
+    environment:
+      RAILS_ENV: development
+      BUNDLE_WITHOUT: production
+      BUNDLE_PATH: /bundle
+    volumes:
+      - .:/app
+      - bundle:/bundle
+      - ./tmp:/app/tmp
+      - ./log:/app/log
+    ports:
+      - "3100:3000"
+    stdin_open: true
+    tty: true
+    command: bundle exec rails server -b 0.0.0.0 -p 3000
+
+volumes:
+  bundle:
