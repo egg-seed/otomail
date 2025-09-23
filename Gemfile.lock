@@ -273,7 +273,7 @@ GEM
       date
       stringio
     public_suffix (6.0.2)
-    puma (6.6.1)
+    puma (7.0.3)
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (3.2.1)
@@ -463,7 +463,7 @@ DEPENDENCIES
   listen (~> 3.9)
   mail-iso-2022-jp (~> 2.0)
   mysql2 (~> 0.5)
-  puma (~> 6.4)
+  puma (~> 7.0)
   rails (~> 8.0.0)
   rails-i18n (>= 7.0)
   ridgepole
