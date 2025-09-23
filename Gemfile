@@ -40,7 +40,7 @@ gem 'bootsnap', require: false
 
 # Development and test
 group :development, :test do
-  gem 'rspec-rails', '~> 6.1'
+  gem 'rspec-rails', '~> 8.0'
   gem 'factory_bot_rails', '~> 6.4'
   #gem 'pry-rails'
   gem 'database_rewinder'
