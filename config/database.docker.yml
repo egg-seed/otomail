@@ -1,0 +1,24 @@
+# Docker環境用のデータベース設定
+default: &default
+  adapter: mysql2
+  encoding: utf8mb4
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: otomail
+  password: password
+  host: db
+  port: 3306
+
+development:
+  <<: *default
+  database: otomail_development
+
+test:
+  <<: *default
+  database: otomail_test
+
+production:
+  <<: *default
+  database: otomail_production
+  username: <%= ENV['DATABASE_USERNAME'] %>
+  password: <%= ENV['DATABASE_PASSWORD'] %>
+  host: <%= ENV['DATABASE_HOST'] %>
