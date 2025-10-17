@@ -12,7 +12,7 @@ gem 'kamal'
 gem 'ridgepole'
 
 # Application servers
-gem 'puma', '~> 6.4'
+gem 'puma', '~> 7.1'
 gem 'unicorn', '~> 6.1'
 
 # Asset pipeline / front-end dependencies
