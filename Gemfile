@@ -21,7 +21,7 @@ gem 'sassc-rails'
 gem 'uglifier', '>= 4.2'
 gem 'jquery-rails'
 gem 'jbuilder'
-gem 'simple_form', '~> 5.3'
+gem 'simple_form', '~> 5.4'
 gem 'slim-rails'
 gem 'carrierwave', '~> 3.0'
 
