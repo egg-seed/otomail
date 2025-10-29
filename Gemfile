@@ -3,7 +3,7 @@ source 'https://rubygems.org'
 ruby '>= 3.4.0'
 
 # Core Rails stack
-gem 'rails', '~> 8.0.0'
+gem 'rails', '~> 8.0.4'
 
 gem 'kamal'
 
