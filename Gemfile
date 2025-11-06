@@ -47,7 +47,7 @@ group :development, :test do
   gem 'timecop'
   gem 'awesome_print'
   gem 'tapp'
-  gem 'sqlite3', '~> 2.6'
+  gem 'sqlite3', '~> 2.8'
 end
 
 group :production do
